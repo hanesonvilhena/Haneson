@@ -1,0 +1,98 @@
+.cta-beam {
+  position: relative;
+  isolation: isolate;
+}
+
+.hv-final .cta-beam {
+  --cta-beam-trail: #8050bd;
+  --cta-beam-sweep-light: #ffffff80;
+}
+
+.cta-beam-decoration,
+.cta-beam-rim,
+.cta-beam-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cta-beam-rim {
+  inset: -1px;
+  overflow: hidden;
+  padding: 1px;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.cta-beam-rim::before,
+.cta-beam-rim::after {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  background: conic-gradient(from 0deg, transparent 0deg 340deg, var(--cta-beam-trail, #ffffff26) 353deg, white 360deg);
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+.cta-beam-rim::after,
+.cta-beam-sweep {
+  opacity: 0;
+}
+
+.cta-beam-sweep {
+  overflow: hidden;
+}
+
+.cta-beam-sweep::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--cta-beam-sweep-light, #fff3), transparent);
+  transform: skewX(-15deg);
+  content: "";
+}
+
+@keyframes cta-beam-orbit {
+  to { transform: translate(-50%, -50%) rotate(1turn); }
+}
+
+@keyframes cta-beam-shimmer {
+  from { transform: translateX(-100%) skewX(-15deg); }
+  to { transform: translateX(200%) skewX(-15deg); }
+}
+
+.cta-beam:is(:focus-visible, :active) .cta-beam-sweep { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-beam-rim::before,
+  .cta-beam-rim::after {
+    animation: cta-beam-orbit 2s linear infinite;
+  }
+
+  .cta-beam-rim::after {
+    animation-delay: -0.15s;
+    transition: opacity 500ms var(--ease);
+  }
+
+  .cta-beam:is(:focus-visible, :active) .cta-beam-sweep::before {
+    animation: cta-beam-shimmer 1.5s var(--ease);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-beam:hover .cta-beam-rim::after,
+  .cta-beam:hover .cta-beam-sweep { opacity: 1; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cta-beam > svg:last-child {
+    transition: transform 200ms var(--ease);
+  }
+
+  .cta-beam:hover > svg:last-child { transform: translateX(4px); }
+
+  .cta-beam:hover .cta-beam-sweep::before {
+    animation: cta-beam-shimmer 1.5s var(--ease) infinite;
+  }
+}

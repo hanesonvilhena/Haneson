@@ -1,0 +1,63 @@
+node_modules/
+dist/
+/site-producao/
+/site-producao.tmp-*/
+.pnpm-store/
+*.tsbuildinfo
+.review/
+
+# Local reference sites and original media. Build assets live in public/.
+/anubi.io/
+/digitalmetal.io/
+/extract-ds/
+/fotos - Site Haneson/
+/hostinger.com_br/
+/kairo-culinary.aura.build/
+/parallel-worlds.aura.build/
+/portfolio-showcase.aura.build/
+/Sites para referência/
+
+# Local environment configuration.
+.env
+.env.*
+!.env.example
+
+# Original media retained locally
+/public/assets/agente-celular.png
+/public/assets/agente-computador.png
+/public/assets/ecossistema-desktop.png
+/public/assets/ecossistema-mobile.png
+/public/assets/exemplo site celular.png
+/public/assets/fachada.webp
+/public/assets/foto, celular e pc.webp
+/public/assets/haneson-retrato.png
+/public/assets/hero celular.webp
+/public/assets/hero-desktop-white.png
+/public/assets/hero-lavanderia-mobile-v2.webp
+/public/assets/hero-lavanderia-mobile-v3.webp
+/public/assets/hero-lavanderia-mobile.webp
+/public/assets/hero-lavanderia.webp
+/public/assets/hero-mobile-white.png
+/public/assets/hv-original.png
+/public/assets/jornada-passo-1.jpg
+/public/assets/jornada-passo-1.png
+/public/assets/jornada-passo-2.jpg
+/public/assets/jornada-passo-2.png
+/public/assets/jornada-passo-3.png
+/public/assets/jornada-passo-4.jpg
+/public/assets/jornada-site-mobile.png
+/public/assets/Logótipo Metálico Haneson Vilhena.webp
+/public/assets/Maquina.webp
+/public/assets/solution-site.webp
+/public/assets/whatsapp.webp
+/public/portfolio/anuncio-local.jpg
+/public/portfolio/anuncio-rota.jpg
+/public/portfolio/google-anuncio.jpg
+/public/portfolio/google-organico.jpg
+/public/portfolio/google-perfil.jpg
+/public/portfolio/gravacao-real-01.mp4
+/public/portfolio/gravacao-real-02.mp4
+/public/portfolio/instagram-feed.jpg
+/public/portfolio/instagram-perfil.jpg
+/public/portfolio/site-desktop.jpg
+/public/portfolio/site-mobile.jpg

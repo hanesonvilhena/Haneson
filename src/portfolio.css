@@ -1,0 +1,391 @@
+.hv-commercial .hv-portfolio {
+  background: #f8f7fa;
+}
+
+.hv-portfolio .hv-portfolio-heading {
+  gap: clamp(20px, 5vw, 64px);
+  margin-bottom: clamp(24px, 4vw, 46px);
+}
+
+.hv-portfolio .hv-project-label {
+  border-inline-start: 1px solid #dcd7e2;
+  padding-inline-start: 16px;
+}
+
+.hv-portfolio .hv-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  max-width: 1080px;
+  margin: 0 auto;
+  border: 1px solid #38254e;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background:
+    radial-gradient(ellipse at 12% 110%, var(--hv-violet-glow), transparent 68%),
+    radial-gradient(ellipse at 90% 0%, #35145f, transparent 54%),
+    var(--hv-night);
+}
+
+.hv-portfolio .hv-tabs button {
+  position: relative;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #e5dcef;
+  box-shadow: none;
+  font-size: 13px;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.hv-portfolio .hv-tabs button svg {
+  flex: none;
+}
+
+.hv-portfolio .hv-tabs button[aria-selected="true"] {
+  color: #fff;
+  background: #ffffff1a;
+  font-weight: 650;
+}
+
+.hv-portfolio .hv-tabs button[aria-selected="true"]::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #d7b8ff;
+  content: "";
+}
+
+.hv-portfolio :is(button, a, summary, [role="tabpanel"]):focus-visible {
+  outline: 2px solid var(--hv-violet);
+  outline-offset: 3px;
+  scroll-margin-block-start: 100px;
+}
+
+.hv-portfolio .hv-portfolio-panel {
+  max-width: 1080px;
+  margin-inline: auto;
+  border-color: #e2dfe6;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 12px 26px -22px #35145f59;
+}
+
+.hv-portfolio .hv-site-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19%);
+  align-items: end;
+  gap: clamp(10px, 2vw, 28px);
+  padding: clamp(16px, 4vw, 50px) clamp(10px, 4vw, 48px) 34px;
+  margin-bottom: clamp(16px, 2vw, 28px);
+  background: radial-gradient(ellipse at 48% 90%, #e4e0e9, transparent 74%), #f4f3f6;
+  border: 1px solid #ebe7ee;
+  border-radius: 10px;
+}
+
+.hv-portfolio .hv-site-showcase:has(.hv-site-composition) {
+  display: block;
+  padding: clamp(8px, 2vw, 20px);
+}
+
+.hv-portfolio .hv-site-composition {
+  display: block;
+}
+
+.hv-portfolio .hv-site-composition img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(150px, calc(100svh - 215px), 510px);
+  object-fit: contain;
+}
+
+.hv-portfolio .hv-laptop > a,
+.hv-portfolio .hv-mobile-print-link {
+  display: block;
+}
+
+.hv-portfolio .hv-phone {
+  width: 100%;
+  margin: 0;
+}
+
+.hv-portfolio .hv-mobile-print-expand {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: auto 5px 5px auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--hv-deep-violet);
+}
+
+.hv-portfolio .hv-real-print {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--hv-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.hv-portfolio .hv-real-print > a {
+  border: 0;
+  border-radius: 0;
+}
+
+.hv-portfolio .hv-real-print > a:focus-visible {
+  outline-offset: -3px;
+}
+
+.hv-portfolio .hv-real-print figcaption {
+  flex: 1;
+  margin: 0;
+  padding: 10px 12px;
+  border-top: 1px solid var(--hv-line);
+  color: var(--hv-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hv-portfolio .hv-print-grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(190px, 20vw, 235px);
+  gap: 16px;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 4px 4px 8px;
+  scroll-padding-inline: 4px;
+}
+
+.hv-portfolio .hv-print-grid .hv-real-print {
+  scroll-snap-align: start;
+}
+
+.hv-portfolio .hv-portfolio-caption {
+  margin-top: 16px;
+}
+
+.hv-portfolio .hv-real-print figcaption {
+  min-height: calc(2.8em + 21px);
+}
+
+.hv-portfolio .hv-print-expand {
+  font-size: 12px;
+  position: static;
+  min-height: 44px;
+  border: 0;
+  border-top: 1px solid #e8e2f0;
+  border-radius: 0;
+  padding: 6px;
+  background: #f8f7fa;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hv-portfolio .hv-tabs button:hover:not([aria-selected="true"]) {
+    background: #ffffff12;
+    color: #fff;
+  }
+}
+
+@media (min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hv-portfolio .hv-phone {
+    transition: transform 240ms var(--ease);
+  }
+
+  .hv-portfolio .hv-phone:hover {
+    transform: perspective(900px) translateY(-5px) rotateY(-3deg);
+  }
+}
+
+.hv-portfolio .hv-tabs button:first-child {
+  border-start-start-radius: 15px;
+}
+
+.hv-portfolio .hv-tabs button:last-child {
+  border-start-end-radius: 15px;
+}
+
+.hv-portfolio .hv-tabs button:focus-visible {
+  z-index: 1;
+  outline-color: #d7b8ff;
+  outline-offset: -3px;
+}
+
+@media (width > 640px) {
+  .hv-portfolio .hv-portfolio-panel {
+    padding: clamp(12px, 2vw, 24px);
+  }
+
+  .hv-portfolio .hv-site-showcase {
+    max-width: clamp(420px, calc((100svh - 245px) * 2), 100%);
+    margin-inline: auto;
+  }
+
+  .hv-portfolio .hv-real-print img {
+    height: clamp(160px, calc(100svh - 310px), 510px);
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 640px) {
+  .hv-portfolio .hv-center-action {
+    margin-top: 12px;
+  }
+
+  .hv-portfolio .hv-tabs button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 54px;
+    padding: 6px 3px;
+    font-size: 0.6875rem;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .hv-portfolio .hv-portfolio-panel {
+    padding: 10px;
+  }
+
+  .hv-portfolio .hv-site-showcase {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 29%);
+    gap: 8px;
+    padding: 12px 8px 22px;
+  }
+
+  .hv-portfolio .hv-laptop {
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .hv-portfolio .hv-site-showcase .hv-phone {
+    grid-row: 1;
+    width: 100%;
+    align-self: end;
+  }
+
+  .hv-portfolio .hv-print-grid {
+    width: 100%;
+    grid-auto-columns: min(88%, 300px);
+    gap: 14px;
+  }
+
+  .hv-portfolio .hv-real-print img {
+    height: clamp(150px, calc(100svh - 230px), 440px);
+    object-fit: contain;
+  }
+
+  .hv-portfolio .hv-real-print figcaption {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hv-portfolio .hv-tabs button svg {
+    transition: transform 150ms var(--ease);
+  }
+
+  .hv-portfolio .hv-tabs button:active svg {
+    transform: scale(.88);
+  }
+
+  .hv-portfolio .hv-panel-transition:not([hidden]) > :is(.hv-site-showcase, .hv-print-grid) {
+    animation: hv-portfolio-media-in 220ms var(--ease) both;
+  }
+}
+
+@keyframes hv-portfolio-media-in {
+  from { opacity: .7; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body:has(.hv-google-viewer[open]) {
+  overflow: hidden;
+}
+
+.hv-google-viewer {
+  position: fixed;
+  inset: 0;
+  width: min(960px, 100%);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.hv-google-viewer::backdrop {
+  background: #100b18f5;
+}
+
+.hv-google-viewer-body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  gap: 6px;
+  padding: max(8px, env(safe-area-inset-top)) 12px max(8px, env(safe-area-inset-bottom));
+}
+
+.hv-google-viewer-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hv-google-viewer-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 480px);
+  margin-inline: auto;
+}
+
+.hv-google-viewer-controls p {
+  color: inherit;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.hv-google-viewer-controls span {
+  display: block;
+  color: #d8c7ed;
+}
+
+.hv-google-viewer button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  background: #ffffff14;
+  color: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.hv-google-viewer button:is(:hover, :focus-visible) {
+  background: #ffffff30;
+}
+
+.hv-google-viewer-close {
+  justify-self: end;
+}

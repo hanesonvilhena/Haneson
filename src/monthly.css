@@ -1,0 +1,283 @@
+.hv-monthly .hv-monthly-grid {
+  gap: clamp(10px, 1.3vw, 20px);
+}
+
+.hv-monthly .hv-monthly-card {
+  --monthly-glass-reflection: #ffffffed;
+  --monthly-glass-tint: #f1e9f9b3;
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto minmax(2.5rem, auto) auto auto 1fr;
+  padding: clamp(16px, 1.75vw, 26px);
+  border-radius: 14px;
+  border-color: #ded0ee;
+  background:
+    linear-gradient(145deg, var(--monthly-glass-reflection) 0%, #ffffffad 50%, transparent 78%),
+    linear-gradient(165deg, #ffffff55 8%, var(--monthly-glass-tint) 100%);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -1px 0 #b89bd83d,
+    0 8px 18px -12px #35145f36;
+}
+
+.hv-monthly .hv-monthly-addon {
+  --monthly-glass-reflection: #fcf9ffed;
+  --monthly-glass-tint: #ece1f7bd;
+}
+
+.hv-monthly .hv-monthly-card .hv-micro-label {
+  margin-bottom: 7px;
+  font-size: 0.6875rem;
+}
+
+.hv-monthly .hv-monthly-card h3 {
+  margin: 0;
+  font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+  line-height: 1.35;
+}
+
+.hv-monthly .hv-monthly-card .hv-price {
+  margin: 8px 0 10px;
+  color: var(--hv-deep-violet);
+  font-size: clamp(1.625rem, 2.65vw, 2.25rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.hv-monthly .hv-monthly-rule {
+  height: 1px;
+  background: linear-gradient(90deg, #a58bc5, #e8e2f0);
+  transform-origin: left;
+}
+
+.hv-monthly .hv-monthly-card p {
+  margin: 9px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.hv-monthly .hv-monthly-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-top: 22px;
+}
+
+.hv-monthly .hv-monthly-action .hv-terms {
+  margin: 0;
+  max-width: 75ch;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.hv-monthly .hv-terms strong {
+  color: var(--hv-dark);
+  font-weight: 700;
+}
+
+.hv-monthly .hv-button {
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+.hv-monthly .hv-button:focus-visible {
+  outline: 2px solid var(--hv-action);
+  outline-offset: 4px;
+}
+
+.hv-monthly .hv-installments {
+  margin-top: clamp(42px, 6vw, 82px);
+  padding-top: clamp(28px, 4vw, 54px);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.hv-monthly .hv-installments p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.hv-monthly .hv-table-wrap caption {
+  font-size: 0.875rem;
+}
+
+.hv-monthly .hv-table-wrap th,
+.hv-monthly .hv-table-wrap td {
+  padding: 14px clamp(8px, 1.15vw, 18px);
+  font-size: 0.875rem;
+}
+
+.hv-monthly .hv-table-wrap td,
+.hv-monthly .hv-table-wrap thead th:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hv-monthly .hv-table-wrap tbody tr:nth-child(even) {
+  background: #fcfbff;
+}
+
+@media (max-width: 800px) {
+  .hv-monthly .hv-monthly-card {
+    grid-template-rows: none;
+  }
+
+  .hv-monthly .hv-installments {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hv-monthly .hv-heading {
+    margin-bottom: 20px;
+  }
+
+  .hv-monthly #monthly-title {
+    margin-block: 14px 0;
+    font-size: clamp(1.375rem, 6vw, 1.75rem);
+    line-height: 1.17;
+    text-wrap: balance;
+  }
+
+  .hv-monthly .hv-monthly-card {
+    padding: 14px 16px;
+  }
+
+  .hv-monthly .hv-monthly-action {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hv-monthly .hv-table-wrap th,
+  .hv-monthly .hv-table-wrap td {
+    font-size: clamp(0.75rem, 3.4vw, 0.875rem);
+  }
+}
+
+@media (hover: none) {
+  .hv-monthly .hv-button:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-monthly .hv-button {
+    transition: none;
+  }
+
+  .hv-monthly .hv-button:is(:hover, :active) {
+    transform: none;
+  }
+}
+
+#parcelamento {
+  align-items: center;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  scroll-margin-top: 112px;
+}
+
+#parcelamento h3 {
+  max-width: 19ch;
+  font-size: clamp(1.65rem, 3vw, 2.75rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+#parcelamento p {
+  max-width: 44ch;
+}
+
+#parcelamento .hv-installment-rule {
+  display: block;
+  width: 52px;
+  height: 2px;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, var(--hv-gold), #a58bc5);
+}
+
+#parcelamento .hv-table-wrap {
+  border-color: #cab5e4;
+  box-shadow: 0 2px 5px #35145f0d, 0 24px 56px -24px #54288a52;
+}
+
+#parcelamento caption {
+  position: relative;
+  overflow: hidden;
+  padding: 15px clamp(10px, 2vw, 24px);
+  font-weight: 600;
+  background: linear-gradient(115deg, #fff 5%, #f9f5ff 60%, #ece1fa);
+}
+
+#parcelamento .hv-installment-reflection {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(108deg, transparent 32%, #fff9 49%, transparent 66%);
+}
+
+#parcelamento thead {
+  background: linear-gradient(110deg, #100c17, #30194d);
+}
+
+#parcelamento thead th {
+  background: transparent;
+  color: #fff;
+}
+
+#parcelamento th,
+#parcelamento td {
+  padding-inline: clamp(9px, 1.6vw, 22px);
+}
+
+#parcelamento tbody th {
+  width: 46%;
+  font-weight: 600;
+}
+
+#parcelamento tbody td:last-child {
+  border-inline-start: 1px solid #e1d4f3;
+  background: #f3eafb;
+  color: var(--hv-dark);
+  font-weight: 600;
+}
+
+#parcelamento .hv-installment-count {
+  font-size: 0.88em;
+  font-weight: 400;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #parcelamento tbody tr:hover > * {
+    background: #f7f2fc;
+  }
+
+  #parcelamento tbody tr:hover > td:last-child {
+    background: #eadcf8;
+  }
+}
+
+@media (max-width: 800px) {
+  #parcelamento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  #parcelamento .hv-button {
+    width: 100%;
+  }
+
+  #parcelamento tbody th {
+    width: auto;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #parcelamento .hv-button:active {
+    transform: scale(0.98);
+    transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}

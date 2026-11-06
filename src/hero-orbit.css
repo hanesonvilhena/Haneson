@@ -1,0 +1,116 @@
+/* The signal follows the curve already present in the artwork. */
+.hero-orbit {
+  position: absolute;
+  z-index: -1;
+  inset: 50% auto auto 51%;
+  width: 101%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-11deg) scaleY(.62);
+  pointer-events: none;
+}
+
+.hero-orbit-signal {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.hero-orbit-signal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-top-color: #a470e1b8;
+  border-radius: inherit;
+}
+
+.hero-orbit-signal::after {
+  content: '';
+  position: absolute;
+  top: 13.5%;
+  right: 14.5%;
+  width: 10px;
+  height: 13px;
+  border-radius: 50%;
+  background: #f8f0ff;
+  border: 2px solid #a371e7;
+  box-shadow: 0 0 14px #ad76f1b3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-orbit-signal {
+    animation: hero-orbit-pass 8s linear infinite paused;
+  }
+
+  .hero-art-drift {
+    --hero-lift: -13px;
+    animation: hero-art-drift 8s ease-in-out infinite paused;
+  }
+
+  .hero-visual[data-in-view]:not(.is-motion-paused) :is(.hero-orbit-signal, .hero-art-drift) {
+    animation-play-state: running;
+  }
+}
+
+.hero-motion-toggle {
+  position: absolute;
+  z-index: 2;
+  inset: auto 10% 2% auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d9c8e9;
+  border-radius: 50%;
+  background: #fcfaff;
+  color: #35145f;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.hero-motion-toggle:focus-visible {
+  outline: 2px solid #6426b8;
+  outline-offset: 3px;
+}
+
+.hero:has(.is-motion-paused) .cta-beam-rim::after,
+.hero:has(.is-motion-paused) :is(.cta-beam-rim, .cta-beam-sweep)::before,
+.hero:has(.is-motion-paused) .light-field {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-motion-toggle { display: none; }
+}
+
+@keyframes hero-orbit-pass {
+  0% { transform: rotate(-105deg); opacity: .42; }
+  28% { opacity: .95; }
+  72% { opacity: .68; }
+  100% { transform: rotate(255deg); opacity: .42; }
+}
+
+@keyframes hero-art-drift {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(var(--hero-lift)) rotate(-.45deg); }
+}
+
+@media (max-width: 800px) {
+  .hero-art-drift {
+    --hero-lift: -7px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-orbit {
+    width: 104%;
+    transform: translate(-50%, -50%) rotate(-18deg) scaleY(.88);
+  }
+
+  .hero-orbit-signal::after {
+    width: 8px;
+    height: 9px;
+  }
+}

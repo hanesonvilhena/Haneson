@@ -1,0 +1,206 @@
+.hero-visual-halo,
+.hv-mobile-print-link {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .journey-problem .journey-mobile-live-copy {
+    height: auto;
+    min-height: 120px;
+    flex: none;
+  }
+
+  .journey-problem .journey-mobile-phone-viewport {
+    min-height: min(360px, 90vw);
+  }
+
+  .journey-problem .journey-mobile-phone-canvas {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .journey-problem .journey-mobile-scene-motion,
+  .journey-problem .journey-mobile-aura,
+  .journey-problem .journey-mobile-carousel .journey-annotation {
+    animation: none;
+  }
+
+  .journey-problem .journey-mobile-carousel-controls button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+}
+
+@media (max-width: 800px) {
+  .site-header.nav-light .header-inner,
+  .site-header.nav-light.is-scrolled .header-inner {
+    height: calc(80px + env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: max(18px, env(safe-area-inset-left, 0px));
+    padding-right: max(18px, env(safe-area-inset-right, 0px));
+    transition: none;
+  }
+
+  .site-header.nav-light::before {
+    inset: 0 0 -20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .site-header.nav-light .nav-menu-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-header.nav-light .nav-proposal {
+    min-height: 44px;
+  }
+
+  .site-header.nav-light .project-menu,
+  .site-header.nav-light.is-scrolled .project-menu {
+    top: calc(76px + env(safe-area-inset-top, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
+    max-height: calc(100dvh - 88px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    transform-origin: calc(100% - 22px) top;
+  }
+
+  .hero.hero-light {
+    padding-top: 0;
+  }
+
+  .hero.hero-light .hero-grid {
+    padding-top: calc(104px + env(safe-area-inset-top, 0px));
+  }
+
+  .hero.hero-light .light-field,
+  .hero.hero-light .beam {
+    animation: none;
+  }
+
+  .hero.hero-light .hero-visual::before {
+    content: none;
+  }
+
+  .hero-visual-halo {
+    display: block;
+    position: absolute;
+    inset: 0 -2% 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 52% 48%, #bca2de46, transparent 70%);
+  }
+
+  .hero.hero-light .hero-visual {
+    max-width: calc(100% - 28px);
+    align-self: flex-start;
+  }
+
+  .hv-benefit-list li {
+    align-items: flex-start;
+  }
+
+  .hv-benefit-list .hv-index {
+    flex: none;
+  }
+
+  .hv-site-showcase {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+  }
+
+  .hv-site-showcase .hv-phone {
+    grid-row: 1;
+    width: min(70%, 245px);
+    max-width: none;
+  }
+
+  .hv-site-showcase .hv-laptop {
+    width: 100%;
+  }
+
+  .hv-desktop-phone-print {
+    display: none !important;
+  }
+
+  .hv-mobile-print-link {
+    display: block;
+  }
+
+  .hv-mobile-print-link:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .hv-mobile-print-expand {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fcfbff;
+    color: #35145f;
+  }
+
+  .hv-price,
+  .hv-table-wrap td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hv-commercial .hv-button {
+    font-size: 11px;
+  }
+
+  .hv-table-wrap table {
+    font-size: 12px;
+  }
+
+  .hv-process-grid {
+    gap: 24px;
+  }
+
+  .hv-process-grid li {
+    border-top-color: #d8c7ec;
+  }
+
+  .hv-floating-whatsapp {
+    width: 44px;
+    height: 44px;
+    right: max(8px, env(safe-area-inset-right, 0px));
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hv-final-actions,
+  .hv-footer .hv-container {
+    padding-inline-end: 22px;
+  }
+}
+
+@media (max-width: 900px) and (hover: none), (max-width: 900px) and (pointer: coarse) {
+  :is(.site-header, .hero.hero-light, .hv-commercial) :is(button, a, summary) {
+    touch-action: manipulation;
+  }
+
+  .hv-commercial .hv-service-card:hover,
+  .hv-commercial .hv-service-card:hover .hv-service-art > img,
+  .hv-commercial .hv-floating-whatsapp:hover,
+  .hero.hero-light .primary-button:hover,
+  .hero.hero-light .secondary-button:hover,
+  .site-header.nav-light .nav-proposal:hover {
+    transform: none;
+  }
+
+  .hv-commercial .hv-service-card:hover {
+    box-shadow: none;
+    border-color: var(--hv-line);
+  }
+
+  :is(.nav-proposal, .nav-menu-toggle, .hero-actions a, .hv-button, .hv-tabs button, .hv-faq button, .journey-mobile-carousel-controls button, .hv-floating-whatsapp):active {
+    opacity: .78;
+    transition: opacity 120ms cubic-bezier(.23, 1, .32, 1);
+  }
+}

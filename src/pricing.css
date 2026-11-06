@@ -1,0 +1,239 @@
+.hv-commercial .hv-pricing {
+  --hv-text: #ded9d5;
+  --hv-line: #fff1dd2b;
+  background:
+    radial-gradient(ellipse at 96% 15%, #301b45, transparent 54%),
+    radial-gradient(ellipse at 0% 88%, #21192b, transparent 54%),
+    #101013;
+}
+
+.hv-pricing .hv-heading {
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+
+.hv-pricing #pricing-title {
+  text-wrap: balance;
+}
+
+.hv-pricing #pricing-title em {
+  color: #ead1a0;
+}
+
+.hv-pricing .hv-pricing-grid {
+  --plan-gap: clamp(14px, 1.8vw, 26px);
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: min(88%, 350px);
+  gap: var(--plan-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 6px;
+  padding: 6px 6px 14px;
+  scrollbar-color: #8f8298 #211c26;
+}
+
+.hv-pricing .hv-price-card {
+  --plan-gold: #e4bf76;
+  --plan-gold-metal: linear-gradient(108deg, #d5a352 0%, #ffe9b4 33%, #f3cc7d 53%, #d5a352 72%, #ffe0a1 100%);
+  grid-column: auto;
+  scroll-snap-align: start;
+  min-width: 0;
+  padding: clamp(18px, 2.2vw, 32px);
+  border-radius: 16px;
+  border-color: #ffffff30;
+  background: linear-gradient(150deg, #29282d, #1b1b20 55%, #151519);
+  box-shadow: inset 0 1px 0 #ffffff20, 0 12px 26px #0003;
+}
+
+.hv-pricing :is(.hv-price-kicker, .hv-featured-label) {
+  min-height: 18px;
+  margin-bottom: 14px;
+  font-size: 10px;
+  color: #cfc5bc;
+}
+
+.hv-pricing .hv-price-card.hv-featured {
+  background:
+    radial-gradient(ellipse at 100% 0%, #51402b, transparent 62%),
+    linear-gradient(150deg, #302822, #1d191b 62%, #17151a);
+  border-color: #d8b56d;
+  box-shadow: inset 0 2px 0 #f5d894, 0 12px 26px #0003;
+}
+
+.hv-pricing .hv-featured .hv-featured-label {
+  align-self: flex-start;
+  padding: 4px 9px;
+  border: 1px solid #e4bf7670;
+  border-radius: 5px;
+  background: #10091966;
+  color: #ffe3a5;
+}
+
+.hv-pricing .hv-featured > ul {
+  border-top-color: #e4bf7655;
+}
+
+.hv-commercial .hv-pricing .hv-price-card:not(.hv-featured) .hv-button {
+  border-color: #f0e3d14d;
+  background: #f1ece5;
+  color: #211e23;
+}
+
+.hv-commercial .hv-pricing .hv-price-card:not(.hv-featured) .hv-button:hover {
+  background: #fff9ef;
+}
+
+.hv-commercial .hv-pricing .hv-featured .hv-button {
+  border-color: #e9c987;
+  background: linear-gradient(115deg, #ffedc2, #e5ba69);
+  color: #271a24;
+}
+
+.hv-commercial .hv-pricing .hv-featured .hv-button:hover {
+  background: #fff0ce;
+  color: #271a24;
+}
+
+.hv-pricing .hv-price-card h3 {
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.hv-pricing .hv-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 8px 0 14px;
+  color: #fff;
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-variant-numeric: tabular-nums;
+}
+
+.hv-pricing .hv-price strong {
+  color: #fff;
+  font-weight: 550;
+}
+
+.hv-pricing .hv-price-card h3 span {
+  color: #eed5a6;
+}
+
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .hv-pricing .hv-featured h3 span {
+      background-image: var(--plan-gold-metal);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+.hv-pricing .hv-price > span {
+  margin: 0;
+  color: #cfc5bc;
+}
+
+.hv-pricing .hv-price-card > p,
+.hv-pricing .hv-price-card li {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hv-pricing .hv-price-card > p {
+  min-height: 0;
+}
+
+.hv-pricing .hv-price-card > ul {
+  margin: 18px 0 22px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--hv-line);
+  gap: 9px;
+}
+
+.hv-pricing .hv-unit-note {
+  font-size: 11px;
+}
+
+.hv-pricing .hv-button,
+.hv-pricing .hv-text-link {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.hv-pricing .hv-pricing-terms {
+  margin-top: clamp(22px, 3vw, 38px);
+  padding-top: 14px;
+  border-top: 1px solid var(--hv-line);
+}
+
+.hv-pricing .hv-pricing-terms .hv-terms {
+  margin: 0;
+  font-size: 12px;
+}
+
+.hv-pricing .hv-pricing-terms .hv-text-link {
+  font-size: 13px;
+}
+
+.hv-pricing-controls {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .hv-pricing-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: -12px 6px 8px;
+  }
+
+  .hv-pricing-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #ead1a066;
+    border-radius: 50%;
+    background: #29232e;
+    color: #f6e5c4;
+    cursor: pointer;
+  }
+
+  .hv-pricing-controls button[aria-disabled="true"] {
+    opacity: .45;
+    cursor: default;
+  }
+
+  .hv-pricing-controls button:not([aria-disabled="true"]):hover {
+    background: #45344a;
+  }
+
+  .hv-pricing .hv-pricing-grid {
+    grid-auto-columns: calc((100% - 2 * var(--plan-gap)) / 3);
+  }
+
+  .hv-pricing .hv-price-card h3 {
+    min-height: 2.5em;
+    margin-bottom: 2px;
+  }
+
+  .hv-pricing .hv-price-card > p {
+    min-height: 4.8em;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 999px) {
+  .hv-pricing .hv-pricing-grid {
+    grid-auto-columns: calc((100% - var(--plan-gap)) / 2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hv-pricing .hv-button:active {
+    transform: scale(.98);
+    transition: transform 120ms var(--ease);
+  }
+}

@@ -1,0 +1,126 @@
+/* Chromatic layer only. All geometry, content, imagery and motion remain unchanged. */
+:root{--color-primary:#6426b8;--color-ink:#18151d;--color-graphite:#35145f;--color-lime:#6426b8;--color-highlight:#6d28d9;--color-gold:#c8922e;--color-paper:#ffffff;--surface:#ffffff;--surface-soft:#fcfbff;--surface-secondary:#f7f3fc;--surface-lavender:#f1edfa;--action:#6426b8;--action-hover:#35145f;--ink:#18151d;--text-secondary:#68636f;--brand-gold:#c8922e;--brand-gold-light:#f0c766;--border-subtle:#e8e2f0;color:var(--ink);background:var(--surface-soft)}
+::selection{background:#6426b8;color:#fff}
+button:focus-visible,a:focus-visible,.solution-card:focus-visible{outline-color:#6426b8}
+.green{color:#6426b8}
+.skip-link{background:#6426b8;color:#fff}
+/* Approved hero: retain every gradient stop, shadow size, alpha and border width. */
+.hero.hero-light{--hv-gold:#c8922e;--hv-gold-dark:#8e6b35;--hv-ink:#18151d;background:#fff;color:#18151d}
+.hero.hero-light h1{color:#18151d}
+.hero.hero-light h1 .green{color:#6426b8;background-image:linear-gradient(115deg,#35145f,#6426b8 60%,#6d28d9)}
+.hero.hero-light .hero-description,.hero.hero-light .hero-description::first-line{color:#68636f}
+.hero.hero-light .eyebrow{color:#795921}
+.hero.hero-light .eyebrow>span{background:#c8922e}
+.hero.hero-light .chips span{border-color:#e8e2f0;color:#68636f;background:#f7f3fc}
+.hero.hero-light .chips span:before{background:#c8922e}
+.hero.hero-light .primary-button{background:linear-gradient(115deg,#6d28d9,#6426b8);color:#fff;border-color:#6426b8;box-shadow:inset 0 1px 0 #fff7,0 5px 15px #35145f12}
+.hero.hero-light .primary-button svg{color:inherit}
+.hero.hero-light .primary-button:hover{background:linear-gradient(115deg,#6426b8,#35145f);border-color:#35145f;box-shadow:0 8px 22px #35145f22;color:#fff}
+.hero.hero-light .secondary-button{background:#ffffffa6;border-color:#e8e2f0;color:#35145f}
+.hero.hero-light .secondary-button:hover{background:#f7f3fc;border-color:#c5b4de;color:#6426b8}
+.hero.hero-light .hero-visual:before{background:radial-gradient(ellipse at 58% 52%,#bca2de25,transparent 64%)}
+.hero.hero-light .hero-visual:after{background:radial-gradient(ellipse,#35145f18,transparent 70%)}
+.hero.hero-light .hero-art img{filter:drop-shadow(0 14px 20px #35145f14)}
+.hero.hero-light .field-one{background:radial-gradient(ellipse,#bca2de20,transparent 65%)}
+.hero.hero-light .field-two{background:radial-gradient(ellipse,#bca2de18,transparent 66%)}
+.hero.hero-light .field-gold{background:radial-gradient(ellipse,#f0c76610,transparent 70%)}
+.hero.hero-light .hero-bottom{color:#68636f}
+.hero.hero-light .hero-bottom:before{background:linear-gradient(90deg,#e8e2f022,#e8e2f0aa,#e8e2f022)}
+.hero.hero-light .scroll-indicator{color:#68636f}
+.hero.hero-light .scroll-line{border-color:#d6cbe5}
+.hero.hero-light .scroll-line:after{background:#c8922e}
+.hero.hero-light .muted{color:#c8922e}
+/* Header, menu and existing states. */
+.site-header.nav-light{color:#18151d}
+.site-header.nav-light:before{background:linear-gradient(#ffffffed 0%,#ffffffcc 55%,transparent)}
+.site-header.nav-light .desktop-nav a,.site-header.nav-light .desktop-nav button{color:#68636f}
+.site-header.nav-light .desktop-nav a:hover,.site-header.nav-light .desktop-nav button:hover{color:#6426b8}
+.site-header.nav-light .desktop-nav a:after{background:#c8922e}
+.site-header.nav-light .nav-proposal{background:#6426b8;color:#fff;border-color:#6426b8}
+.site-header.nav-light .nav-proposal:hover{background:#35145f;border-color:#35145f;color:#fff}
+.site-header.nav-light .nav-menu-toggle{background:#ffffffb3;color:#35145f;border-color:#e8e2f0}
+.site-header.nav-light .circle-button:before{background:linear-gradient(135deg,#6426b830,transparent)}
+.site-header.nav-light .circle-button:hover{background:#6426b80c;border-color:#6426b850;color:#6426b8;box-shadow:0 5px 22px #35145f33}
+.site-header.nav-light .circle-button[aria-expanded='true']{background:#6426b812;border-color:#6426b855;color:#6426b8}
+.site-header.nav-light .project-menu{background:linear-gradient(135deg,#fff,#fcfbff);border-color:#e8e2f0;box-shadow:0 20px 60px #35145f16;color:#18151d}
+.site-header.nav-light .menu-label{color:#795921;border-color:#e8e2f0}
+.site-header.nav-light .project-menu a,.site-header.nav-light .project-menu button{color:#68636f}
+.site-header.nav-light .project-menu a:before,.site-header.nav-light .project-menu button:before{color:#8e6b35}
+.site-header.nav-light .project-menu a:hover,.site-header.nav-light .project-menu button:hover{background:#6426b80b;color:#6426b8}
+/* Solutions: original gallery, masks and motion are retained. Brand images are untouched. */
+.solutions-section{background:#fcfbff;color:#18151d}
+.solutions-section:before{background:radial-gradient(ellipse at 35% 0%,#f1edfa70,transparent 48%),radial-gradient(ellipse at 88% 10%,#c8922e09,transparent 35%)}
+.solution-label{border-color:#6426b826;background:#6426b806;color:#35145f}
+.solution-label>span{background:#c8922e;box-shadow:0 0 10px #c8922e22}
+.solution-title-green{color:#6426b8}
+.solution-subtitle{color:#68636f}
+.solution-cta{background:#6426b8;color:#fff}
+.solution-cta:hover{background:#35145f;color:#fff;box-shadow:0 8px 30px #6426b820}
+.solution-card{border-color:#e8e2f0;background:radial-gradient(ellipse at 50% 32%,color-mix(in srgb,var(--service-tone) 11%,transparent),transparent 67%),linear-gradient(140deg,#fff,#f7f3fc);box-shadow:0 8px 20px #35145f33}
+.solution-card:hover,.solution-card:focus-visible{border-color:color-mix(in srgb,#6426b8 45%,transparent);box-shadow:inset 0 1px 0 #ffffff0a,0 12px 25px #35145f55}
+.solution-card-art img{filter:drop-shadow(0 10px 12px #35145f55)}
+.solution-card-number{color:#8e6b35}
+.solution-card h3{color:#18151d}
+.solution-card p{color:#68636f}
+.solution-controls button{border-color:#e8e2f0;background:#6426b803;color:#68636f}
+.solution-controls button:hover{color:#6426b8;border-color:#6426b830}
+/* Problem, photo caption and editorial cards retain exactly the existing geometry. */
+.problem{background:#f7f3fc;color:#18151d}
+.problem:before{background:radial-gradient(ellipse at 0 60%,#6426b81a,transparent 50%),radial-gradient(ellipse at 100% 10%,#6426b812,transparent 45%)}
+.section-transition{background:linear-gradient(90deg,transparent,#6426b833,transparent)}
+.section-meta{border-color:#e8e2f0;color:#68636f}
+.section-meta>span:first-child{color:#6426b8}
+.small-square{background:#c8922e}
+.problem h2{color:#18151d}
+.problem h2 span{color:#6426b8}
+.store-photo{border-color:#e8e2f0;box-shadow:0 20px 55px #35145f55;background:#fff}
+.store-photo figcaption{color:#68636f;background:#fcfbff;border-color:#e8e2f0}
+.problem-intro{color:#68636f}
+.problem-intro strong{color:#35145f}
+.problem-step{border-color:#e8e2f0;background:linear-gradient(125deg,#6426b803,transparent)}
+.problem-step:hover{background:#6426b806;border-color:#6426b830}
+.step-number{color:#6426b8}
+.problem-step h3{color:#18151d}
+.problem-step p{color:#68636f}
+.problem-step>svg{color:#6426b8}
+.closing-note{color:#68636f}
+.status-dot{background:#c8922e}
+/* Existing proposal dialog and keyboard interactions. */
+.dialog-backdrop{background:#35145fbb}
+.contact-dialog{background:#fcfbff;color:#18151d;border-color:#6426b830}
+.contact-dialog .eyebrow{color:#8e6b35}
+.contact-dialog .green{color:#6426b8}
+.contact-dialog p:not(.eyebrow){color:#68636f}
+@media(max-width:800px){
+ .hero.hero-light .hero-visual:before{background:radial-gradient(ellipse,#bca2de20,transparent 70%)}
+ .hero.hero-light .hero-visual:after{background:radial-gradient(ellipse,#35145f17,transparent 70%)}
+ .hero.hero-light .hero-art img{filter:drop-shadow(0 10px 14px #35145f14)}
+}
+@media(prefers-reduced-motion:reduce){.solution-gallery{scrollbar-color:#6426b8 #f1edfa}}
+
+
+/* Desktop artwork: a broad lavender halo and a soft grounding shadow. */
+@media(min-width:801px){
+ .hero.hero-light .hero-visual:before{inset:-16% -2% -12%;background:radial-gradient(ellipse at 57% 48%,#bca2de38 0%,#e8e2f027 43%,transparent 70%),radial-gradient(ellipse at 76% 70%,#f0c76614,transparent 60%);filter:blur(38px)}
+ .hero.hero-light .hero-visual:after{left:14%;right:5%;height:11%;bottom:-1%;background:radial-gradient(ellipse,#35145f24,transparent 72%);filter:blur(18px)}
+ .hero.hero-light .hero-art img{filter:drop-shadow(0 18px 24px #35145f20)}
+}
+@media(min-width:801px) and (max-width:1150px){.hero.hero-light .hero-visual{width:118%;margin-left:-9%}}
+
+/* Mobile counterpart to the desktop artwork lighting. */
+@media(max-width:800px){
+ .hero.hero-light .hero-visual:before{inset:-5% -3%;background:radial-gradient(ellipse at 52% 48%,#bca2de38 0%,#e8e2f027 43%,transparent 70%),radial-gradient(ellipse at 72% 70%,#f0c76614,transparent 60%);filter:blur(28px)}
+ .hero.hero-light .hero-visual:after{left:12%;right:8%;height:9%;bottom:0;background:radial-gradient(ellipse,#35145f24,transparent 72%);filter:blur(14px)}
+ .hero.hero-light .hero-art img{filter:drop-shadow(0 12px 18px #35145f20)}
+}
+/* Keep the halo and contact shadow aligned with the visible mobile artwork. */
+@media(max-width:640px){
+ .hero.hero-light .hero-visual:before{inset:0 -3% -2%;background:radial-gradient(ellipse at 52% 45%,#bca2de38 0%,#e8e2f027 43%,transparent 70%),radial-gradient(ellipse at 72% 68%,#f0c76614,transparent 60%);filter:blur(25px)}
+ .hero.hero-light .hero-visual:after{bottom:3%;height:8%;left:13%;right:9%}
+}
+/* Use the ambient halo for depth, avoiding a clipped rectangular image shadow. */
+@media(max-width:640px){
+ .hero.hero-light .hero-art img{filter:none}
+ .hero.hero-light .hero-visual:before{inset:3% 0 2%;background:radial-gradient(ellipse at 52% 48%,#bca2de28,transparent 69%);filter:blur(28px)}
+ .hero.hero-light .hero-visual:after{bottom:3%;height:6%;left:20%;right:15%;background:radial-gradient(ellipse,#35145f18,transparent 72%);filter:blur(16px)}
+}

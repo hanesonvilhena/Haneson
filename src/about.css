@@ -1,0 +1,135 @@
+.hv-commercial .hv-about {
+  background: linear-gradient(180deg, var(--hv-paper), var(--hv-lavender));
+}
+
+.hv-about .hv-about-grid {
+  grid-template-areas: "brand heading" "brand copy";
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 20px clamp(28px, 6vw, 90px);
+}
+
+.hv-about .hv-about-heading {
+  grid-area: heading;
+  margin: 0;
+}
+
+.hv-about .hv-about-heading h2 {
+  max-width: 19ch;
+  text-wrap: balance;
+}
+
+.hv-about .hv-about-brand {
+  grid-area: brand;
+  align-self: center;
+  display: block;
+  margin: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  border-color: var(--hv-line);
+  border-radius: 18px;
+  box-shadow: 0 18px 46px #35145f26, 0 3px 10px #35145f12;
+}
+
+.hv-about-portrait {
+  overflow: hidden;
+  background: #160c29;
+}
+
+.hv-about .hv-about-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin: 0;
+}
+
+.hv-about-brand figcaption {
+  padding: clamp(16px, 2.2vw, 26px);
+  border-top: 1px solid var(--hv-line);
+  background: linear-gradient(110deg, var(--hv-paper), var(--hv-lavender));
+  text-align: left;
+}
+
+.hv-about-brand figcaption .hv-micro-label {
+  margin-bottom: 6px;
+}
+
+.hv-about-brand figcaption strong,
+.hv-about-brand figcaption small {
+  display: block;
+}
+
+.hv-about-brand figcaption strong {
+  color: var(--hv-ink);
+  font-size: 19px;
+}
+
+.hv-about-brand figcaption small {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.hv-about-copy {
+  grid-area: copy;
+  min-width: 0;
+}
+
+.hv-commercial .hv-about-copy .hv-about-story {
+  max-width: 59ch;
+  font-size: clamp(15px, 1.2vw, 17px) !important;
+  line-height: 1.7;
+}
+
+.hv-about .hv-checklist {
+  gap: 10px 20px;
+  padding-block: 16px;
+  border-block: 1px solid var(--hv-line);
+}
+
+.hv-about .hv-checklist li {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hv-about-copy .hv-button {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.hv-about-copy .hv-button:focus-visible {
+  outline-color: var(--hv-violet);
+}
+
+@media (max-width: 800px) {
+  .hv-about .hv-about-grid {
+    grid-template-areas: "heading" "brand" "copy";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .hv-about .hv-about-brand {
+    width: 100%;
+    max-width: 500px;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hv-about .hv-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .hv-about-copy .hv-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hv-about-copy .hv-button:active {
+    transform: scale(.98);
+    transition: transform 120ms var(--ease);
+  }
+}
