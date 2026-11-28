@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hanesonvilhena.github.io/Haneson/sitemap.xml
