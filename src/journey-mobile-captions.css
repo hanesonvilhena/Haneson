@@ -1,0 +1,35 @@
+/* Mobile descriptions precede each phone; desktop styling remains in journey-flow.css. */
+@media(max-width:800px){
+ .hv-journey-flow .jf-trace{display:none}
+ .hv-journey-flow .jf-chapter{gap:14px;scroll-margin-top:104px}
+ .hv-journey-flow .jf-copy,.hv-journey-flow .jf-scene:first-child .jf-copy{
+  position:relative;order:0;isolation:isolate;left:auto;bottom:auto;transform:none;
+  width:100%;max-width:none;margin:0;padding:12px 8px 10px 66px;
+  border:0;background:transparent;text-align:left;
+ }
+ .hv-journey-flow .jf-copy:before,.hv-journey-flow .jf-copy:after{content:none}
+ .hv-journey-flow .jf-copy .jf-step{position:static;min-height:17px;gap:7px;font-size:11px;font-weight:500;letter-spacing:.2px;color:#d3b3ef;line-height:1.5}
+ .hv-journey-flow .jf-copy .jf-step>span{
+  position:absolute;left:8px;top:15px;width:40px;height:44px;margin:0;
+  border:1px solid #cba6ee52;border-radius:12px;background:linear-gradient(145deg,#cba6ee18,#cba6ee03);
+  color:#cba6ee;font-size:17px;font-weight:500;
+  box-shadow:inset 0 1px 0 #ffffff0c;font-variant-numeric:tabular-nums;
+ }
+ .hv-commercial .hv-journey-flow .jf-copy h3{font-size:clamp(24px,6.6vw,29px);font-weight:500;line-height:1.12;letter-spacing:-.65px;margin:6px 0 7px;text-shadow:none}
+ .hv-commercial .hv-journey-flow .jf-copy p{font-size:14px;line-height:1.5;color:#ded4e8;max-width:34ch;text-shadow:none;text-wrap:pretty}
+ .hv-journey-flow .jf-copy .jf-click{width:12px;height:12px;opacity:.85;color:#cba6ee}
+ .hv-journey-flow .jf-phone video{height:calc(100svh - 290px);max-height:none}
+ .hv-journey-flow .jf-media{order:1}
+}
+/* Carry the same restrained lilac stage accents into the desktop presentation. */
+@media(min-width:801px){
+ .hv-journey-flow .jf-step,.hv-journey-flow .jf-in-view .jf-step{color:#d3b3ef}
+ .hv-journey-flow .jf-step>span{color:#cba6ee;border-color:#cba6ee52;background:linear-gradient(145deg,#cba6ee18,#cba6ee03)}
+ .hv-journey-flow .jf-in-view .jf-step>span{color:#cba6ee;border-color:#cba6ee85;box-shadow:0 0 0 5px #cba6ee0d}
+ .hv-journey-flow .jf-click{color:#cba6ee}
+}
+
+/* Hide a possible one-pixel video edge without scaling or cropping meaningful content. */
+@media(max-width:800px){
+ .hv-journey-flow .jf-phone video{clip-path:inset(0 1px 0 0 round 17px);background:#fff}
+}

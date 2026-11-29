@@ -4,7 +4,7 @@
 }
 
 .hv-final .cta-beam {
-  --cta-beam-trail: #8050bd;
+  --cta-beam-trail: #b98af7;
   --cta-beam-sweep-light: #ffffff80;
 }
 
@@ -20,7 +20,7 @@
 .cta-beam-rim {
   inset: -1px;
   overflow: hidden;
-  padding: 1px;
+  padding: 2px;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
@@ -31,7 +31,7 @@
   inset: 50% auto auto 50%;
   width: 150%;
   aspect-ratio: 1;
-  background: conic-gradient(from 0deg, transparent 0deg 340deg, var(--cta-beam-trail, #ffffff26) 353deg, white 360deg);
+  background: conic-gradient(from 0deg, transparent 0deg 305deg, var(--cta-beam-trail, #b89affbf) 333deg, var(--cta-beam-head, #fff) 356deg 360deg);
   transform: translate(-50%, -50%);
   content: "";
 }
@@ -39,6 +39,12 @@
 .cta-beam-rim::after,
 .cta-beam-sweep {
   opacity: 0;
+}
+
+[data-ambient-observed] .cta-beam:not([data-ambient-visible]) .cta-beam-rim::before,
+[data-ambient-observed] .cta-beam:not([data-ambient-visible]) .cta-beam-rim::after,
+[data-ambient-observed] .cta-beam:not([data-ambient-visible]) .cta-beam-sweep::before {
+  animation-play-state: paused;
 }
 
 .cta-beam-sweep {
@@ -94,5 +100,38 @@
 
   .cta-beam:hover .cta-beam-sweep::before {
     animation: cta-beam-shimmer 1.5s var(--ease) infinite;
+  }
+}
+
+.hv-price-card-beam {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .hv-price-card-beam {
+    --cta-beam-trail: #b28bffc2;
+    --cta-beam-head: #faf0ff;
+    display: block;
+    inset: 0;
+    z-index: 1;
+    container-type: size;
+  }
+
+  .hv-featured .hv-price-card-beam {
+    --cta-beam-trail: #e6b761ca;
+    --cta-beam-head: #fff2ca;
+  }
+
+  .hv-price-card-beam::before {
+    width: max(150%, 960px);
+    width: 145cqmax;
+    animation-duration: 3s;
+  }
+
+  .hv-price-card-beam::after { content: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hv-price-card-beam { background: var(--cta-beam-trail); }
+    .hv-price-card-beam::before { content: none; }
   }
 }

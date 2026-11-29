@@ -1,0 +1,113 @@
+import RevealText from './RevealText'
+import { useEffect, useRef, useState } from 'react'
+import { Monitor, Store } from 'lucide-react'
+import { siteConfig } from './siteConfig'
+import './ecosystem.css'
+
+type Connection = { id: string; path: string; delay: number; output?: boolean }
+const channels = [
+  { name: 'Perfil no Google', file: 'google meu negócio logo.webp' },
+  { name: 'Instagram', file: 'instagram.webp' },
+  { name: 'Facebook', file: 'facebook.webp' },
+  { name: 'WhatsApp', file: 'whatsapp.webp' },
+  { name: 'Google Ads', file: 'google ads.webp' },
+  { name: 'Meta Ads', file: 'meta ads.webp' },
+  { name: 'Google Analytics', file: 'google anali.webp' },
+  { name: 'Tag Manager', file: 'google tag manager.webp' },
+]
+const asset = (file: string) => import.meta.env.BASE_URL + 'assets/' + encodeURIComponent(file)
+
+export default function EcosystemSection() {
+  const diagram = useRef<HTMLDivElement>(null)
+  const [connections, setConnections] = useState<Connection[]>([])
+  const [size, setSize] = useState({ width: 1100, height: 560 })
+
+  useEffect(() => {
+    const container = diagram.current
+    if (!container) return
+    let frame = 0
+    let disposed = false
+    const measure = () => {
+      frame = 0
+      if (disposed) return
+      const bounds = container.getBoundingClientRect()
+      const phone = container.querySelector<HTMLElement>('.ec-site-link')?.getBoundingClientRect()
+      const machine = container.querySelector<HTMLElement>('.ec-washer-anchor')?.getBoundingClientRect()
+      if (!phone || !machine || !bounds.width) return
+      const mobile = window.matchMedia('(max-width: 700px)').matches
+      const hubX = phone.left - bounds.left + phone.width / 2
+      const hubY = phone.top - bounds.top + phone.height / 2
+      const paths: Connection[] = [...container.querySelectorAll<HTMLElement>('.ec-logo')].map((node, index) => {
+        const nodeBounds = node.getBoundingClientRect()
+        const x = nodeBounds.left - bounds.left + nodeBounds.width / 2
+        const y = nodeBounds.top - bounds.top + nodeBounds.height / 2
+        const rightSide = x > hubX
+        const startX = x + (rightSide ? -1 : 1) * nodeBounds.width / 2
+        const endX = phone.left - bounds.left + (rightSide ? phone.width : 0)
+        const endY = hubY + (mobile ? (index % 4 - 1.5) * 22 : (index - 3.5) * 9)
+        const control = (startX + endX) / 2
+        return { id: 'channel-' + index, path: `M ${startX} ${y} C ${control} ${y}, ${control} ${endY}, ${endX} ${endY}`, delay: index * .1 }
+      })
+      const fromX = mobile ? hubX : phone.right - bounds.left
+      const fromY = mobile ? phone.bottom - bounds.top + 73 : hubY
+      const toX = mobile ? machine.left - bounds.left + machine.width * .5 : machine.left - bounds.left + machine.width * .2
+      const toY = mobile ? machine.top - bounds.top + 15 : machine.top - bounds.top + machine.height * .5
+      const path = mobile
+        ? `M ${fromX} ${fromY} C ${fromX} ${fromY + 30}, ${toX} ${toY - 25}, ${toX} ${toY}`
+        : `M ${fromX} ${fromY} C ${fromX + 65} ${fromY}, ${toX - 65} ${toY}, ${toX} ${toY}`
+      paths.push({ id: 'to-laundry', path, delay: 2.9, output: true })
+      setSize({ width: bounds.width, height: bounds.height })
+      setConnections(previous => JSON.stringify(previous) === JSON.stringify(paths) ? previous : paths)
+    }
+    const schedule = () => { if (!frame && !disposed) frame = requestAnimationFrame(measure) }
+    const resize = new ResizeObserver(schedule)
+    resize.observe(container)
+    const phone = container.querySelector('.ec-phone')
+    if (phone) resize.observe(phone)
+    const images = [...container.querySelectorAll('img')]
+    images.forEach(img => img.addEventListener('load', schedule))
+    const visible = new IntersectionObserver(([entry]) => {
+      container.toggleAttribute('data-ec-visible', entry.isIntersecting && !document.hidden)
+      if (entry.isIntersecting) container.setAttribute('data-ec-entered', '')
+    }, { threshold: .1 })
+    visible.observe(container)
+    const visibility = () => {
+      const rect = container.getBoundingClientRect()
+      container.toggleAttribute('data-ec-visible', !document.hidden && rect.bottom > 0 && rect.top < innerHeight)
+    }
+    document.addEventListener('visibilitychange', visibility)
+    window.addEventListener('resize', schedule, { passive: true })
+    void document.fonts.ready.then(schedule)
+    schedule()
+    return () => {
+      disposed = true
+      cancelAnimationFrame(frame)
+      resize.disconnect()
+      visible.disconnect()
+      images.forEach(img => img.removeEventListener('load', schedule))
+      document.removeEventListener('visibilitychange', visibility)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [])
+
+  return <section id="solucoes" className="hv-section hv-ecosystem" aria-labelledby="ecosystem-title">
+    <span id="a-solucao" className="hv-anchor-alias" aria-hidden="true"/>
+    <div className="ec-inner">
+      <header className="ec-heading"><p className="ec-kicker">A solução</p><RevealText as="h2" id="ecosystem-title"><span className="ec-title-line">Todos os canais</span>{' '}<span className="ec-title-line">conectados.</span></RevealText><RevealText as="p" variant="body">Google, redes sociais e anúncios conectados ao seu site para levar mais clientes até sua lavanderia.</RevealText></header>
+      <figure className="ec-figure" aria-labelledby="ec-caption">
+        <div ref={diagram} className="ec-diagram">
+          <svg className="ec-connections" viewBox={`0 0 ${size.width} ${size.height}`} aria-hidden="true" preserveAspectRatio="none">
+            {connections.map(connection => <path key={connection.id} d={connection.path} className={connection.output ? 'ec-line ec-line-output' : 'ec-line'}/>)}
+          </svg>
+          <div className="ec-pulses" aria-hidden="true">{connections.map(connection => <span key={connection.id} className={`ec-pulse${connection.output ? ' ec-pulse-output' : ''}`} style={{ offsetPath: `path('${connection.path}')`, animationDelay: `${connection.delay}s` }}/>)}</div>
+          <div className="ec-tools">{channels.map((channel, index) => <div key={channel.name} className={`ec-tool ec-tool-${index}`}>
+            <div className="ec-logo"><img src={asset(channel.file)} alt="" width={48} height={48} loading="lazy" decoding="async"/></div><span>{channel.name}</span>
+          </div>)}</div>
+          <div className="ec-site"><a className="ec-site-link" href={siteConfig.projectUrl} target="_blank" rel="noopener noreferrer" aria-label="Ver o site real da Lavanderia Itaipu (nova aba)"><div className="ec-phone"><img src={asset('ecosystem-site-mobile.jpeg')} alt="Site da Lavanderia Itaipu exibido no celular" width={668} height={1280} loading="lazy" decoding="async"/></div></a><p className="ec-site-label ec-destination-label"><Monitor aria-hidden="true"/><span>Seu site</span></p></div>
+          <div className="ec-laundry"><div className="ec-washer-anchor"><img className="ec-washer-image" src={asset('Maquina.webp')} alt="Conjunto de máquinas que representa sua lavanderia" width={700} height={1120} loading="lazy" decoding="async"/></div><p className="ec-destination-label"><Store aria-hidden="true"/><span>Sua lavanderia</span></p></div>
+        </div>
+        <figcaption id="ec-caption" className="hv-sr-only">Perfil no Google, Instagram, Facebook, WhatsApp, Google Ads, Meta Ads, Google Analytics e Tag Manager conectados ao site, que direciona o cliente à lavanderia.</figcaption>
+      </figure>
+    </div>
+  </section>
+}

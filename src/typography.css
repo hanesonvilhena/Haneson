@@ -1,0 +1,57 @@
+/* Original, unmodified variable webfont supplied with the project. */
+@font-face {
+  font-family: 'Panchang';
+  src: url('/assets/Panchang-Variable.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Official Fontshare variable webfont, served locally without modifications. */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/assets/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bevellier';
+  src: url('/assets/Bevellier-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root { --font-sans: 'Satoshi', sans-serif; --font-display: 'Bevellier', sans-serif; font-family: var(--font-sans); }
+body, button, input, textarea, select { font-family: var(--font-sans); }
+.hv-commercial { font-family: var(--font-sans); }
+
+.hero.hero-light h1 {
+  container-type: inline-size;
+  font-family: var(--font-display);
+  font-size: 0;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+.hero.hero-light h1 .headline-line {
+  font-size: clamp(18px, 7.6cqw, 56px);
+  letter-spacing: -.04em;
+  line-height: 1.2;
+}
+.hero.hero-light .hero-description { font-weight: 400; line-height: 1.85; }
+.hv-commercial :is(h2, h3, h4) { letter-spacing: -.035em; }
+.hv-commercial h2 { font-weight: 500; }
+.hv-commercial :is(h3, h4) { font-weight: 500; }
+.hv-commercial p { font-weight: 400; }
+.hv-commercial .hv-about-story { font-weight: 400; }
+.hv-commercial .hv-about-story strong { font-weight: 700; }
+.hv-commercial .hv-price { letter-spacing: -.05em; }
+.journey-problem .journey-mobile-carousel-count { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .hero.hero-light h1 { margin-block: 24px 22px; }
+  .hero.hero-light .hero-description { font-size: 14px; }
+}

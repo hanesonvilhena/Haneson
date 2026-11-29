@@ -1,0 +1,17 @@
+/* Small readability adjustments to the approved mobile hero. */
+.hero.hero-light.impulse-hero h1 .headline-line{word-spacing:.2em;font-size:clamp(28px,11.3cqw,110px)}
+@media(max-width:800px){
+ .hero.hero-light.impulse-hero .eyebrow{
+  width:min(100%,360px);justify-content:center;gap:7px;min-height:34px;padding:7px 10px;
+  font-size:clamp(8.5px,2.45vw,10px);line-height:1.45;letter-spacing:.055em;
+ }
+ .hero.hero-light.impulse-hero .eyebrow>svg{width:16px;height:16px;flex:none}
+ .hero.hero-light.impulse-hero h1{margin-top:8px}
+ .hero.hero-light.impulse-hero .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px 10px;margin-top:16px}
+ .hero.hero-light.impulse-hero .chips>span{
+  display:flex;align-items:center;justify-content:flex-start;gap:6px;min-width:0;min-height:26px;
+  padding:0;border:0;background:none;font-size:8.5px;line-height:1.5;letter-spacing:.015em;text-align:left;white-space:normal;
+ }
+ .hero.hero-light.impulse-hero .chips>span>svg{width:16px;height:16px;flex:none}
+ .hero.hero-light.impulse-hero .chips>span:before{content:none}
+}

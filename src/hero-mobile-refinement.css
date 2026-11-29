@@ -1,0 +1,27 @@
+/* The label remains inline on desktop; only mobile receives the larger badge and services. */
+.hero.hero-light.impulse-hero .eyebrow>.hero-eyebrow-label{display:inline;width:auto;background:transparent}
+@media(max-width:800px){
+ .hero.hero-light.impulse-hero .eyebrow{
+  display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  width:min(100%,340px);padding:10px 13px;min-height:48px;
+  border:1px solid #d9c9e9;border-radius:10px;background:#ffffffbf;
+  color:#58377c;font-size:clamp(11px,2.85vw,12px);line-height:1.5;letter-spacing:.055em;font-weight:500;
+ }
+ .hero.hero-light.impulse-hero .eyebrow>.hero-eyebrow-label{display:block;min-width:0}
+ .hero.hero-light.impulse-hero .hero-eyebrow-label>span{display:block}
+ .hero.hero-light.impulse-hero .eyebrow>svg{width:20px;height:20px;flex:none;color:#906a2c}
+ .hero.hero-light.impulse-hero .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:none;gap:10px;margin:18px 0 0}
+ .hero.hero-light.impulse-hero .chips>span{
+  display:flex;align-items:center;justify-content:flex-start;gap:9px;min-width:0;min-height:58px;
+  padding:11px 10px;border:1px solid #e4dceb;border-radius:10px;background:#ffffffa8;
+  color:#534361;font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0;white-space:normal;text-align:left;
+ }
+ .hero.hero-light.impulse-hero .chips>span:before,.hero.hero-light.impulse-hero .chips>span:after{content:none}
+ .hero.hero-light.impulse-hero .chips>span>svg{width:22px;height:22px;flex:none;color:#7844a6}
+ .hero.hero-light.impulse-hero .hero-visual{isolation:isolate}
+ .hero.hero-light.impulse-hero .hero-visual-halo{
+  display:block;position:absolute;inset:5% -2% 1%;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 42% 48%,#c09ae833,transparent 68%),radial-gradient(ellipse at 74% 67%,#edc97d24,transparent 58%);opacity:.6;
+ }
+ .hero.hero-light.impulse-hero .hero-art-drift{animation:none;transform:none}
+}

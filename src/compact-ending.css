@@ -1,0 +1,8 @@
+/* A short handoff from the plans to the questions, without two extra sections. */
+.hv-commercial .hv-hiring-note{display:flex;align-items:baseline;justify-content:center;gap:12px 20px;padding:22px 0 0;margin:28px 0 0;border-top:1px solid #d8c9e2;font-size:14px;line-height:1.65;color:#74617f;scroll-margin-top:110px;text-wrap:pretty}
+.hv-hiring-note strong{font-family:'Satoshi',sans-serif;font-size:14px;font-weight:600;color:#553168;flex:none}
+.hv-commercial .hv-section.hv-faq-section{padding:48px 0 58px;background:#fff;scroll-margin-top:100px}
+.hv-commercial .hv-faq-section .hv-faq-layout{margin-top:0;padding-top:0;border-top:0}
+.hv-commercial .hv-faq-section #faq-title{font-size:31px;font-weight:500;line-height:1.3;letter-spacing:-1px;margin:18px 0}
+.hv-footer#contato{scroll-margin-top:100px}
+@media(max-width:800px){.hv-commercial .hv-hiring-note{display:block;text-align:center;padding-top:19px;margin-top:23px;font-size:14px;line-height:1.65}.hv-hiring-note strong{display:block;margin-bottom:5px}.hv-commercial .hv-section.hv-faq-section{padding:36px 0 44px}.hv-commercial .hv-faq-section .hv-faq-layout{gap:26px}.hv-commercial .hv-faq-section #faq-title{font-size:28px}}

@@ -1,4 +1,4 @@
-# Haneson Vilhena · Presença digital para lavanderias
+# Impulse IA Digital · Presença digital para lavanderias
 
 Site comercial de página única em português, com portfólio interativo, planos, perguntas frequentes e contato pelo WhatsApp. O HTML de produção é gerado no build. React ativa a navegação e os efeitos no navegador.
 
@@ -19,7 +19,12 @@ A prévia de desenvolvimento costuma abrir em http://127.0.0.1:5173.
 | --- | --- |
 | src/App.tsx | Hero, navegação e inicialização de movimento |
 | src/CommercialSections.tsx | Seções comerciais, galeria e perguntas frequentes |
-| src/ProblemSection.tsx | Jornada interativa com capturas do celular |
+| src/EcosystemSection.tsx | Abertura do ecossistema: ferramentas conectadas ao site e à lavanderia |
+| src/ToolExplanations.tsx | Cinco explicações das ferramentas, com rolagem vertical e efeitos leves |
+| src/ProblemSection.tsx | Jornada interativa de três etapas com vídeos no celular |
+| src/impulse-hero.css | Hero desktop/mobile e navbar flutuante em cápsula |
+| src/hero-signature.css | Cenário iluminado da Hero, cartões, luz ao mouse e espaçamentos |
+| src/itaipu-typography.css | Clash Display Semibold nos títulos e Archivo nos textos, como na referência Itaipu |
 | src/siteConfig.ts | Preços, serviços, condições e links comerciais |
 | src/*.css | Estilos da página e arquivos específicos por seção |
 | public/assets e public/portfolio | Imagens, fonte e capturas servidas pelo site |

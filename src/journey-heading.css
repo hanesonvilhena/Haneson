@@ -1,0 +1,28 @@
+/* A clearer introduction to the three-step journey, using the existing Satoshi family. */
+.hv-commercial .hv-journey-flow.hv-section{padding-top:72px}
+.hv-journey-flow .jf-header{display:block;text-align:center;border:0;padding:0;margin:0 auto 48px;max-width:850px}
+.hv-journey-flow .jf-header>div{width:100%}
+.hv-commercial .hv-journey-flow .jf-eyebrow{font-size:11px;font-weight:650;letter-spacing:1.5px;text-transform:uppercase;color:#edc97d;margin:0 0 17px;line-height:1.5}
+.hv-commercial .hv-journey-flow .jf-header h2{font-family:var(--font-sans,'Satoshi',sans-serif);font-size:clamp(40px,4.8vw,66px);font-weight:750;line-height:1.08;letter-spacing:-2.3px;margin:0;text-wrap:balance;color:#fbf8ff}
+.hv-journey-flow .jf-header h2>span{display:block}
+.hv-journey-flow .jf-header h2>span:last-child{color:#edc97d}
+.hv-commercial .hv-journey-flow .jf-header-intro{font-size:17px;font-weight:400;line-height:1.6;color:#d7cedf;max-width:550px;margin:20px auto 0}
+@media(max-width:800px){
+ .hv-commercial .hv-journey-flow.hv-section{padding-top:42px}
+ .hv-journey-flow .jf-header{margin:0 8px 26px}
+ .hv-commercial .hv-journey-flow .jf-eyebrow{font-size:10px;letter-spacing:1.2px;margin-bottom:13px}
+ .hv-commercial .hv-journey-flow .jf-header h2{font-size:clamp(28px,7.9vw,43px);font-weight:750;letter-spacing:-1.1px;line-height:1.12;max-width:none}
+ .hv-commercial .hv-journey-flow .jf-header-intro{font-size:14px;line-height:1.55;margin-top:14px;max-width:none}
+}
+
+/* Distinguish the section introduction from the individual steps on mobile. */
+@media(max-width:800px){
+ .hv-journey-flow .jf-header{padding-bottom:26px;margin-bottom:24px;border-bottom:1px solid #e5d9f020}
+ .hv-commercial .hv-journey-flow .jf-header-intro{color:#c2b8cd;font-size:13px;line-height:1.6}
+ .hv-journey-flow .jf-copy,.hv-journey-flow .jf-scene:first-child .jf-copy{
+  padding:14px 12px 14px 66px;border:1px solid #e5d9f01a;border-radius:14px;
+  background:linear-gradient(120deg,#ffffff06,#ffffff02);
+ }
+ .hv-journey-flow .jf-copy .jf-step>span{top:17px;left:12px;width:36px;height:40px;border-radius:10px}
+ .hv-commercial .hv-journey-flow .jf-copy h3{font-size:24px;letter-spacing:-.4px;line-height:1.18;margin:5px 0 7px;font-weight:500}
+}

@@ -37,6 +37,10 @@
   line-height: 1.35;
 }
 
+.hv-monthly .hv-monthly-card .hv-monthly-plan-split {
+  text-transform: none;
+}
+
 .hv-monthly .hv-monthly-card .hv-price {
   margin: 8px 0 10px;
   color: var(--hv-deep-violet);

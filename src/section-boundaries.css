@@ -1,0 +1,10 @@
+/* Keep straight boundaries independently of the site's original color palette. */
+.hero.hero-light,
+.hv-commercial .hv-section,
+.hv-commercial .journey-problem,
+.hv-commercial .hv-footer {
+  border-radius: 0;
+  clip-path: none;
+}
+.hv-commercial .journey-problem .journey-background::after,
+.hv-commercial .hv-pricing::after { content: none; }

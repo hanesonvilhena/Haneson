@@ -1,0 +1,8 @@
+/* Same locally served font files used by the current Itaipu reference site. */
+@font-face{font-family:'Clash Display';src:url('/assets/clash-display.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url('/assets/archivo.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+:root{--font-display:'Clash Display',Arial,sans-serif;--font-sans:'Archivo',Arial,sans-serif;font-family:var(--font-sans)}
+body,button,input,textarea,select,.hv-commercial{font-family:var(--font-sans)}
+.hero.hero-light h1,.hv-commercial :is(h2,h3,h4){font-family:var(--font-display);font-weight:600}
+.hv-commercial .hv-journey-flow .jf-header h2,.hv-commercial .hv-journey-flow .jf-copy h3{font-family:var(--font-display);font-weight:600}
+.hero.hero-light.impulse-hero h1 .headline-line{font-family:var(--font-display);font-size:clamp(28px,11.5cqw,110px);font-weight:600;letter-spacing:-.04em;line-height:1.06}

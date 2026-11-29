@@ -1,0 +1,13 @@
+/* Semantic lines avoid browser-dependent balancing; text remains free to wrap at zoom. */
+@media(max-width:700px){
+ .hv-commercial :is(.hv-ecosystem,.te-section){-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .hv-commercial .ec-heading h2{font-size:clamp(28px,7.3vw,36px);letter-spacing:-.65px;line-height:1.12;text-wrap:wrap;max-width:none}
+ .ec-title-line,.te-title-line,.te-heading-line{display:block}
+ .hv-commercial .ec-heading>p:last-child{max-width:none;line-height:1.6;text-wrap:pretty}
+ .te-card,.te-featured .te-card{padding-inline:16px}
+ .hv-commercial .te-copy{width:100%;max-width:none}
+ .hv-commercial .te-copy h3,.hv-commercial .te-featured h3{font-size:clamp(21px,5.9vw,26px);line-height:1.18;letter-spacing:-.4px;word-spacing:.02em;max-width:none;text-wrap:wrap}
+ .hv-commercial .te-copy p,.hv-commercial .te-featured .te-copy p{font-size:15px;line-height:1.65;width:100%;max-width:none;text-wrap:pretty}
+ .hv-commercial .te-heading h2{font-size:clamp(24px,6.7vw,30px);line-height:1.16;max-width:none;letter-spacing:-.6px;word-spacing:.02em;text-wrap:wrap}
+}
+@media(max-width:700px){.ec-title-line,.te-title-line,.te-heading-line{overflow-wrap:anywhere}}

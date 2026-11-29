@@ -21,7 +21,7 @@ async function copyOutput(dir = '') {
       if (error.code === 'ENOENT') return false
       throw error
     })
-    if (original && !['_headers', 'inter-latin.woff2'].includes(item.name) && !runtimeText.includes(item.name) && !runtimeText.includes(encodeURIComponent(item.name))) {
+    if (original && !['_headers', 'inter-latin.woff2', 'panchang-FFL.txt'].includes(item.name) && !runtimeText.includes(item.name) && !runtimeText.includes(encodeURIComponent(item.name))) {
       omitted.push(file)
       continue
     }

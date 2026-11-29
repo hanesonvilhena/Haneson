@@ -1,0 +1,45 @@
+/* Small accents, composited motion, and no changes to the approved layout. */
+.site-header .impulse-nav-contact{--cta-beam-trail:#d6ac66;--cta-beam-head:#fff0c9;--cta-beam-sweep-light:#edc97d35}
+.site-header .impulse-nav-contact .cta-beam-rim{padding:1px}
+.hv-journey-flow .jf-copy{isolation:isolate}
+.jf-card-light{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1}
+.jf-card-light:before{content:'';position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(100deg,transparent,#edc97d12,transparent);opacity:0;transform:translateX(-150%) skewX(-18deg)}
+.jf-card-light:after{content:'';position:absolute;inset:0;border:1px solid #edc97d55;border-radius:inherit;opacity:0}
+@keyframes premium-quiet-shine{
+  0%{transform:translateX(-100%) skewX(-15deg);opacity:0}
+  3%{opacity:1}
+  18%{transform:translateX(200%) skewX(-15deg);opacity:0}
+  100%{transform:translateX(200%) skewX(-15deg);opacity:0}
+}
+@keyframes premium-card-shine{
+  0%{transform:translateX(-150%) skewX(-18deg);opacity:0}
+  15%{opacity:1}
+  100%{transform:translateX(400%) skewX(-18deg);opacity:0}
+}
+@keyframes premium-card-rim{0%,100%{opacity:0}35%{opacity:.7}}
+@media(prefers-reduced-motion:no-preference){
+ :is(.hero .primary-button,.impulse-nav-contact) .cta-beam-sweep{opacity:1}
+ .hero .primary-button .cta-beam-sweep:before{animation:premium-quiet-shine 8s var(--ease) 1.2s 3 both}
+ .site-header .impulse-nav-contact .cta-beam-sweep:before{animation:premium-quiet-shine 10s var(--ease) 3s 2 both}
+ .site-header .impulse-nav-contact .cta-beam-rim:before,.site-header .impulse-nav-contact .cta-beam-rim:after{animation-duration:5s}
+ .jf-copy[data-light-revealed] .jf-card-light:before{animation:premium-card-shine 1.1s var(--ease) .1s 1 both}
+ .jf-copy[data-light-revealed] .jf-card-light:after{animation:premium-card-rim 1.4s var(--ease) .1s 1 both}
+ [data-ambient-observed] .jf-copy:not([data-ambient-visible]) .jf-card-light:before,
+ [data-ambient-observed] .jf-copy:not([data-ambient-visible]) .jf-card-light:after{animation-play-state:paused}
+}
+@media(hover:hover) and (pointer:fine){
+ .jf-card-light:after{transition:opacity 200ms var(--ease)}
+ .jf-copy:hover .jf-card-light:after{opacity:.45}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .hero .primary-button:hover .cta-beam-sweep:before,
+ .site-header .impulse-nav-contact:hover .cta-beam-sweep:before{animation:cta-beam-shimmer 1s var(--ease) 1;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .jf-card-light:before,.jf-card-light:after{animation:none!important}
+ .site-header .impulse-nav-contact .cta-beam-rim:before,.site-header .impulse-nav-contact .cta-beam-rim:after,
+ :is(.hero .primary-button,.impulse-nav-contact) .cta-beam-sweep:before{animation:none!important}
+}
+@media(hover:hover) and (pointer:fine){.jf-copy:hover .jf-card-light:after{animation:none;opacity:.45}}
+/* Desktop captions are editorial text, so their light effect has no rectangular rim. */
+@media(min-width:801px){.hv-journey-flow .jf-card-light:after{content:none!important}}

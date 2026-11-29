@@ -1,0 +1,6 @@
+/* A quieter mobile type scale; desktop composition is intentionally outside this query. */
+@media(max-width:800px){
+ .hero.hero-light.impulse-hero h1{margin:10px 0 14px}
+ .hero.hero-light.impulse-hero h1 .headline-line{font-size:clamp(26px,8.7cqw,36px);line-height:1.12;letter-spacing:-.025em;word-spacing:.14em}
+ .hero.hero-light.impulse-hero .hero-description{font-size:clamp(14px,3.85vw,15.5px);font-weight:400;line-height:1.6;letter-spacing:0;max-width:none;text-wrap:pretty}
+}

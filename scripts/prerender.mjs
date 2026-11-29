@@ -17,12 +17,12 @@ const vite = await createServer({ appType: 'custom', server: { middlewareMode: t
 try {
   const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
   const { siteConfig } = await vite.ssrLoadModule('/src/siteConfig.ts')
-  const markup = renderToString(createElement(App)).replace(/(\b(?:src|href|srcSet|imageSrcSet)=")\/(?=(?:assets|portfolio)\/)/g, '$1./')
+  const markup = renderToString(createElement(App)).replace(/(\b(?:src|href|poster|srcSet|imageSrcSet)=")\/(?=(?:assets|portfolio)\/)/g, '$1./')
     .replace(/, \/(?=(?:assets|portfolio)\/)/g, ', ./')
   const template = await readFile(`${out}/index.html`, 'utf8')
   if (!template.includes('<div id="root"></div>')) throw new Error('Marcador HTML de renderização não encontrado.')
 
-  const provider = { '@type': 'Person', name: 'Haneson Vilhena' }
+  const provider = { '@type': 'Organization', name: 'Impulse IA Digital' }
   if (publicUrl) provider.url = publicUrl.href
   const data = {
     '@context': 'https://schema.org',

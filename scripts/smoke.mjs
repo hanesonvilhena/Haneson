@@ -39,18 +39,20 @@ try {
     await page.locator('.hero-art img').evaluate(img => img.decode())
     const anchors = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map(a => a.hash).filter(hash => !document.getElementById(hash.slice(1))))
     assert.deepEqual(anchors, [], name + ': âncoras inválidas')
-    await page.getByRole('button', { name: 'Abrir menu' }).click()
-    await page.locator('#project-menu').getByRole('link', { name: 'Portfólio' }).click()
-    await page.locator('#project-menu').waitFor({ state: 'hidden' })
+    const desktopPortfolio = page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Portfólio' })
+    if (await desktopPortfolio.isVisible()) await desktopPortfolio.click()
+    else await page.getByRole('navigation', { name: 'Navegação do rodapé' }).getByRole('link', { name: 'Portfólio' }).click()
+    assert.match(await page.locator('.impulse-nav-contact').getAttribute('href'), /^https:\/\/wa\.me\/5547991509369\?text=/)
+    assert.equal(await page.locator('.nav-menu-toggle, .hero-motion-toggle').count(), 0)
     assert.equal(new URL(page.url()).hash, '#portfolio')
-    for (const [tab, total] of [['Google', 4], ['Instagram', 2], ['Anúncios', 6]]) {
-      await page.getByRole('tab', { name: tab, exact: true }).click()
-      const panel = page.locator('#portfolio [role="tabpanel"]:visible')
-      for (const img of await panel.locator('figure img').all()) {
+    for (const [chapter, total] of [['google', 4], ['instagram', 2], ['anuncios', 6]]) {
+      const panel = page.locator('#portfolio-' + chapter)
+      await panel.scrollIntoViewIfNeeded()
+      for (const img of await panel.locator('.pf-gallery img').all()) {
         await img.scrollIntoViewIfNeeded()
         await img.evaluate(img => img.decode())
       }
-      await panel.locator('figure a').first().click()
+      await panel.locator('.pf-main-image').click()
       const dialog = page.getByRole('dialog')
       await dialog.getByText(`1 / ${total}`, { exact: true }).waitFor()
       await dialog.getByRole('button', { name: 'Próxima foto' }).click()

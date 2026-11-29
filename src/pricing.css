@@ -1,4 +1,4 @@
-.hv-commercial .hv-pricing {
+.hv-commercial :is(.hv-pricing, .hv-journey-flow) {
   --hv-text: #ded9d5;
   --hv-line: #fff1dd2b;
   background:
@@ -179,38 +179,37 @@
 }
 
 .hv-pricing-controls {
-  display: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: -12px 6px 8px;
 }
 
-@media (min-width: 1000px) {
-  .hv-pricing-controls {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin: -12px 6px 8px;
-  }
+.hv-pricing-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ead1a066;
+  border-radius: 50%;
+  background: #29232e;
+  color: #f6e5c4;
+  cursor: pointer;
+  touch-action: manipulation;
+}
 
-  .hv-pricing-controls button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid #ead1a066;
-    border-radius: 50%;
-    background: #29232e;
-    color: #f6e5c4;
-    cursor: pointer;
-  }
+.hv-pricing-controls button[aria-disabled="true"] {
+  opacity: .45;
+  cursor: default;
+}
 
-  .hv-pricing-controls button[aria-disabled="true"] {
-    opacity: .45;
-    cursor: default;
-  }
-
+@media (hover: hover) {
   .hv-pricing-controls button:not([aria-disabled="true"]):hover {
     background: #45344a;
   }
+}
 
+@media (min-width: 1000px) {
   .hv-pricing .hv-pricing-grid {
     grid-auto-columns: calc((100% - 2 * var(--plan-gap)) / 3);
   }

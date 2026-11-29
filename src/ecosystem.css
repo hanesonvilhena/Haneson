@@ -1,0 +1,62 @@
+/* Tools > mobile website > local laundry: an SVG-backed, responsive diagram. */
+.hv-commercial .hv-section.hv-ecosystem{background:radial-gradient(ellipse at 50% 42%,#f1eaf950,transparent 68%),#fcfbff;padding:72px 0 52px;color:#211c29;overflow:hidden}
+.ec-inner{width:calc(100% - 64px);max-width:1120px;margin-inline:auto}
+.ec-heading{text-align:center;max-width:790px;margin:0 auto 34px}
+.hv-commercial .ec-kicker{color:#946e2f;font-size:10px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:17px}
+.hv-commercial .ec-heading h2{font-family:var(--font-display);font-size:clamp(34px,4.1vw,56px);font-weight:600;line-height:1.1;letter-spacing:-1.8px;margin:0 0 16px;color:#211c29;text-wrap:balance}
+.hv-commercial .ec-heading>p:last-child{font-size:18px;line-height:1.55;color:#75667e}
+.ec-figure{margin:0}
+.ec-diagram{position:relative;height:560px;isolation:isolate}
+.ec-connections,.ec-pulses,.ec-tools{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ec-connections{overflow:visible;z-index:0}
+.ec-line{fill:none;stroke:#dcd4e5;stroke-width:1.4;stroke-linecap:round}
+.ec-line-output{stroke:#cab2e1;stroke-width:2}
+.ec-pulses{z-index:1;overflow:visible}
+.ec-pulse{position:absolute;left:0;top:0;width:35px;height:3px;border-radius:5px;background:linear-gradient(90deg,transparent,#a06ed5 60%,#e7c684);offset-anchor:100% 50%;offset-rotate:auto;opacity:0;pointer-events:none}
+.ec-pulse-output{width:42px;height:4px;background:linear-gradient(90deg,transparent,#9d61d7 60%,#d4ae69)}
+.ec-tool{position:absolute;left:15%;width:140px;display:flex;align-items:center;flex-direction:column;transform:translate(-50%,-24px);z-index:2}
+.ec-logo{display:grid;place-items:center;width:48px;height:48px;flex:none;border:1px solid #e6dfed;background:#fff;border-radius:50%;box-shadow:0 4px 15px -8px #3d285a50,inset 0 1px 0 #fff}
+.ec-logo img{display:block;width:38px;height:38px;object-fit:contain}
+.ec-tool>span{display:block;margin-top:5px;font-size:11px;line-height:1.3;color:#66566f;text-align:center}
+.ec-tool-0{top:6%}.ec-tool-1{top:18%}.ec-tool-2{top:30%}.ec-tool-3{top:42%}.ec-tool-4{top:54%}.ec-tool-5{top:66%}.ec-tool-6{top:78%}.ec-tool-7{top:90%}
+.ec-site{position:absolute;left:56%;top:98px;transform:translateX(-50%);z-index:3;width:158px;text-align:center}
+.ec-site-link{display:block;border-radius:24px}
+.ec-site-link:focus-visible{outline:2px solid #8253b1;outline-offset:6px}
+.ec-phone{position:relative;padding:7px 4px;border:1px solid #b9b3c2;background:linear-gradient(115deg,#fff,#e5e0e9,#fff);border-radius:23px;box-shadow:0 20px 45px -25px #4c2b6a70,inset 0 0 0 1px #fff;overflow:hidden}
+.ec-phone:before{content:'';position:absolute;left:40%;right:40%;top:2px;height:2px;border-radius:3px;background:#b5acbf}
+.ec-phone img{display:block;width:100%;height:auto;border-radius:17px}
+.hv-commercial .ec-site-label{font-size:14px;font-weight:500;line-height:1.4;color:#633b88;margin-top:13px}
+.ec-laundry{position:absolute;left:86%;top:40px;width:280px;transform:translateX(-50%);z-index:2;text-align:center}
+.ec-washer-image{display:block;width:100%;height:auto}
+.hv-commercial .ec-laundry>p{font-size:14px;color:#4f3b5d;line-height:1.4;margin-top:5px}
+@keyframes ec-signal{0%{offset-distance:0%;opacity:0}12%,80%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ .ec-pulse{animation:ec-signal 4s linear infinite;animation-play-state:paused}
+ .ec-diagram[data-ec-visible] .ec-pulse{animation-play-state:running}
+}
+@media(hover:hover) and (pointer:fine){.ec-site-link{transition:transform 160ms var(--ease)}.ec-site-link:hover{transform:translateY(-2px)}}
+@media(max-width:900px) and (min-width:701px){.ec-site{left:52%;width:145px}.ec-laundry{left:84%;width:230px}.ec-tool{left:12%}}
+@media(max-width:700px){
+ .hv-commercial .hv-section.hv-ecosystem{padding:48px 0 30px}
+ .ec-inner{width:calc(100% - 32px)}
+ .ec-heading{margin-bottom:18px}
+ .hv-commercial .ec-kicker{font-size:9px;margin-bottom:12px}
+ .hv-commercial .ec-heading h2{font-size:clamp(29px,8.1vw,40px);line-height:1.12;letter-spacing:-.8px;margin-bottom:12px}
+ .hv-commercial .ec-heading>p:last-child{font-size:15px;line-height:1.5}
+ .ec-diagram{height:690px;max-width:450px;margin-inline:auto}
+ .ec-tool{width:78px;left:12%;transform:translate(-50%,-22px)}
+ .ec-logo{width:44px;height:44px}
+ .ec-logo img{width:35px;height:35px}
+ .ec-tool>span{font-size:10px;line-height:1.3;margin-top:5px;max-width:78px}
+ .ec-tool-0,.ec-tool-4{top:38px}.ec-tool-1,.ec-tool-5{top:116px}.ec-tool-2,.ec-tool-6{top:194px}.ec-tool-3,.ec-tool-7{top:272px}
+ .ec-tool-4,.ec-tool-5,.ec-tool-6,.ec-tool-7{left:88%}
+ .ec-site{left:50%;top:70px;width:clamp(104px,30vw,130px)}
+ .ec-phone{border-radius:19px;padding:6px 3px}
+ .ec-phone img{border-radius:14px}
+ .hv-commercial .ec-site-label{font-size:13px;margin-top:11px}
+ .ec-laundry{left:50%;top:370px;width:170px}
+ .hv-commercial .ec-laundry>p{font-size:13px;margin-top:5px}
+ .ec-pulse{width:22px;height:2.5px}
+ .ec-pulse-output{width:30px;height:3px}
+}
+@media(prefers-reduced-motion:reduce){.ec-pulse{display:none;animation:none}.ec-site-link{transition:none}}

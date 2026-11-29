@@ -1,33 +1,34 @@
 export const siteConfig = {
   whatsapp: '5547991509369',
-  projectUrl: 'https://hanesonvilhena.github.io/site-lavanderia/',
+  projectUrl: 'https://1lavanderiaitaipu.com.br/niteroi/',
   instagramUrl: 'https://www.instagram.com/1lavanderiaexpress.niteroi/',
   googleProfileUrl: 'https://share.google/iksnz6hpnCLZjaRYJ',
   messages: {
-    proposal: 'Olá, Haneson! Gostaria de uma proposta para fortalecer a presença digital da minha lavanderia.',
-    monthly: 'Olá, Haneson! Quero saber mais sobre a contratação de gestão mensal para minha lavanderia.',
-    payment: 'Olá, Haneson! Tenho dúvidas sobre as formas de pagamento e o parcelamento da implantação.',
-    questions: 'Olá, Haneson! Gostaria de tirar dúvidas sobre os serviços para lavanderias self-service.',
+    proposal: 'Olá, equipe da Impulse IA! Gostaria de uma proposta para fortalecer a presença digital da minha lavanderia.',
+    monthly: 'Olá, equipe da Impulse IA! Quero saber mais sobre a contratação de gestão mensal para minha lavanderia.',
+    payment: 'Olá, equipe da Impulse IA! Tenho dúvidas sobre as formas de pagamento e o parcelamento da implantação.',
+    questions: 'Olá, equipe da Impulse IA! Gostaria de tirar dúvidas sobre os serviços para lavanderias self-service.',
+    neighborhood: 'Olá, equipe da Impulse IA! Quero garantir a exclusividade do meu bairro para minha lavanderia. Gostaria de consultar a disponibilidade e contratar os serviços. Minha cidade e bairro são:',
   },
   terms: {
-    implementation: 'Preços por unidade. Implantação única. Domínio, investimento em anúncios e serviços de terceiros cobrados separadamente.',
+    implementation: 'Valores por loja, com implantação única. Domínio, anúncios e serviços de terceiros são pagos à parte.',
     monthlyMinimum: 'Contrato mínimo de seis meses',
-    monthly: 'para gestão de tráfego pago. A verba de anúncios é paga separadamente pelo cliente. A mensalidade refere-se à prestação de serviços.',
+    monthly: 'para gestão de tráfego pago. É nessa contratação que criamos e configuramos as campanhas nas plataformas escolhidas e acompanhamos os resultados. A verba de anúncios é paga separadamente pelo cliente.',
     installment: 'O parcelamento tem acréscimo. Os valores em 10x consideram a taxa de 11,06% da operadora como referência e estão sujeitos à confirmação da taxa real.',
   },
 }
 
 export const implementationPlans = [
-  { id: 'site', name: 'Site Essencial', price: 690, installment: 77.58, description: 'Dê à sua unidade um endereço próprio, com as informações que o cliente procura antes da visita.', features: ['Site responsivo', 'Fotos, serviços e horários', 'Localização e botões de contato'] },
-  { id: 'google', name: 'Site + Google Maps', price: 890, installment: 100.07, description: 'Tenha um site profissional e organize as informações que os clientes consultam no Google e no Maps.', features: ['Tudo do Site Essencial', 'Organização do perfil no Google', 'Otimização inicial das informações'] },
-  { id: 'social', name: 'Site + Redes Sociais', price: 990, installment: 111.32, description: 'Apresente a mesma identidade visual no seu site, no Instagram e no Facebook.', features: ['Tudo do Site Essencial', 'Identidade visual dos perfis', 'Personalização de Instagram e Facebook'] },
-  { id: '360', name: 'Presença Digital 360°', price: 1190, installment: 133.80, description: 'Reúna site, Google Maps, Instagram e Facebook em um único pacote de implantação.', features: ['Site profissional', 'Otimização inicial do Google Maps', 'Personalização de Instagram e Facebook'] },
-  { id: 'complete', name: 'Aceleração Digital Completa', price: 1390, installment: 156.29, description: 'Inclui o Presença Digital 360°, medição de interações e a estrutura inicial para anunciar no Google.', features: ['Tudo da Presença Digital 360°', 'Google Tag Manager e Google Analytics 4', 'Configuração de eventos e conversões', 'Estrutura inicial do Google Ads', 'Estrutura inicial do Meta Ads'], featured: true },
+  { id: 'site', name: 'Site Essencial', price: 790, installment: 88.82, description: 'Apresente sua lavanderia com um site profissional e acompanhe as visitas que ele recebe.', features: ['Site adaptado ao celular e ao computador', 'Fotos, serviços e horários', 'Localização e botões de contato', 'Instalação do Pixel da Meta', 'Instalação do Google Tag Manager (GTM)', 'Instalação do Google Analytics 4'] },
+  { id: 'google', name: 'Site + Perfil da Empresa no Google', price: 990, installment: 111.31, description: 'Combine seu site com um perfil bem cuidado no Google para ajudar mais pessoas a encontrar sua lavanderia.', features: ['Tudo do Site Essencial', 'Organização e configuração do perfil no Google', 'SEO local: ajustes para buscas na sua região', 'Criação e organização de imagens', 'Preparação das postagens iniciais', 'Configuração para medir as ações no perfil', 'Integração do perfil com o site e as ferramentas de medição'] },
+  { id: 'social', name: 'Site + Redes Sociais', price: 1090, installment: 122.55, description: 'Mostre uma lavanderia bem apresentada no site, no Instagram e no Facebook, com identidade e informações alinhadas.', features: ['Tudo do Site Essencial', 'Personalização do Instagram e do Facebook', 'Fotos de perfil e capas padronizadas', 'Organização das informações e dos contatos', 'Links entre o site e as redes sociais'] },
+  { id: '360', name: 'Presença Digital 360°', price: 1290, installment: 145.04, description: 'Conecte seu site, o perfil no Google e as redes sociais para que o cliente reconheça sua loja e encontre as informações certas em cada canal.', features: ['Tudo do Site + Perfil da Empresa no Google', 'Personalização do Instagram e do Facebook', 'Fotos de perfil, capas e informações padronizadas', 'Links de contato conectados ao site', 'Identidade e informações alinhadas entre os canais'] },
+  { id: 'complete', name: 'Aceleração Digital Completa', price: 1490, installment: 167.53, description: 'Sua presença digital completa, com o site configurado para medir ações e enviar dados de conversão ao Google e à Meta.', features: ['Tudo da Presença Digital 360°', 'Configuração dos eventos da Meta no site', 'Tags e eventos do site via GTM e Google Analytics 4', 'Instalação e configuração da API de Conversões da Meta', 'Ajustes para evitar a contagem duplicada de eventos', 'Medição de cliques no WhatsApp e pedidos de rota', 'Testes para conferir o envio correto dos dados'], scopeNote: 'Este pacote prepara o site. A criação e a configuração das campanhas no Google Ads e no Meta Ads fazem parte da gestão mensal, contratada à parte.', featured: true },
 ]
 export const monthlyPlans = [
-  { id: 'ads', name: 'Google Ads Local', price: 397, description: 'Acompanhamos e ajustamos suas campanhas de busca local. Você recebe um relatório mensal de desempenho.' },
-  { id: 'ads-meta', name: 'Google Ads + Meta Ads', price: 647, description: 'Gerenciamos campanhas no Google e na Meta, com ajustes, relatórios e até dois novos criativos estáticos por mês.' },
-  { id: 'content', name: 'Conteúdo para Redes Sociais', price: 247, addon: true, description: 'Mantenha o perfil atualizado com quatro posts estáticos por mês, com legendas e agendamento.' },
+  { id: 'ads', name: 'Google Ads +', nameDetail: 'Perfil da Empresa no Google', price: 497, description: 'Criamos e gerenciamos suas campanhas no Google. Otimizamos o perfil da loja, com quatro publicações e um relatório de resultados por mês.' },
+  { id: 'ads-meta', name: 'Google Ads + Meta Ads', price: 747, description: 'Criamos e gerenciamos suas campanhas no Google e na Meta, com ajustes, relatórios e até duas novas imagens para anúncios por mês.' },
+  { id: 'content', name: 'Conteúdo para Redes Sociais', price: 247, addon: true, description: 'Mantenha o perfil atualizado com quatro publicações em imagem por mês, com legendas e agendamento.' },
 ]
 export const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: value % 1 ? 2 : 0 })
 export const commercialPhoneLabel = () => siteConfig.whatsapp.replace(/^(\d{2})(\d{2})(\d{5})(\d{4})$/, '+$1 ($2) $3-$4')
@@ -35,5 +36,5 @@ export function whatsappUrl(message: string) {
   return /^\d{12,15}$/.test(siteConfig.whatsapp) ? `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(message)}` : null
 }
 export function planMessage(plan: typeof implementationPlans[number]) {
-  return `Olá, Haneson! Tenho interesse no plano ${plan.name}, por ${brl(plan.price)} à vista por unidade. Gostaria de conversar sobre minha lavanderia.`
+  return `Olá, equipe da Impulse IA! Tenho interesse no plano ${plan.name}, por ${brl(plan.price)} à vista por unidade. Gostaria de conversar sobre minha lavanderia.`
 }

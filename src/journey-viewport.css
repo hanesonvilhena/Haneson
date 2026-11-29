@@ -1,0 +1,37 @@
+/* One mobile chapter uses the expanded browser height, with a small allowed overshoot. */
+@media(max-width:800px){
+ .hv-journey-flow{--jf-stage-height:calc(100vh + 40px)}
+ @supports(height:100lvh){.hv-journey-flow{--jf-stage-height:calc(100lvh + 40px)}}
+ .hv-journey-flow .jf-scene{padding-bottom:32px;scroll-margin-top:var(--jf-nav-offset,88px)}
+ .hv-journey-flow .jf-scene:last-child{padding-bottom:0}
+ .hv-journey-flow .jf-chapter{
+  min-height:calc(var(--jf-stage-height) - var(--jf-nav-offset,88px));
+  gap:18px;scroll-margin-top:var(--jf-nav-offset,88px);padding-bottom:max(10px,env(safe-area-inset-bottom));
+ }
+ .hv-journey-flow .jf-copy{flex:none}
+ .hv-journey-flow .jf-media{flex:none;margin-top:0}
+ .hv-journey-flow .jf-phone video{
+  height:max(120px,min(
+   calc(var(--jf-stage-height) - var(--jf-nav-offset,88px) - var(--jf-caption-space,152px) - var(--jf-phone-chrome,30px) - 18px - max(10px,env(safe-area-inset-bottom))),
+   calc((min(100vw - 38px,506px)) * 19 / 9)
+  ));
+  max-height:none;width:auto;max-width:100%;
+ }
+}
+
+
+/* Approved descriptions flow naturally into all available caption space. */
+.hv-commercial .hv-journey-flow .jf-copy{width:100%;max-width:none}
+.hv-commercial .hv-journey-flow .jf-copy p{width:100%;max-width:none;margin:0;text-wrap:pretty;overflow-wrap:break-word}
+@media(max-width:800px){
+ .hv-commercial .hv-journey-flow .jf-copy,.hv-commercial .hv-journey-flow .jf-scene:first-child .jf-copy{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;padding:7px 8px}
+ .hv-commercial .hv-journey-flow .jf-copy .jf-step,.hv-commercial .hv-journey-flow .jf-copy h3{grid-column:2}
+ .hv-commercial .hv-journey-flow .jf-copy h3{margin:4px 0 4px}
+ .hv-commercial .hv-journey-flow .jf-copy p{grid-column:1/-1;font-size:clamp(12px,3.75vw,14px);line-height:1.45;text-wrap:wrap}
+}
+
+@media(min-width:801px){.hv-commercial .hv-journey-flow .jf-copy p{max-width:430px;font-size:17px;line-height:1.5}}
+
+/* Approximately one CSS centimetre more phone, within the available viewport. */
+@media(min-width:801px){.hv-journey-flow .jf-media{max-width:298px}.hv-journey-flow .jf-phone video{max-height:calc(100svh - 152px)}}
+@media(max-width:800px){.hv-journey-flow .jf-copy .jf-step>span{top:11px}}

@@ -1,0 +1,9 @@
+/* Image motion only; approved badge, services and desktop composition are unchanged. */
+@media(max-width:800px){
+ .hero.hero-light.impulse-hero .hero-visual{isolation:isolate}
+ .hero.hero-light.impulse-hero .hero-visual-halo{
+  display:block;position:absolute;inset:5% -2% 1%;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 42% 48%,#c09ae833,transparent 68%),radial-gradient(ellipse at 74% 67%,#edc97d24,transparent 58%);opacity:.6;
+ }
+ .hero.hero-light.impulse-hero .hero-art-drift{animation:none;transform:none}
+}

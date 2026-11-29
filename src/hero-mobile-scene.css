@@ -1,0 +1,29 @@
+/* The complete approved desktop scene, composed for narrow screens. */
+@media(max-width:900px){
+ .hero.hero-light.impulse-hero .hero-visual{width:100%;max-width:460px;padding:122px 0 104px;margin:0 auto 2px;isolation:isolate}
+ .hero.impulse-hero .hero-message-dock{display:contents}
+ .hero.impulse-hero .hero-stage-atmosphere{display:block;border-radius:25px}
+ .hero.impulse-hero .hero-stage-label{display:flex;top:14px;left:14px;font-size:8px;z-index:1}
+ .hero.impulse-hero .hero-stage-connectors{display:block;color:#a077cd50}
+ .hero.impulse-hero .hero-stage-grid{background-size:26px 26px}
+ .hero.impulse-hero .hero-message-dock .hero-search-card{inset:38px auto auto 0;width:55%;max-width:235px}
+ .hero.impulse-hero .hero-message-dock .hero-contact-card{inset:62px 0 auto auto;width:43%;max-width:190px}
+ .hero.impulse-hero .hero-message-dock .hero-site-card{inset:auto auto 9px 6%;width:59%;max-width:245px}
+ .hero.impulse-hero .hero-message-dock .hero-floating-card-inner{padding:10px 9px;gap:7px;border-radius:13px;min-width:0}
+ .hero.impulse-hero .hero-message-dock .hero-card-desktop-label{display:inline}
+ .hero.impulse-hero .hero-message-dock .hero-card-desktop-message{display:block}
+ .hero.impulse-hero .hero-message-dock .hero-card-mobile-message,.hero.impulse-hero .hero-message-dock .hero-card-mobile-label{display:none}
+ .hero.impulse-hero .hero-message-dock .hero-floating-card small{font-size:7px;line-height:1.3;letter-spacing:.06em}
+ .hero.impulse-hero .hero-message-dock .hero-floating-card strong{font-size:clamp(10px,2.8vw,12px);line-height:1.4;font-weight:500}
+ .hero.impulse-hero .hero-message-dock .hero-card-icon{display:grid;width:25px;height:29px;border-radius:9px}
+ .hero.impulse-hero .hero-message-dock .hero-card-icon>svg{width:15px;height:15px}
+ .hero.impulse-hero .hero-message-dock .hero-card-searchline{display:flex;margin-top:5px;padding-top:5px;gap:3px;font-size:7px;line-height:1.3}
+ .hero.impulse-hero .hero-message-dock .hero-card-searchline>svg{width:9px;height:9px;flex:none}
+ .hero.impulse-hero .hero-message-dock .hero-card-site-line{display:flex;height:13px;margin-top:6px;gap:3px}
+ .hero.impulse-hero .hero-card-site-line i{width:9px;height:5px}
+ .hero.impulse-hero .hero-card-site-line i:nth-child(2n){height:8px}
+ .hero.impulse-hero .hero-card-site-line i:nth-child(3n){height:12px}
+ .hero.impulse-hero .hero-message-dock .hero-card-cursor{display:block;width:18px;height:18px;right:10px;bottom:12px}
+ .hero.hero-light.impulse-hero .hero-art{width:100%;aspect-ratio:1678/937;overflow:visible}
+ .hero.hero-light.impulse-hero .hero-art img{position:static;inset:auto;width:100%;height:auto;margin:0}
+}

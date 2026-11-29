@@ -1,0 +1,14 @@
+/* Itaipu word reveal, bounded to keep long subtitles immediately readable. */
+[data-text-reveal] .reveal-word{display:inline-block;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ [data-text-reveal][data-text-state=waiting] .reveal-word{opacity:0;filter:blur(6px);transform:translateY(.35em)}
+ [data-text-reveal][data-text-state=shown] .reveal-word{opacity:1;filter:blur(0);transform:none;transition:opacity .75s var(--ease),transform .75s var(--ease),filter .75s var(--ease);transition-delay:var(--reveal-delay,0ms)}
+ [data-text-reveal=body][data-text-state=waiting] .reveal-word{filter:blur(4px);transform:translateY(.2em)}
+ [data-text-reveal=body][data-text-state=shown] .reveal-word{transition-duration:.6s}
+ [data-text-reveal=hero][data-text-state=waiting] .reveal-word{filter:blur(5px);transform:translateY(.22em)}
+ [data-text-reveal=hero][data-text-state=shown] .reveal-word{transition-duration:.7s}
+}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){[data-text-reveal][data-text-state=waiting] .reveal-word{filter:blur(4px)}}
+@media(prefers-reduced-motion:reduce){[data-text-reveal] .reveal-word{opacity:1;filter:none;transform:none;transition:none}}
+/* Keep the hero's approved gradient visible on separately composited words. */
+.hero h1 .green .reveal-word{background:inherit;background-clip:text;-webkit-background-clip:text}

@@ -1,0 +1,45 @@
+/* Three separate surfaces: pale section, white explanation, deep violet demonstration. */
+.hv-commercial .te-section{--te-ink:#2b2532;--te-copy:#655f6c;--te-violet:#63348b;--te-gold:#8a6631;--te-line:#d2c8dc}
+.hv-commercial .hv-section.te-section{background:#f0edf4}
+.hv-commercial .te-section .te-card{background:#fff;border-color:var(--te-line);box-shadow:0 10px 28px -18px #39234e38}
+.te-section .te-card:before{background:radial-gradient(ellipse at 95% 0%,#eadff230,transparent 55%)}
+.te-section .te-meta{color:#675b70}
+.te-section .te-number{color:var(--te-gold);border-color:#e1cfac;background:linear-gradient(135deg,#fff,#faf5e9)}
+.hv-commercial .te-section .te-copy h3,.hv-commercial .te-section .te-heading h2{color:var(--te-ink)}
+.hv-commercial .te-section .te-copy p,.hv-commercial .te-section .te-heading p{color:var(--te-copy)}
+.te-section .te-heading{border-color:var(--te-line)}
+.te-section .te-demo{background:linear-gradient(135deg,#251831,#45265b);border-color:#573a6d}
+.te-section .te-demo-frame{background:#fff;border-color:#ded2e8}
+.te-section .te-demo-halo{background:radial-gradient(ellipse at 65% 35%,#a879cf80,transparent 70%)}
+.te-section .te-demo-site-note{color:#f0debf}
+.te-section .te-demo-site-note svg{color:#e5c480}
+.te-section .te-demo-phone{border-color:#e9e2ef;outline-color:#b49bc9}
+.te-section .te-demo-search{background:#f7f5f9;border-color:#ebe6ef}
+.te-section .te-demo-result{background:#f5effa;border-color:#d6c3e6}
+.te-section .te-demo-posts span{background:linear-gradient(135deg,#ebe2f3,#f7f4fa);color:#6e5185}
+.te-section .te-demo-posts span:nth-child(2){background:linear-gradient(135deg,#eddfc1,#fcf8f0);color:#7f612e}
+.te-section .te-demo-chart>div:first-child i{background:linear-gradient(#e5ca91,#b58a49)}
+.te-section .te-demo-chart>div:nth-child(2) i{background:linear-gradient(#b999d2,#895dae)}
+.te-section .te-demo-chart>div:nth-child(3) i{background:linear-gradient(#d6cbdc,#b9a8c5)}
+.te-section .te-demo-route{color:#6b3b91}
+.te-section .te-demo-result>svg,.te-section .te-demo-chart-note svg{color:var(--te-gold)}
+.te-footer a.te-cta{--cta-beam-trail:#d8ac65;--cta-beam-head:#fff0c9;--cta-beam-sweep-light:#ebce954f;min-height:58px;padding:16px 26px;gap:25px;border:1px solid #b89bcf;border-radius:14px;background:linear-gradient(110deg,#1a0d29 0%,#421b65 52%,#7136a1 100%);color:#fff;font-family:'Satoshi',sans-serif;font-size:15px;font-weight:600;box-shadow:0 9px 23px -13px #5c2c8a7a,inset 0 1px 0 #ffffff21;touch-action:manipulation;transition:transform 180ms var(--ease)}
+.te-cta>span:not(.cta-beam-decoration),.te-cta>svg{position:relative;z-index:1}
+.te-cta>svg{color:#f3dfb5;width:19px;height:19px;flex:none}
+.te-cta .cta-beam-rim{padding:1.5px}
+.te-cta .cta-beam-sweep{opacity:1}
+.te-cta .cta-beam-sweep:before{background:linear-gradient(100deg,transparent 20%,#e9ce973d 48%,#fff4d658 50%,transparent 76%)}
+.te-footer a.te-cta:focus-visible{outline:2px solid #9d753d;outline-offset:5px}
+.te-footer a.te-cta:active{transform:scale(.985)}
+@keyframes te-cta-sheen{0%,5%{transform:translateX(-110%) skewX(-15deg);opacity:0}10%{opacity:1}32%,100%{transform:translateX(180%) skewX(-15deg);opacity:0}}
+@media(prefers-reduced-motion:no-preference){.te-cta .cta-beam-rim:before,.te-cta .cta-beam-rim:after{animation-duration:4.5s}.te-cta .cta-beam-sweep:before{animation:te-cta-sheen 6s var(--ease) infinite}}
+@media(hover:hover) and (pointer:fine){.te-footer a.te-cta:hover{transform:translateY(-2px);color:#fff;background:linear-gradient(110deg,#1a0d29 0%,#421b65 52%,#7136a1 100%)}.te-footer a.te-cta:active{transform:translateY(0) scale(.985)}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.te-cta:hover .cta-beam-sweep:before{animation:cta-beam-shimmer 1.2s var(--ease) 1}}
+@media(max-width:700px){.te-footer a.te-cta{min-height:58px;font-size:15px;padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){.te-cta .cta-beam-rim:before,.te-cta .cta-beam-rim:after,.te-cta .cta-beam-sweep:before{animation:none!important}.te-footer a.te-cta{transition:none!important;transform:none!important}}
+/* The tools heading shares the hero's approved purple gradient. */
+.hv-commercial .te-heading h2{color:#603186}
+@supports(background-clip:text){
+ .hv-commercial .te-heading h2 .reveal-word{background-image:linear-gradient(105deg,#29113f,#542276 65%,#703b98);background-size:500% 100%;background-position:calc(var(--reveal-order,0)*20%) 0;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+}
+@media(forced-colors:active){.hv-commercial .te-heading h2 .reveal-word{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText}}

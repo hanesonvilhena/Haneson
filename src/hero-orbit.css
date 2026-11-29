@@ -75,9 +75,12 @@
   outline-offset: 3px;
 }
 
-.hero:has(.is-motion-paused) .cta-beam-rim::after,
-.hero:has(.is-motion-paused) :is(.cta-beam-rim, .cta-beam-sweep)::before,
-.hero:has(.is-motion-paused) .light-field {
+main:has(.hero-visual.is-motion-paused) .cta-beam-rim::after,
+main:has(.hero-visual.is-motion-paused) :is(.cta-beam-rim, .cta-beam-sweep)::before,
+.hero:has(.is-motion-paused) .light-field,
+.hero:has(.is-motion-paused) .hero-visual::before,
+[data-ambient-observed] .hero:not([data-ambient-visible]) .light-field,
+[data-ambient-observed] .hero:not([data-ambient-visible]) .hero-visual::before {
   animation-play-state: paused;
 }
 
