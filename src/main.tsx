@@ -1,6 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App'
+import { applyMobileTextCompatibility } from './mobile-text-compat'
+applyMobileTextCompatibility()
 const root = document.getElementById('root')!
 const app = <StrictMode><App/></StrictMode>
 if (root.hasChildNodes()) hydrateRoot(root, app)
@@ -43,3 +45,4 @@ import './solution-mobile-type.css'
 import './hero-mobile-type.css'
 
 import './investment-redesign.css'
+import './mobile-browser-compat.css'

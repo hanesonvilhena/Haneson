@@ -43,6 +43,11 @@ function Contact({ message, children, plan }: { message: string; children: strin
 
 const planIcons = [Monitor, MapPin, MessageCircle, Globe2, Sparkles]
 const planScopes = ['Seu endereço na internet', 'Site e busca local', 'Site, Instagram e Facebook', 'Seus canais conectados', 'Canais e medição no site']
+function PlanName({ name }: { name: string }) {
+  if (name.endsWith('no Google')) return <>{name.slice(0, -9)}<bdi className="ip-name-group">no Google</bdi></>
+  if (name.startsWith('Aceleração Digital')) return <><bdi className="ip-name-group">Aceleração Digital</bdi>{name.slice(18)}</>
+  return <>{name}</>
+}
 const channels = [
   { name: 'Perfil no Google', file: 'google meu negócio logo.webp' },
   { name: 'Instagram', file: 'instagram.webp' },
@@ -117,7 +122,7 @@ export function PricingSection() {
             <span className="ip-card-light" aria-hidden="true"/>
             <div className="ip-plan-top"><span className="ip-tool-icon"><Icon size={23} aria-hidden="true"/></span><span className="ip-scope">{plan.featured ? 'O pacote mais completo' : planScopes[index]}</span></div>
             <PlanVisual index={index}/>
-            <h3 id={`pricing-${plan.id}`}>{plan.name}</h3>
+            <h3 id={`pricing-${plan.id}`}><PlanName name={plan.name}/></h3>
             <div className="ip-value"><strong>{brl(plan.price)}</strong><span>à vista / por unidade</span></div>
             <p className="ip-description">{plan.description}</p>
             <ul role="list">{plan.features.map(feature => <li key={feature}><Check size={16} aria-hidden="true"/><span>{feature}</span></li>)}</ul>

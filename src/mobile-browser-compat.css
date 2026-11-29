@@ -1,0 +1,19 @@
+/* Keep the white opening below the initial viewport, even on tall phones.
+   svh is stable while the browser controls expand/collapse; no scroll reflow. */
+.ip-name-group{display:contents}
+@media(max-width:800px){
+ .hero.hero-light.impulse-hero{
+  min-height:calc(100vh + 24px);
+  min-height:calc(100svh + 24px);
+ }
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .ip-plan h3{overflow-wrap:break-word}
+
+ /* WebKit 18 can split even a short balanced line at every word when
+    word-spacing is nonzero. Preserve fonts, sizes, widths and animation. */
+ html[data-word-spacing-wrap-bug] .hv-commercial :is(h2,h3,h4,.end-contact>span){word-spacing:normal!important}
+ html[data-word-spacing-wrap-bug] .hv-commercial .ip-plan h3{text-wrap:wrap}
+ html[data-pretty-wrap-balances] .hv-commercial :is(p,.ip-plan h3){text-wrap:wrap}
+ html[data-pretty-wrap-balances] .hero.hero-light.impulse-hero .hero-description{text-wrap:wrap}
+ html:is([data-word-spacing-wrap-bug],[data-pretty-wrap-balances]) .ip-name-group{display:inline-block;white-space:nowrap}
+}
