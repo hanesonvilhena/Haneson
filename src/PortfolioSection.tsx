@@ -22,8 +22,9 @@ const googlePrints:Print[]=[
  {file:'google-galeria.jpg',height:2341,width:1284,title:'Galeria do Perfil da Empresa no Google'},
 ]
 const instagramPrints:Print[]=[
- {file:'instagram-captura-1.jpg',height:2541,width:1284,title:'Perfil real da unidade no Instagram'},
- {file:'instagram-captura-2.jpg',height:2559,width:1284,title:'Publicações e fotos da lavanderia'},
+ {file:'instagram-atual-1.jpg',height:1600,width:848,title:'Perfil atualizado da unidade no Instagram'},
+ {file:'instagram-atual-2.jpg',height:1600,width:862,title:'Publicações e apresentação da lavanderia'},
+ {file:'instagram-atual-3.jpg',height:1600,width:900,title:'Ambiente, localização e conteúdos da unidade'},
 ]
 const adPrints:Print[]=[
  {file:'anuncio-trafego-1.jpg',width:1284,height:2566,title:'Anúncios no Instagram e Facebook'},

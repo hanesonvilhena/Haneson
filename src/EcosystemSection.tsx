@@ -46,12 +46,13 @@ export default function EcosystemSection() {
         const endX = phone.left - bounds.left + (rightSide ? phone.width : 0)
         const endY = hubY + (mobile ? (index % 4 - 1.5) * 22 : (index - 3.5) * 9)
         const control = (startX + endX) / 2
-        return { id: 'channel-' + index, path: `M ${startX} ${y} C ${control} ${y}, ${control} ${endY}, ${endX} ${endY}`, delay: index * .1 }
+        return { id: 'channel-' + index, path: `M ${startX} ${y} C ${control} ${y}, ${control} ${endY}, ${endX} ${endY}`, delay: index * .08 }
       })
       const fromX = mobile ? hubX : phone.right - bounds.left
-      const fromY = mobile ? phone.bottom - bounds.top + 73 : hubY
-      const toX = mobile ? machine.left - bounds.left + machine.width * .5 : machine.left - bounds.left + machine.width * .2
-      const toY = mobile ? machine.top - bounds.top + 15 : machine.top - bounds.top + machine.height * .5
+      const label = container.querySelector('.ec-site-label')?.getBoundingClientRect()
+      const fromY = mobile ? (label?.bottom ?? phone.bottom) - bounds.top + 18 : hubY
+      const toX = machine.left - bounds.left + machine.width * (mobile ? .5 : .12)
+      const toY = machine.top - bounds.top + machine.height * (mobile ? .13 : .55)
       const path = mobile
         ? `M ${fromX} ${fromY} C ${fromX} ${fromY + 30}, ${toX} ${toY - 25}, ${toX} ${toY}`
         : `M ${fromX} ${fromY} C ${fromX + 65} ${fromY}, ${toX - 65} ${toY}, ${toX} ${toY}`
@@ -99,12 +100,12 @@ export default function EcosystemSection() {
           <svg className="ec-connections" viewBox={`0 0 ${size.width} ${size.height}`} aria-hidden="true" preserveAspectRatio="none">
             {connections.map(connection => <path key={connection.id} d={connection.path} className={connection.output ? 'ec-line ec-line-output' : 'ec-line'}/>)}
           </svg>
-          <div className="ec-pulses" aria-hidden="true">{connections.map(connection => <span key={connection.id} className={`ec-pulse${connection.output ? ' ec-pulse-output' : ''}`} style={{ offsetPath: `path('${connection.path}')`, animationDelay: `${connection.delay}s` }}/>)}</div>
+          <div className="ec-pulses" aria-hidden="true">{connections.map(connection => <span key={connection.id} className={`ec-pulse${connection.output ? ' ec-pulse-output' : ''}`} style={{ offsetPath: `path('${connection.path}')`, animationDelay: `${connection.delay}s` }}><i className="ec-signal-head"/></span>)}</div>
           <div className="ec-tools">{channels.map((channel, index) => <div key={channel.name} className={`ec-tool ec-tool-${index}`}>
             <div className="ec-logo"><img src={asset(channel.file)} alt="" width={48} height={48} loading="lazy" decoding="async"/></div><span>{channel.name}</span>
           </div>)}</div>
           <div className="ec-site"><a className="ec-site-link" href={siteConfig.projectUrl} target="_blank" rel="noopener noreferrer" aria-label="Ver o site real da Lavanderia Itaipu (nova aba)"><div className="ec-phone"><img src={asset('ecosystem-site-mobile.jpeg')} alt="Site da Lavanderia Itaipu exibido no celular" width={668} height={1280} loading="lazy" decoding="async"/></div></a><p className="ec-site-label ec-destination-label"><Monitor aria-hidden="true"/><span>Seu site</span></p></div>
-          <div className="ec-laundry"><div className="ec-washer-anchor"><img className="ec-washer-image" src={asset('Maquina.webp')} alt="Conjunto de máquinas que representa sua lavanderia" width={700} height={1120} loading="lazy" decoding="async"/></div><p className="ec-destination-label"><Store aria-hidden="true"/><span>Sua lavanderia</span></p></div>
+          <div className="ec-laundry ec-laundry-storefront"><div className="ec-washer-anchor"><img className="ec-washer-image" src={asset('lavanderia-storefront.webp')} alt="Ilustração de uma lavanderia sem marca, com fachada roxa e máquinas visíveis pela vitrine" width={900} height={900} loading="lazy" decoding="async"/></div><p className="ec-destination-label"><Store aria-hidden="true"/><span>Sua lavanderia</span></p></div>
         </div>
         <figcaption id="ec-caption" className="hv-sr-only">Perfil no Google, Instagram, Facebook, WhatsApp, Google Ads, Meta Ads, Google Analytics e Tag Manager conectados ao site, que direciona o cliente à lavanderia.</figcaption>
       </figure>

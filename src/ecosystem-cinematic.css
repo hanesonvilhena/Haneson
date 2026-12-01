@@ -3,47 +3,68 @@
 .hv-commercial .ec-heading h2{word-spacing:.07em}
 .hv-commercial .ec-heading>p:last-child{max-width:630px;margin-inline:auto;color:#70617c;line-height:1.7}
 .ec-diagram:before{content:'';position:absolute;inset:2% 0 6%;background:radial-gradient(ellipse at 54% 48%,#e3d0f64d,transparent 47%),radial-gradient(ellipse at 87% 71%,#ead8b833,transparent 28%);pointer-events:none;z-index:-1}
-.ec-line{stroke:#d4c5e1;stroke-width:1.5}
-.ec-line-output{stroke:#b28ccf;stroke-width:2.2}
-.ec-logo{border-color:#dcd1e8;box-shadow:0 7px 18px -9px #4a2d6b55,inset 0 1px 0 #fff;background:linear-gradient(145deg,#fff,#fdfbff)}
+.ec-line{stroke:#d6c9e2;stroke-width:1.4}
+.ec-line-output{stroke:#ac8ac5;stroke-width:2}
+.ec-logo{position:relative;width:48px;height:48px;border-color:#dcd1e8;box-shadow:0 9px 20px -11px #4a2d6b75,inset 0 1px 0 #fff;background:linear-gradient(145deg,#fff,#f7f1fc)}
+.ec-logo:before{content:'';position:absolute;inset:-5px;border:1px solid #c6abdc66;border-radius:inherit;opacity:0;pointer-events:none}
 .ec-logo img{width:42px;height:42px}
 .ec-tool>span{color:#61506e}
 .ec-site:before{content:'';position:absolute;z-index:-1;left:50%;top:42%;width:330px;height:360px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#a675d92e,transparent 68%);pointer-events:none;opacity:.6}
 .ec-site:after{content:'';position:absolute;z-index:-1;left:50%;top:42%;width:260px;height:260px;transform:translate(-50%,-50%);border:1px solid #b69aca24;box-shadow:0 0 0 22px #bba0d109;border-radius:50%;pointer-events:none}
 .ec-phone{border-color:#afa3bb;box-shadow:0 25px 55px -25px #52317480,0 8px 18px -12px #51356655,inset 0 0 0 1px #fff}
 .hv-commercial :is(.ec-site-label,.ec-laundry>p){font-family:var(--font-display);font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.025em;color:#482568;margin-top:16px}
-.ec-laundry:before{content:'';position:absolute;left:21%;right:8%;bottom:31px;height:20px;border-radius:50%;background:radial-gradient(ellipse,#59476b35,transparent 70%);pointer-events:none;z-index:-1}
+.ec-laundry:before{content:'';position:absolute;left:10%;right:4%;bottom:64px;height:20px;border-radius:50%;background:radial-gradient(ellipse,#59476b35,transparent 70%);pointer-events:none;z-index:-1}
 .ec-laundry:after{content:'';position:absolute;inset:5% -15% 8%;border-radius:50%;background:radial-gradient(ellipse,#ccb1e328,transparent 64%);pointer-events:none;z-index:-1;opacity:.5}
-.ec-pulse{width:45px;background:linear-gradient(90deg,transparent,#b487e9 45%,#9460d1 76%,#ead1a0);height:3px}
-.ec-pulse-output{width:54px;height:4px;background:linear-gradient(90deg,transparent,#a273d6 48%,#e4bd7a)}
-@keyframes ec-signal{0%{offset-distance:0%;opacity:0}4%,26%{opacity:1}32%,100%{offset-distance:100%;opacity:0}}
-@keyframes ec-site-light{0%,22%,56%,100%{opacity:.45}40%{opacity:1}}
-@keyframes ec-laundry-light{0%,55%,100%{opacity:.35}77%{opacity:.9}}
+.ec-pulse{width:64px;background:linear-gradient(90deg,transparent,#b388dc66 30%,#8e4dcc 72%,#f2d79d);height:3px}
+.ec-pulse:before{content:'';position:absolute;inset:-3px -1px;background:inherit;border-radius:inherit;filter:blur(3px);opacity:.65}
+.ec-signal-head{position:absolute;right:-1px;top:50%;width:5px;height:5px;border-radius:50%;background:#fff8e7;transform:translateY(-50%);box-shadow:0 0 5px 1px #c99ff2,0 0 10px 2px #aa72d366}
+.ec-pulse-output{width:76px;height:4px;background:linear-gradient(90deg,transparent,#8c4ebc88 25%,#a16dc9 63%,#e2b968 91%,#fff0cd)}
+.ec-pulse-output .ec-signal-head{width:7px;height:7px;box-shadow:0 0 6px #e6c47d,0 0 14px 3px #bc8fe77a}
+@keyframes ec-signal{0%{offset-distance:0%;opacity:0}3%,36%{opacity:1}41%,100%{offset-distance:100%;opacity:0}}
+@keyframes ec-site-light{0%,24%,66%,100%{opacity:.35}42%,48%{opacity:.95}}
+@keyframes ec-laundry-light{0%,66%,100%{opacity:.25}82%,90%{opacity:.9}}
+@keyframes ec-node-receive{0%,5%,55%,100%{opacity:0;transform:scale(.94)}10%,20%{opacity:.8;transform:scale(1.02)}35%{opacity:0;transform:scale(1.1)}}
+@keyframes ec-phone-reflection{0%,38%,100%{opacity:0;transform:translateX(-160%) rotate(15deg)}43%{opacity:.4}57%{opacity:0;transform:translateX(260%) rotate(15deg)}}
 @keyframes ec-logo-enter{from{opacity:.7;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @media(min-width:901px){.ec-site{width:176px;top:84px}}
 @media(prefers-reduced-motion:no-preference){
- .ec-pulse{animation-duration:6s}
- .ec-site:before{animation:ec-site-light 6s linear infinite paused}
- .ec-laundry:after{animation:ec-laundry-light 6s linear infinite paused}
- .ec-diagram[data-ec-visible] .ec-site:before,.ec-diagram[data-ec-visible] .ec-laundry:after{animation-play-state:running}
+ .ec-pulse{animation-duration:6.8s}
+ .ec-site:before{animation:ec-site-light 6.8s linear infinite paused}
+ .ec-laundry:after{animation:ec-laundry-light 6.8s linear infinite paused}
+ .ec-logo:before{animation:ec-node-receive 6.8s linear infinite paused}
+ .ec-phone:after{content:'';position:absolute;inset:-15% 0;width:55%;background:linear-gradient(90deg,transparent,#fff7,transparent);pointer-events:none;opacity:0;animation:ec-phone-reflection 6.8s linear infinite paused}
+ .ec-diagram[data-ec-visible] .ec-site:before,
+ .ec-diagram[data-ec-visible] .ec-laundry:after,
+ .ec-diagram[data-ec-visible] .ec-logo:before,
+ .ec-diagram[data-ec-visible] .ec-phone:after{animation-play-state:running}
  .ec-diagram[data-ec-entered] .ec-logo img{animation:ec-logo-enter .6s var(--ease) 1 both}
  .ec-tool-1 img,.ec-tool-5 img{animation-delay:.06s!important}
  .ec-tool-2 img,.ec-tool-6 img{animation-delay:.12s!important}
  .ec-tool-3 img,.ec-tool-7 img{animation-delay:.18s!important}
 }
+@media(hover:hover) and (pointer:fine){
+ .ec-logo{pointer-events:auto}
+ .ec-logo{transition:transform 200ms var(--ease),border-color 200ms ease}
+ .ec-tool:hover .ec-logo{transform:translateY(-3px) scale(1.04);border-color:#ab7dce}
+}
+.ec-laundry-storefront{top:140px;width:310px}
+@media(max-width:1000px) and (min-width:701px){.ec-laundry-storefront{width:250px;top:155px;left:84%}}
 @media(max-width:700px){
  .ec-diagram{--ec-phone-width:clamp(112px,34vw,144px);height:750px}
  .ec-site{width:var(--ec-phone-width)}
  .ec-site:before{width:220px;height:260px}
  .ec-site:after{width:170px;height:190px;box-shadow:0 0 0 13px #bba0d109}
  .ec-logo img{width:38px;height:38px}
+ .ec-logo{width:48px;height:48px}
  .ec-laundry{top:calc(70px + (var(--ec-phone-width) - 8px)*1280/668 + 14px + 98px)}
- .ec-pulse{width:24px;height:2.5px}
- .ec-pulse-output{width:34px;height:3px}
+ .ec-laundry-storefront{width:clamp(220px,72vw,286px)}
+ .ec-pulse{width:34px;height:2.5px}
+ .ec-pulse-output{width:44px;height:3px}
+ .ec-pulse:before{filter:blur(2px);inset:-2px 0}
  .hv-commercial .ec-heading>p:last-child{font-size:15px;max-width:35ch;line-height:1.65}
  .hv-commercial :is(.ec-site-label,.ec-laundry>p){font-size:20px;line-height:1.2;margin-top:13px}
 }
-@media(prefers-reduced-motion:reduce){.ec-site:before,.ec-laundry:after,.ec-logo img{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.ec-site:before,.ec-laundry:after,.ec-logo img,.ec-logo:before,.ec-phone:after{animation:none!important}}
 
 /* Destination plaques use the locally available Satoshi semibold. */
 .hv-commercial :is(.ec-site-label,.ec-laundry>p).ec-destination-label{display:flex;align-items:center;justify-content:center;gap:9px;position:relative;left:50%;transform:translateX(-50%);width:max-content;max-width:none;min-height:44px;margin:15px 0 0;padding:10px 15px;font-family:'Satoshi',sans-serif;font-size:19px;font-weight:600;line-height:1.2;letter-spacing:0;color:#482568;background:linear-gradient(140deg,#fff,#faf6ff);border:1px solid #dac9e9;border-radius:12px;box-shadow:0 8px 22px -14px #63378360,inset 0 1px 0 #fff;z-index:3}
@@ -53,10 +74,17 @@
 .ec-phone{transform-origin:50% 85%}
 @keyframes ec-device-presence{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-.35deg)}75%{transform:translateY(-2px) rotate(.35deg)}}
 @keyframes ec-washer-presence{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes ec-storefront-presence{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 35%{transform:translateY(-5px) rotate(-.35deg)}
+ 70%{transform:translateY(-2px) rotate(.3deg)}
+}
 @media(prefers-reduced-motion:no-preference){
  .ec-diagram[data-ec-entered] .ec-phone{animation:ec-device-presence 6s ease-in-out 2 both paused}
  .ec-diagram[data-ec-entered] .ec-washer-image{animation:ec-washer-presence 6s ease-in-out 2 both paused;animation-delay:.45s}
  .ec-diagram[data-ec-visible] .ec-phone,.ec-diagram[data-ec-visible] .ec-washer-image{animation-play-state:running}
+ .ec-diagram[data-ec-entered] .ec-laundry-storefront .ec-washer-image{animation:ec-storefront-presence 7.2s ease-in-out infinite paused}
+ .ec-diagram[data-ec-visible] .ec-laundry-storefront .ec-washer-image{animation-play-state:running}
 }
 @media(max-width:700px){
  .ec-diagram{height:calc((var(--ec-phone-width) - 8px)*1280/668 + 535px)}
