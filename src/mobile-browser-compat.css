@@ -1,9 +1,10 @@
-/* Let content size the opening. In-app browsers can report viewport units
-   including space covered by their own chrome, creating a large empty tail. */
+/* Keep the opening at least one visible screen tall, while allowing its
+   content to grow on shorter phones. svh excludes expanded browser chrome. */
 .ip-name-group{display:contents}
 @media(max-width:800px){
  .hero.hero-light.impulse-hero{
-  min-height:0;
+  min-height:100vh;
+  min-height:100svh;
  }
  .hero.hero-light.impulse-hero .hero-grid{min-height:0;padding-bottom:48px}
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}

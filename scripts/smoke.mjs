@@ -37,6 +37,7 @@ try {
     })
     await page.goto('https://preview.test/projeto/')
     await page.locator('.hero-art img').evaluate(img => img.decode())
+    assert(await page.locator('.impulse-hero').evaluate(hero=>hero.getBoundingClientRect().height>=innerHeight-1),name+': próxima dobra aparece antes da rolagem')
     const anchors = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map(a => a.hash).filter(hash => !document.getElementById(hash.slice(1))))
     assert.deepEqual(anchors, [], name + ': âncoras inválidas')
     const desktopPortfolio = page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Portfólio' })
