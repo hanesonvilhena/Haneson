@@ -42,6 +42,7 @@
 .pf-device.pf-standalone-device{position:relative;inset:auto;width:min(100%,260px);flex:none}
 .pf-instagram-device .pf-video-screen{aspect-ratio:480/956}
 .pf-google-device .pf-video-screen,.pf-ads-device .pf-video-screen{aspect-ratio:480/1014}
+.pf-report-device .pf-video-screen{aspect-ratio:480/1060}
 @media(max-width:800px){.pf-video-screen{border-radius:18px}}
 .pf-device-speaker{position:absolute;top:5px;left:42%;width:16%;height:3px;background:#b3a4bf;border-radius:5px}
 .pf-device-home{position:absolute;bottom:4px;left:38%;width:24%;height:3px;background:#aa9ab9;border-radius:5px}

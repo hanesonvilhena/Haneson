@@ -11,9 +11,9 @@ import './journey-mobile-captions.css'
 import './journey-heading.css'
 
 export const journeySteps = [
-  { title: 'Ele encontra.', text: 'Sua lavanderia precisa aparecer no Google. Estar entre as duas primeiras opções aumenta as chances de o cliente escolher sua loja.', context: 'Google', file: 'motion-01-website.mp4', poster: 'motion-01-poster.webp', alt: 'Busca por lavanderia em Itaipu e resultados locais no Google' },
-  { title: 'Ele confia.', text: 'Um perfil bem configurado, com fotos e informações corretas, ajuda sua loja a aparecer melhor no Google e passa confiança ao cliente.', context: 'Perfil da Empresa', file: 'motion-02-website.mp4', poster: 'motion-02-poster.webp', alt: 'Perfil da lavanderia no Google com fotos, avaliações e informações' },
-  { title: 'Ele chega.', text: 'Seu site mostra os serviços e como chegar. Também ajuda o Google a conhecer sua lavanderia e mostrá-la para quem procura por perto.', context: 'Site e localização', file: 'motion-03-website.mp4', poster: 'motion-03-poster.webp', alt: 'Site da lavanderia e rota para chegar à loja' },
+  { title: 'Ele pesquisa.', text: 'Ele procura uma lavanderia por perto no Google e compara as primeiras opções que aparecem.', context: 'Google', file: 'motion-01-website.mp4', poster: 'motion-01-poster.webp', alt: 'Busca por lavanderia em Itaipu e resultados locais no Google' },
+  { title: 'Ele encontra.', text: 'Ele conhece sua loja pelo perfil no Google. Fotos, avaliações e informações atualizadas ajudam a transmitir confiança.', context: 'Perfil da Empresa', file: 'motion-02-website.mp4', poster: 'motion-02-poster.webp', alt: 'Perfil da lavanderia no Google com fotos, avaliações e informações' },
+  { title: 'Ele escolhe.', text: 'No site, ele consulta serviços, preços e localização e traça a rota até a loja. Essas informações também ajudam o Google a entender sua lavanderia.', context: 'Site e localização', file: 'motion-03-website.mp4', poster: 'motion-03-poster.webp', alt: 'Site da lavanderia e rota para chegar à loja' },
 ]
 
 export default function ProblemSection() {

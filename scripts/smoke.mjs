@@ -45,7 +45,7 @@ try {
     assert.match(await page.locator('.impulse-nav-contact').getAttribute('href'), /^https:\/\/wa\.me\/5547991509369\?text=/)
     assert.equal(await page.locator('.nav-menu-toggle, .hero-motion-toggle').count(), 0)
     assert.equal(new URL(page.url()).hash, '#portfolio')
-    for (const chapter of ['site', 'google', 'instagram', 'anuncios']) {
+    for (const chapter of ['site', 'google', 'instagram', 'anuncios', 'relatorio']) {
       const panel = page.locator('#portfolio-' + chapter)
       await panel.scrollIntoViewIfNeeded()
       const video=panel.locator('.pf-video-screen video')

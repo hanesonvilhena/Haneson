@@ -6,9 +6,10 @@ const media={
  instagram:{file:'instagram-scroll.mp4',poster:'instagram-scroll-poster.jpg',height:956,label:'Instagram da lavanderia'},
  google:{file:'google-scroll.mp4',poster:'google-scroll-poster.jpg',height:1014,label:'Google até a rota para a lavanderia'},
  ads:{file:'ads-scroll.mp4',poster:'ads-scroll-poster.jpg',height:1014,label:'anúncios no Meta Ads e Google Ads'},
+ report:{file:'report-scroll.mp4',poster:'report-scroll-poster.jpg',height:1060,label:'relatório mensal da lavanderia'},
 }
 
-export default function PortfolioPhoneVideo({kind='site'}:{kind?:'site'|'instagram'|'google'|'ads'}){
+export default function PortfolioPhoneVideo({kind='site'}:{kind?:keyof typeof media}){
  const {file,poster,height,label}=media[kind]
  const frame=useRef<HTMLButtonElement>(null),video=useRef<HTMLVideoElement>(null),center=useRef<HTMLSpanElement>(null)
  const [paused,setPaused]=useState(true)
@@ -42,7 +43,7 @@ export default function PortfolioPhoneVideo({kind='site'}:{kind?:'site'|'instagr
   }
   watchCenter()
   // Keep the opening section readable, then ease into a quicker tour.
-  const speed=()=>{element.playbackRate=kind==='site'?1+.8*Math.min(1,Math.max(0,(element.currentTime-4)/2)):kind==='ads'?1.4:1}
+  const speed=()=>{element.playbackRate=kind==='site'?1+.8*Math.min(1,Math.max(0,(element.currentTime-4)/2)):kind==='ads'?1.75:1}
   const playing=()=>setPaused(false),stopped=()=>setPaused(true)
   toggle.current=()=>{if(element.paused){cancelOpening();openingReady=true;manualPause=false;manualPlay=true;started=true;sync()}else{manualPause=true;sync()}}
   element.addEventListener('timeupdate',speed)
