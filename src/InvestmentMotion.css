@@ -1,0 +1,24 @@
+/* Visual-only refinement: existing copy, prices, package scope and mobile site image stay intact. */
+.ip-plan-visual .ip-channel-nodes{gap:9px;position:relative;z-index:1}
+.ip-node-set{display:flex;justify-content:center;align-items:center;gap:7px;width:100%}
+.ip-node-set.ip-node-measurement{gap:6px}
+.ip-node-set.ip-node-measurement .ip-channel-node{width:23px;height:23px;border-radius:7px}
+.ip-node-set.ip-node-measurement .ip-channel-node img{width:20px;height:20px}
+.ip-plan-visual .ip-channel-node{position:relative;flex:none}
+.ip-plan-visual .ip-channel-node:after{content:'';position:absolute;inset:-3px;border:1px solid #d4b8ef80;border-radius:inherit;opacity:0;pointer-events:none}
+.ip-plan-visual .ip-mini-site{z-index:1}
+.ip-plan-visual .ip-visual-connection:after{content:'';position:absolute;left:50%;top:50%;width:20px;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,#e4c58a,#fff0cb);border-radius:2px;transform:translateX(-32px);opacity:0;pointer-events:none}
+.ip-plan-visual:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#8b54b72b,transparent 75%);opacity:.2;pointer-events:none;transform:scale(.94)}
+@media(prefers-reduced-motion:no-preference){
+ .ip-plan-visual .ip-visual-connection:after{animation:ip-visual-signal 4.8s var(--ease) infinite paused}
+ .ip-plan-visual .ip-channel-node:after{animation:ip-visual-confirm 4.8s var(--ease) infinite paused}
+ .ip-plan-visual .ip-node-set .ip-channel-node:nth-child(2):after{animation-delay:.2s}
+ .ip-plan-visual .ip-node-set .ip-channel-node:nth-child(3):after{animation-delay:.4s}
+ .ip-plan-visual:before{animation:ip-visual-glow 4.8s ease-in-out infinite paused}
+ .ip-plan-visual[data-visual-playing] .ip-visual-connection:after,.ip-plan-visual[data-visual-playing] .ip-channel-node:after,.ip-plan-visual[data-visual-playing]:before{animation-play-state:running}
+}
+@keyframes ip-visual-signal{0%,10%{transform:translateX(-32px);opacity:0}20%{opacity:.85}47%{transform:translateX(25px);opacity:.85}58%,100%{transform:translateX(25px);opacity:0}}
+@keyframes ip-visual-confirm{0%,31%,100%{opacity:0}50%,65%{opacity:.65}84%{opacity:0}}
+@keyframes ip-visual-glow{0%,100%{opacity:.2;transform:scale(.94)}50%{opacity:.6;transform:scale(1.04)}}
+@media(max-width:1050px){.ip-node-set{gap:5px}.ip-node-set.ip-node-measurement{gap:5px}}
+@media(prefers-reduced-motion:reduce){.ip-plan-visual:before,.ip-plan-visual .ip-channel-node:after,.ip-plan-visual .ip-visual-connection:after{animation:none;opacity:0}}

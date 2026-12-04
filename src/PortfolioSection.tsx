@@ -1,3 +1,4 @@
+import SectionLabel from './SectionLabel'
 import RevealText from './RevealText'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Camera, Check, ChevronLeft, ChevronRight, Globe2, MapPin, Megaphone, Monitor, Search, Smartphone, X, ZoomIn } from 'lucide-react'
@@ -6,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { siteConfig } from './siteConfig'
 import { trackClick } from './analytics'
 import './PortfolioSection.css'
+import PortfolioPhoneVideo from './PortfolioPhoneVideo'
 
 gsap.registerPlugin(ScrollTrigger)
 const media=(file:string)=>import.meta.env.BASE_URL+'portfolio/'+encodeURIComponent(file).replaceAll('%2F','/')
@@ -41,9 +43,9 @@ const chapters=[
  {id:'anuncios',label:'Anúncios',icon:Megaphone},
 ] as const
 const proofChapters=[
- {id:'google',index:'02',label:'Google',title:'Quem procura por perto precisa encontrar sua loja.',text:'Veja o perfil da unidade no Google, com fotos, horários e endereço para ajudar o cliente a conhecer a lavanderia e chegar até ela.',prints:googlePrints,href:siteConfig.googleProfileUrl,link:'Ver a loja no Google'},
- {id:'instagram',index:'03',label:'Instagram',title:'A primeira impressão começa antes da visita.',text:'Mostramos o ambiente e como a lavanderia funciona para que o cliente se sinta mais seguro para visitar.',prints:instagramPrints,href:siteConfig.instagramUrl,link:'Abrir o Instagram'},
- {id:'anuncios',index:'04',label:'Anúncios',title:'Sua lavanderia apresentada a mais pessoas.',text:'Veja exemplos dos anúncios criados para divulgar a unidade no Google, Instagram e Facebook.',prints:adPrints},
+ {id:'google',index:'02',label:'Google',title:'Da busca no Google à rota para a loja.',text:'Acompanhe a busca por “lavanderia em Itaipu”: o perfil apresenta fotos, avaliações e informações da unidade, com acesso ao site e à rota.',prints:googlePrints,href:siteConfig.googleProfileUrl,link:'Ver a loja no Google'},
+ {id:'instagram',index:'03',label:'Instagram',title:'O Instagram da unidade, com identidade própria.',text:'Explore as publicações da #1 Lavanderia: cores, fotos e informações organizadas apresentam o ambiente e ajudam o cliente a reconhecer a loja.',prints:instagramPrints,href:siteConfig.instagramUrl,link:'Abrir o Instagram'},
+ {id:'anuncios',index:'04',label:'Anúncios',title:'A #1 Lavanderia em destaque nos anúncios.',text:'Veja os anúncios que criamos para a unidade no Google, Instagram e Facebook, destacando a localização, o espaço e os diferenciais da loja.',prints:adPrints},
 ]
 function ToolLabel({id,index,label}:{id:string;index:string;label:string}){
  const logos:Record<string,string>={google:'google meu negócio logo.webp',instagram:'instagram.webp',anuncios:'google ads.webp'}
@@ -74,22 +76,6 @@ function ViewerImage({print}:{print:Print}){
 
 function ProjectLink({href,children}:{href:string;children:string}){
  return <a className="pf-project-link" href={href} target="_blank" rel="noopener noreferrer" onClick={()=>trackClick({label:children,destination:href})}>{children}<ArrowUpRight size={17} aria-hidden="true"/><span className="hv-sr-only"> (abre em nova aba)</span></a>
-}
-function ProofGallery({prints,onOpen}:{prints:Print[];onOpen:(images:Print[],index:number)=>void}){
- const first=prints[0]
- return <div className="pf-gallery">
-  <figure className="pf-gallery-main">
-   <button type="button" className="pf-main-image" onClick={()=>onOpen(prints,0)} aria-label={`Ampliar: ${first.title}`} aria-haspopup="dialog">
-    <img src={preview(first.file,'preview')} width={640} height={Math.round(first.height*640/first.width)} alt={first.title} loading="lazy" decoding="async"/>
-    <span className="pf-zoom"><ZoomIn size={15} aria-hidden="true"/>Ampliar imagem</span>
-   </button>
-   <figcaption>{first.title}</figcaption>
-  </figure>
-  <div className="pf-thumbnails" role="group" aria-label="Outros registros do projeto">
-   <span className="pf-proof-count">{prints.length} registros</span>
-   {prints.slice(1).map((image,i)=><button type="button" key={image.file} onClick={()=>onOpen(prints,i+1)} aria-label={`Ampliar registro ${i+2} de ${prints.length}: ${image.title}`} aria-haspopup="dialog"><img src={preview(image.file,'thumb')} width={240} height={Math.round(image.height*240/image.width)} alt="" loading="lazy" decoding="async"/><span aria-hidden="true">0{i+2}<ZoomIn size={12}/></span></button>)}
-  </div>
- </div>
 }
 
 export default function PortfolioSection(){
@@ -156,18 +142,18 @@ export default function PortfolioSection(){
  return <section ref={section} id="portfolio" className="hv-section pf-section" aria-labelledby="portfolio-title">
   <div className="pf-inner">
    <header className="pf-intro">
-    <div><p className="pf-eyebrow">Portfólio real</p><RevealText as="h2" id="portfolio-title"><span>Veja o projeto</span>{' '}<span>por dentro.</span></RevealText><RevealText as="p" variant="body" className="pf-intro-text">O site, o Google, as redes e os anúncios de uma lavanderia de verdade. Explore cada parte do projeto.</RevealText></div>
+    <div><SectionLabel className="pf-eyebrow" tone="dark">Portfólio real</SectionLabel><RevealText as="h2" id="portfolio-title"><span>Veja o projeto</span>{' '}<span>por dentro.</span></RevealText><RevealText as="p" variant="body" className="pf-intro-text">Explore o site, o Google, o Instagram e os anúncios da #1 Lavanderia Express Itaipu. Acompanhe o caminho da busca até a rota para a loja.</RevealText></div>
     <div className="pf-client"><span className="pf-client-mark" aria-hidden="true">#1</span><div><strong>Lavanderia Express Itaipu</strong><span><MapPin size={13} aria-hidden="true"/>Itaipu, Niterói · RJ</span></div></div>
    </header>
    <div className="pf-layout">
     <nav className="pf-index" aria-label="Explorar o projeto real"><span>Por dentro do projeto</span>{chapters.map((item,i)=><a key={item.id} href={'#portfolio-'+item.id} aria-current={active===item.id?'location':undefined}><span className="pf-nav-number">0{i+1}</span><item.icon size={16} aria-hidden="true"/>{item.label}<span className="pf-nav-indicator" aria-hidden="true"/></a>)}</nav>
     <div className="pf-chapters">
      <article className="pf-chapter pf-site-chapter" id="portfolio-site" data-pf-chapter="site" aria-labelledby="pf-site-title">
-      <div className="pf-chapter-heading"><ToolLabel id="site" index="01" label="Site profissional"/><h3 id="pf-site-title">Sua lavanderia pronta para receber visitas.</h3><p>Um site que apresenta a loja, esclarece dúvidas e facilita o contato e a escolha da rota.</p></div>
+      <div className="pf-chapter-heading"><ToolLabel id="site" index="01" label="Site profissional"/><h3 id="pf-site-title">O site da #1 Lavanderia, por dentro.</h3><p>Navegue pelo site da unidade: serviços, preços e localização reunidos, com acesso ao WhatsApp e à rota até a loja.</p></div>
       <div className="pf-site-stage">
        <div className="pf-stage-light" aria-hidden="true"/>
        <button className="pf-browser" type="button" onClick={()=>open(sitePrints,1)} aria-label="Ampliar site real na versão computador" aria-haspopup="dialog"><span className="pf-browser-bar" aria-hidden="true"><i/><i/><i/><span>1lavanderiaitaipu.com.br/niteroi</span><ZoomIn size={13}/></span><img src={asset('portfolio-site-desktop-1600.webp')} srcSet={`${asset('portfolio-site-desktop-960.webp')} 960w, ${asset('portfolio-site-desktop-1600.webp')} 1600w`} sizes="(max-width:800px) 80vw, (max-width:1200px) 65vw, 760px" width={1600} height={765} alt="Captura real do site da Lavanderia Express Itaipu no computador" loading="lazy" decoding="async"/></button>
-       <button className="pf-device" type="button" onClick={()=>open(sitePrints,0)} aria-label="Ampliar site real na versão celular" aria-haspopup="dialog"><span className="pf-device-speaker" aria-hidden="true"/><img src={asset('ecosystem-site-mobile.jpeg')} width={668} height={1280} alt="Captura real do site da Lavanderia Express Itaipu no celular" loading="lazy" decoding="async"/><span className="pf-device-home" aria-hidden="true"/></button>
+       <PortfolioPhoneVideo/>
        <span className="pf-site-stamp"><Check size={14} aria-hidden="true"/>Um site para cada tela.</span>
       </div>
       <div className="pf-site-footer"><span className="pf-device-labels"><Monitor size={15} aria-hidden="true"/>Computador<Smartphone size={14} aria-hidden="true"/>Celular</span><ProjectLink href={siteConfig.projectUrl}>Abrir site real</ProjectLink></div>
@@ -175,7 +161,7 @@ export default function PortfolioSection(){
      </article>
      {proofChapters.map(chapter=><article key={chapter.id} className={'pf-chapter pf-proof-chapter'+(chapter.href?' pf-proof-linked':'')} id={'portfolio-'+chapter.id} data-pf-chapter={chapter.id} aria-labelledby={'pf-title-'+chapter.id}>
       <div className="pf-proof-copy"><ToolLabel id={chapter.id} index={chapter.index} label={chapter.label}/><h3 id={'pf-title-'+chapter.id}>{chapter.title}</h3><p>{chapter.text}</p></div>
-      <ProofGallery prints={chapter.prints} onOpen={open}/>
+      <div className="pf-phone-presentation"><PortfolioPhoneVideo kind={chapter.id==='instagram'?'instagram':chapter.id==='google'?'google':'ads'}/></div>
       {chapter.href&&<div className="pf-proof-action"><ProjectLink href={chapter.href}>{chapter.link!}</ProjectLink></div>}
      </article>)}
     </div>

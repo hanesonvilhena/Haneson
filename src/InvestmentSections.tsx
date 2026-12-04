@@ -1,3 +1,5 @@
+import './InvestmentMotion.css'
+import SectionLabel from './SectionLabel'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowDown, ArrowUpRight, Check, CreditCard, Globe2, MapPin, Megaphone, MessageCircle, Monitor, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react'
 import RevealText from './RevealText'
@@ -28,9 +30,18 @@ function useInvestmentEntrance() {
       }
     }, { threshold: .12 })
     section.querySelectorAll('[data-investment-reveal]').forEach(card => observer.observe(card))
-    const reduce = () => { if (preference.matches) running.forEach(animation => animation.cancel()) }
+    const visuals=new Map<HTMLElement,boolean>()
+    const syncVisuals=()=>visuals.forEach((visible,visual)=>visual.toggleAttribute('data-visual-playing',visible&&!document.hidden&&!preference.matches))
+    const visualObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>visuals.set(entry.target as HTMLElement,entry.isIntersecting&&entry.intersectionRatio>=.3))
+      syncVisuals()
+    },{threshold:[0,.3],rootMargin:'-80px 0px 0px'})
+    section.querySelectorAll<HTMLElement>('.ip-plan-visual').forEach(visual=>{visuals.set(visual,false);visualObserver.observe(visual)})
+    const reduce = () => { if (preference.matches) running.forEach(animation => animation.cancel());syncVisuals() }
     preference.addEventListener('change', reduce)
-    return () => { observer.disconnect(); running.forEach(animation => animation.cancel()); preference.removeEventListener('change', reduce) }
+    document.addEventListener('visibilitychange',syncVisuals)
+    return () => { observer.disconnect();visualObserver.disconnect();visuals.forEach((_,visual)=>visual.removeAttribute('data-visual-playing'));running.forEach(animation => animation.cancel()); preference.removeEventListener('change', reduce);document.removeEventListener('visibilitychange',syncVisuals) }
+
   }, [])
   return root
 }
@@ -79,9 +90,12 @@ function moveLight(event: PointerEvent<HTMLElement>) {
 }
 
 function PlanVisual({ index }: { index: number }) {
+  const primary=planChannels[index].filter(channel=>channel<3)
+  const measurement=planChannels[index].filter(channel=>channel>=3)
+  const groups=primary.length?[primary,measurement]:[measurement]
   return <div className={`ip-plan-visual${index === 0 ? ' ip-visual-site' : ''}`}>
-    <div className="ip-mini-site ip-visual-node"><img src={asset('ecosystem-site-mobile.jpeg')} alt="Site original da Lavanderia Express Itaipu" width={668} height={1280} loading="lazy" decoding="async"/><span>Seu site</span></div>
-    <span className="ip-visual-connection" aria-hidden="true"><ArrowUpRight size={18}/></span><div className="ip-channel-nodes">{planChannels[index].map(channelIndex => <span key={channelIndex} className="ip-channel-node ip-visual-node"><img src={asset(channels[channelIndex].file)} alt={channels[channelIndex].name} width={36} height={36} loading="lazy" decoding="async"/></span>)}</div>
+    <div className="ip-mini-site ip-visual-node"><img src={asset('ecosystem-site-mobile.jpeg')} alt="Site original da Lavanderia Express Itaipu" width={668} height={1280} loading="lazy" decoding="async"/></div>
+    <span className="ip-visual-connection" aria-hidden="true"><ArrowUpRight size={18}/></span><div className="ip-channel-nodes">{groups.map((group,groupIndex)=><div key={groupIndex} className={`ip-node-set${groupIndex>0?' ip-node-measurement':''}`}>{group.map(channelIndex => <span key={channelIndex} className="ip-channel-node ip-visual-node"><img src={asset(channels[channelIndex].file)} alt={channels[channelIndex].name} width={36} height={36} loading="lazy" decoding="async"/></span>)}</div>)}</div>
     <span className="ip-visual-caption">{index === 0 ? 'Sua loja com um endereço próprio' : 'Criação e configuração inicial'}</span>
   </div>
 }
@@ -102,7 +116,7 @@ export function PricingSection() {
   return <section ref={root} className="hv-section hv-pricing ip-pricing" id="planos" aria-labelledby="pricing-title">
     <div className="hv-container">
       <header className="ip-heading">
-        <span className="ip-eyebrow">Planos e investimento</span>
+        <SectionLabel as="span" className="ip-eyebrow" tone="dark">Planos e investimento</SectionLabel>
         <RevealText as="h2" id="pricing-title">O próximo passo<br/>da sua lavanderia.</RevealText>
         <RevealText as="p" variant="body">Comece pelo que sua loja precisa hoje. Compare os pacotes e escolha o que faz sentido para você.</RevealText>
       </header>
@@ -141,7 +155,7 @@ export function MonthlySection() {
   const root = useInvestmentEntrance()
   return <section ref={root} className="hv-section hv-monthly ip-monthly" id="gestao" aria-labelledby="monthly-title">
     <div className="hv-container">
-      <header className="ip-heading ip-monthly-heading"><div><span className="ip-eyebrow">Depois da implantação</span><RevealText as="h2" id="monthly-title">Sua presença cresce.<br/>O cuidado segue.</RevealText></div><RevealText as="p" variant="body">Na gestão mensal, montamos suas campanhas no Google ou na Meta e acompanhamos os resultados para ajustar os anúncios.</RevealText></header>
+      <header className="ip-heading ip-monthly-heading"><div><SectionLabel as="span" className="ip-eyebrow">Depois da implantação</SectionLabel><RevealText as="h2" id="monthly-title">Sua presença cresce.<br/>O cuidado segue.</RevealText></div><RevealText as="p" variant="body">Na gestão mensal, montamos suas campanhas no Google ou na Meta e acompanhamos os resultados para ajustar os anúncios.</RevealText></header>
       <div className="ip-month-grid">{monthlyPlans.map((plan, index) => {
         const Icon = index === 0 ? TrendingUp : index === 1 ? Megaphone : MessageCircle
         return <article key={plan.id} onPointerMove={moveLight} className={`ip-month-card${plan.addon ? ' ip-addon' : ''}`} data-investment-reveal>

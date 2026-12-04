@@ -46,3 +46,5 @@ import './hero-mobile-type.css'
 
 import './investment-redesign.css'
 import './mobile-browser-compat.css'
+import './brand-identity.css'
+import './section-labels.css'

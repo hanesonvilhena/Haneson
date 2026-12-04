@@ -34,6 +34,15 @@
 .pf-browser-bar>span{margin:auto;font-size:9px;color:#675771}
 .pf-device{display:block;position:absolute;right:28px;bottom:37px;width:168px;padding:13px 4px 11px;border:1px solid #b4a4c2;background:linear-gradient(110deg,#fff,#e6e1eb,#fff);border-radius:25px;box-shadow:0 18px 25px -12px #12062299;cursor:zoom-in;overflow:hidden}
 .pf-device img{display:block;width:100%;height:auto;border-radius:16px}
+.pf-video-device{cursor:pointer}
+.pf-video-screen{display:block;width:100%;aspect-ratio:480/944;overflow:hidden;border-radius:16px;background:#fff;isolation:isolate}
+.pf-video-screen video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.006)}
+.pf-video-center{position:absolute;top:50%;left:50%;width:1px;height:1px;pointer-events:none}
+.pf-phone-presentation{width:100%;max-width:330px;justify-self:center;margin-inline:auto;padding:22px;display:flex;justify-content:center;border:1px solid #d9cce5;border-radius:20px;background:linear-gradient(140deg,#f1e9f8,#fbf9fd)}
+.pf-device.pf-standalone-device{position:relative;inset:auto;width:min(100%,260px);flex:none}
+.pf-instagram-device .pf-video-screen{aspect-ratio:480/956}
+.pf-google-device .pf-video-screen,.pf-ads-device .pf-video-screen{aspect-ratio:480/1014}
+@media(max-width:800px){.pf-video-screen{border-radius:18px}}
 .pf-device-speaker{position:absolute;top:5px;left:42%;width:16%;height:3px;background:#b3a4bf;border-radius:5px}
 .pf-device-home{position:absolute;bottom:4px;left:38%;width:24%;height:3px;background:#aa9ab9;border-radius:5px}
 .pf-site-stamp{position:absolute;bottom:13px;left:28px;display:flex;align-items:center;gap:7px;font-size:10px;color:#eedcbc}
@@ -214,10 +223,10 @@
 .pf-proof-chapter{row-gap:16px}
 .pf-proof-copy{grid-column:1;grid-row:1 / span 2;align-self:center}
 .pf-proof-linked .pf-proof-copy{grid-row:1;align-self:end}
-.pf-proof-chapter>.pf-gallery{grid-column:2;grid-row:1 / span 2}
+.pf-proof-chapter>:is(.pf-gallery,.pf-phone-presentation){grid-column:2;grid-row:1 / span 2}
 .pf-proof-action{grid-column:1;grid-row:2;align-self:start;padding-left:17px}
 @media(min-width:1101px){.hv-commercial .pf-proof-copy h3{font-size:clamp(25px,2vw,28px);letter-spacing:-.4px}}
-@media(max-width:1100px){.pf-proof-copy,.pf-proof-linked .pf-proof-copy,.pf-proof-chapter>.pf-gallery,.pf-proof-action{grid-column:1;grid-row:auto;align-self:auto}.pf-proof-action{padding-left:0;text-align:center}.pf-proof-chapter{gap:20px}}
+@media(max-width:1100px){.pf-proof-copy,.pf-proof-linked .pf-proof-copy,.pf-proof-chapter>:is(.pf-gallery,.pf-phone-presentation),.pf-proof-action{grid-column:1;grid-row:auto;align-self:auto}.pf-proof-action{padding-left:0;text-align:center}.pf-proof-chapter{gap:20px}}
 @media(max-width:800px){
  .hv-commercial .pf-step-label{justify-content:center;margin-bottom:12px}
  .pf-step-label>.pf-tool-icon{width:33px;height:33px}.pf-tool-icon img{width:23px;height:23px}

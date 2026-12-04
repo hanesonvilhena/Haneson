@@ -1,3 +1,4 @@
+import SectionLabel from './SectionLabel'
 import { useEffect, useRef } from 'react'
 import { ArrowUpRight, Check, WashingMachine } from 'lucide-react'
 import gsap from 'gsap'
@@ -40,7 +41,7 @@ export default function AboutSection(){
  return <section ref={section} className="hv-section ab-section" id="sobre" aria-labelledby="about-title">
   <div className="ab-inner">
    <div className="ab-layout">
-    <header className="ab-heading"><p className="ab-eyebrow">Quem está por trás</p><RevealText as="h2" id="about-title">Já fui dono de uma lavanderia self-service.</RevealText></header>
+    <header className="ab-heading"><SectionLabel className="ab-eyebrow">Quem está por trás</SectionLabel><RevealText as="h2" id="about-title">Já fui dono de uma lavanderia self-service.</RevealText></header>
     <figure className="ab-portrait">
      <div className="ab-portrait-image"><img src={import.meta.env.BASE_URL+'assets/haneson-retrato-halo-1000.webp'} width={1000} height={1000} loading="lazy" decoding="async" alt="Haneson Vilhena, à frente da Impulse IA Digital"/></div>
      <span className="ab-portrait-light" aria-hidden="true"/>

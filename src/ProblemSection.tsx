@@ -1,3 +1,4 @@
+import SectionLabel from './SectionLabel'
 import RevealText from './RevealText'
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
@@ -145,7 +146,7 @@ export default function ProblemSection() {
   return <section ref={section} id="problema" className="hv-section hv-journey-flow" aria-labelledby="jf-title">
     <div className="jf-inner">
       <header className="jf-header">
-        <div><p className="jf-eyebrow">A jornada do seu cliente</p><RevealText as="h2" id="jf-title"><span>Ele busca no Google.</span>{' '}<span>Sua lavanderia aparece?</span></RevealText><RevealText as="p" variant="body" className="jf-header-intro">Uma busca por “lavanderia perto de mim” pode virar uma visita. Veja o caminho até a sua loja.</RevealText></div>
+        <div><SectionLabel className="jf-eyebrow" tone="dark">A jornada do seu cliente</SectionLabel><RevealText as="h2" id="jf-title"><span>Ele busca no Google.</span>{' '}<span>Sua lavanderia aparece?</span></RevealText><RevealText as="p" variant="body" className="jf-header-intro">Uma busca por “lavanderia perto de mim” pode virar uma visita. Veja o caminho até a sua loja.</RevealText></div>
       </header>
       <div className="jf-story"><div className="jf-trace" aria-hidden="true"><span className="jf-trace-fill"/></div><ol className="jf-scenes">
         {journeySteps.map((step, index) => <li key={step.file} className="jf-scene">

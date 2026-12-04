@@ -1,0 +1,24 @@
+/* Supplied Orbita wordmark: retain its proportions and transparency on both surfaces. */
+.site-header.impulse-header .brand {
+  width: 220px;
+  padding-inline: 12px;
+}
+.site-header.impulse-header .brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  filter: none;
+}
+.end-brand > a { width: 360px; }
+.end-brand img { filter: none; }
+@media (max-width: 900px) {
+  .site-header.impulse-header .brand { width: 186px; padding-inline: 3px; }
+}
+@media (max-width: 800px) {
+  .end-brand > a { width: 310px; max-width: 94%; }
+}
+@media (max-width: 360px) {
+  .site-header.impulse-header .brand { width: 154px; }
+  .end-brand > a { width: 270px; }
+}

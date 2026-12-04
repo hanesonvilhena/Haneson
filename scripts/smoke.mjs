@@ -29,7 +29,7 @@ try {
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
     await page.route('**/*', async route => {
       const url = new URL(route.request().url())
-      if (url.hostname !== 'preview.test') return route.abort()
+      if (url.hostname !== 'preview.test') return route.fulfill({ status: 200, body: '' })
       const relative = decodeURIComponent(url.pathname.replace(/^\/projeto\//, ''))
       const path = resolve(root, relative || 'index.html')
       if (!path.startsWith(root + sep)) return route.abort()
@@ -45,20 +45,19 @@ try {
     assert.match(await page.locator('.impulse-nav-contact').getAttribute('href'), /^https:\/\/wa\.me\/5547991509369\?text=/)
     assert.equal(await page.locator('.nav-menu-toggle, .hero-motion-toggle').count(), 0)
     assert.equal(new URL(page.url()).hash, '#portfolio')
-    for (const [chapter, total] of [['google', 4], ['instagram', 2], ['anuncios', 6]]) {
+    for (const chapter of ['site', 'google', 'instagram', 'anuncios']) {
       const panel = page.locator('#portfolio-' + chapter)
       await panel.scrollIntoViewIfNeeded()
-      for (const img of await panel.locator('.pf-gallery img').all()) {
-        await img.scrollIntoViewIfNeeded()
-        await img.evaluate(img => img.decode())
-      }
-      await panel.locator('.pf-main-image').click()
-      const dialog = page.getByRole('dialog')
-      await dialog.getByText(`1 / ${total}`, { exact: true }).waitFor()
-      await dialog.getByRole('button', { name: 'Próxima foto' }).click()
-      await dialog.getByText(`2 / ${total}`, { exact: true }).waitFor()
-      await page.keyboard.press('Escape')
-      await dialog.waitFor({ state: 'hidden' })
+      const video=panel.locator('.pf-video-screen video')
+      assert.equal(await video.count(),1)
+      await video.evaluate(video=>video.load())
+      await video.evaluate(video=>new Promise((resolve,reject)=>{
+        if(video.readyState>=1)return resolve(true)
+        video.addEventListener('loadedmetadata',()=>resolve(true),{once:true})
+        video.addEventListener('error',()=>reject(new Error('Vídeo indisponível')),{once:true})
+      }))
+      assert(await video.evaluate(video=>video.paused&&video.muted&&video.playsInline),name+': movimento reduzido e reprodução inline')
+      assert.equal(await panel.locator('.pf-gallery').count(),0)
     }
     const plans = page.locator('#planos .hv-price-card a')
     assert.equal(await plans.count(), 5)

@@ -1,3 +1,4 @@
+import SectionLabel from './SectionLabel'
 import RevealText from './RevealText'
 import { useEffect, useRef, useState } from 'react'
 import { Monitor, Store } from 'lucide-react'
@@ -94,7 +95,7 @@ export default function EcosystemSection() {
   return <section id="solucoes" className="hv-section hv-ecosystem" aria-labelledby="ecosystem-title">
     <span id="a-solucao" className="hv-anchor-alias" aria-hidden="true"/>
     <div className="ec-inner">
-      <header className="ec-heading"><p className="ec-kicker">A solução</p><RevealText as="h2" id="ecosystem-title"><span className="ec-title-line">Todos os canais</span>{' '}<span className="ec-title-line">conectados.</span></RevealText><RevealText as="p" variant="body">Google, redes sociais e anúncios conectados ao seu site para levar mais clientes até sua lavanderia.</RevealText></header>
+      <header className="ec-heading"><SectionLabel className="ec-kicker">A solução</SectionLabel><RevealText as="h2" id="ecosystem-title"><span className="ec-title-line">Todos os canais</span>{' '}<span className="ec-title-line">conectados.</span></RevealText><RevealText as="p" variant="body">Google, redes sociais e anúncios conectados ao seu site para levar mais clientes até sua lavanderia.</RevealText></header>
       <figure className="ec-figure" aria-labelledby="ec-caption">
         <div ref={diagram} className="ec-diagram">
           <svg className="ec-connections" viewBox={`0 0 ${size.width} ${size.height}`} aria-hidden="true" preserveAspectRatio="none">

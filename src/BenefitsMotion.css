@@ -1,0 +1,15 @@
+/* The original two panels, typography and copy stay intact. */
+.bn-store{overflow:hidden;box-shadow:inset 0 1px #fff9}
+.bn-store img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.12)}
+.bn-channel-brand{display:block;width:19px;height:19px;object-fit:contain;margin-left:-2px}
+.bn-route-dot{left:calc(6.25% - 3px);top:calc(20% - 3px)}
+.bn-map-pin{left:calc(76.25% - 11px);top:calc(72.5% - 22px)}
+.bn-channel-fill{box-shadow:inset 0 1px #fff5}
+.bn-channel-priority{box-shadow:inset 0 1px #fff9}
+.bn-demo:after{content:'';position:absolute;inset:-40%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 44%,#fff9 49%,transparent 55%);transform:translateX(-110%)}
+@media(prefers-reduced-motion:no-preference){
+ .bn-demo:after{animation:bn-demo-reflection 5.4s var(--ease) infinite paused}
+ .bn-panel[data-benefit-playing] .bn-demo:after{animation-play-state:running}
+}
+@keyframes bn-demo-reflection{0%,8%{transform:translateX(-110%);opacity:0}14%{opacity:.35}42%,100%{transform:translateX(110%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bn-demo:after{display:none}}

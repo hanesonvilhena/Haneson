@@ -1,6 +1,7 @@
+import ToolScene from './ToolScenes'
 import RevealText from './RevealText'
 import { useCallback, useEffect, useRef } from 'react'
-import { ArrowUpRight, Check, Heart, MapPin, MessageCircle, MousePointer2, Search, Shirt, Sparkles } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import gsap from 'gsap'
 import { trackClick } from './analytics'
 import './ToolExplanations.css'
@@ -9,17 +10,17 @@ import './ToolFinish.css'
 
 const tools = [
  { tag: 'Site da sua lavanderia', title: 'Tudo o que o cliente precisa, em um só lugar.', text: 'Antes de sair de casa, o cliente quer saber como funciona, quanto custa e onde fica. Seu site reúne essas respostas, mostra sua lavanderia e facilita a conversa pelo WhatsApp ou a escolha da rota.', files: ['ecosystem-site-mobile.jpeg'] },
- { tag: 'Sua loja no Google', title: 'Sua lavanderia nas buscas do Google.', text: 'Cuidamos das fotos, dos horários e das informações da sua loja no Google. Assim, quem busca uma lavanderia por perto encontra um perfil completo, conhece sua unidade e vê como chegar.', files: ['google meu negócio logo.webp'] },
- { tag: 'Instagram e Facebook', title: 'Dê confiança antes da primeira visita.', text: 'Mostre o ambiente, explique como usar as máquinas e apresente os cuidados da sua lavanderia. Organizamos suas redes para que o cliente conheça a loja e se sinta mais seguro para visitá-la.', files: ['instagram.webp', 'facebook.webp'] },
- { tag: 'Anúncios na internet', title: 'Apresente sua loja a mais pessoas da região.', text: 'Anunciamos sua lavanderia no Google, Instagram e Facebook para quem está por perto. Acompanhamos os resultados e ajustamos as campanhas para aproveitar melhor seu investimento.', files: ['google ads.webp', 'meta ads.webp'] },
- { tag: 'Acompanhamento dos resultados', title: 'Do anúncio à visita à sua loja.', text: 'O foco é trazer mais pessoas para sua lavanderia. Acompanhamos os pedidos de rota e os cliques em “Como chegar” para entender o que leva o cliente a procurar sua loja e ajustar os anúncios.', files: ['google anali.webp', 'google tag manager.webp'] },
+ { tag: 'Sua loja no Google', title: 'Sua loja nas buscas de quem está por perto.', text: 'O perfil reúne fotos, horários e endereço para quem busca uma lavanderia na região e facilita o pedido de rota.', files: ['google meu negócio logo.webp'] },
+ { tag: 'Instagram e Facebook', title: 'Confiança antes da primeira visita.', text: 'As redes mostram o ambiente e como sua lavanderia funciona, para o cliente conhecer a loja antes de ir.', files: ['instagram.webp', 'facebook.webp'] },
+ { tag: 'Anúncios na internet', title: 'Sua loja alcança mais pessoas da região.', text: 'Os anúncios divulgam sua lavanderia no Google, Instagram e Facebook e levam quem está por perto ao seu site.', files: ['google ads.webp', 'meta ads.webp'] },
+ { tag: 'Acompanhamento dos resultados', title: 'Mais clareza sobre o interesse na sua loja.', text: 'Os relatórios mostram visitas ao site, cliques em rotas e contatos para orientar os próximos ajustes.', files: ['google anali.webp', 'google tag manager.webp'] },
 ]
 const titleLines = [
  ['Tudo o que o cliente', 'precisa, em um só lugar.'],
- ['Sua lavanderia nas', 'buscas do Google.'],
- ['Dê confiança antes', 'da primeira visita.'],
- ['Apresente sua loja a', 'mais pessoas da região.'],
- ['Do anúncio à visita', 'à sua loja.'],
+ ['Sua loja nas buscas', 'de quem está por perto.'],
+ ['Confiança antes', 'da primeira visita.'],
+ ['Sua loja alcança mais', 'pessoas da região.'],
+ ['Mais clareza sobre o', 'interesse na sua loja.'],
 ]
 type Tool = typeof tools[number]
 const asset = (file: string) => import.meta.env.BASE_URL + 'assets/' + encodeURIComponent(file)
@@ -27,20 +28,8 @@ const asset = (file: string) => import.meta.env.BASE_URL + 'assets/' + encodeURI
 function Demonstration({ tool, index }: { tool: Tool; index: number }) {
  return <div className={`te-demo te-demo-${index}`}>
   <div className="te-demo-halo"/>
-  {index === 0 ? <>
-   <div className="te-demo-phone te-demo-frame"><img src={asset(tool.files[0])} alt="" width={668} height={1280} loading="lazy" decoding="async"/></div>
-   <div className="te-demo-site-actions te-demo-step"><span><MessageCircle/>Conversar</span><span><MapPin/>Como chegar</span></div>
-   <span className="te-demo-site-note te-demo-step"><Check/>Sua loja, a um toque.</span>
-  </> : <>
-   <div className="te-demo-icons">{tool.files.map(file => <img className="te-demo-icon" key={file} src={asset(file)} alt="" width={300} height={300} loading="lazy" decoding="async"/>)}</div>
-   <div className="te-demo-frame">
-    {index === 1 && <><div className="te-demo-search"><Search/>lavanderia perto de mim</div><div className="te-demo-result te-demo-step"><span className="te-demo-pin"><MapPin/></span><div><strong>Sua lavanderia</strong><span>Fotos, horários e endereço</span></div><Check/></div><div className="te-demo-route te-demo-step"><MapPin/>Ver como chegar<ArrowUpRight/></div></>}
-    {index === 2 && <><div className="te-demo-profile"><span><Shirt/></span><div><strong>Sua lavanderia</strong><span>Conheça a nossa unidade</span></div></div><div className="te-demo-posts"><span className="te-demo-step"><Shirt/>Como funciona</span><span className="te-demo-step"><Sparkles/>Nossa loja</span><span className="te-demo-step"><MapPin/>Onde estamos</span></div><div className="te-demo-social-footer te-demo-step"><Heart/>Uma boa impressão começa aqui.</div></>}
-    {index === 3 && <><div className="te-demo-ad-label">Anúncio ilustrativo</div><strong className="te-demo-ad-title te-demo-step">Uma lavanderia perto de você.</strong><p className="te-demo-ad-copy te-demo-step">Conheça a unidade e veja como chegar.</p><div className="te-demo-ad-action te-demo-step">Conhecer a lavanderia<ArrowUpRight/></div></>}
-    {index === 4 && <><div className="te-demo-chart-title">O caminho até sua lavanderia</div><div className="te-demo-chart"><div><i className="te-demo-bar"/><span>Pedidos de rota</span></div><div><i className="te-demo-bar"/><span>Como chegar</span></div><div><i className="te-demo-bar"/><span>Visitas ao site</span></div></div><div className="te-demo-chart-note te-demo-step"><Check/>O próximo passo é chegar à loja.</div></>}
-   </div>
-  </>}
-  {index !== 4 && <span className="te-demo-cursor"><MousePointer2/><i className="te-demo-click"/></span>}
+  {index > 0 && <div className="te-demo-icons">{tool.files.map(file => <img className="te-demo-icon" key={file} src={asset(file)} alt="" width={300} height={300} loading="lazy" decoding="async"/>)}</div>}
+  <ToolScene index={index}/>
   <span className="te-demo-shine"/>
  </div>
 }
@@ -55,22 +44,13 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
   context.current?.revert()
   panel.setAttribute('data-playing', '')
   context.current = gsap.context(() => {
-   const tl = gsap.timeline({ repeat: -1, repeatDelay: .45, defaults: { ease: 'power3.out' } })
+   const tl = gsap.timeline({ repeat: -1, repeatDelay: 0, defaults: { ease: 'power3.out' } })
    timeline.current = tl
    const q = gsap.utils.selector(panel)
-   tl.from(q('.te-demo-frame'), { y: 10, scale: .97, opacity: .4, duration: .65 }, 0)
-   if(q('.te-demo-icon').length)tl.from(q('.te-demo-icon'), { y: 12, rotation: -10, scale: .9, opacity: .3, duration: .75, stagger: .12 }, .1)
-   tl.from(q('.te-demo-step'), { y: 8, opacity: 0, duration: .55, stagger: .22 }, .55)
    tl.fromTo(q('.te-demo-halo'), { opacity: .2, scale: .92 }, { opacity: .7, scale: 1.05, duration: 1.2 }, .1)
-   if(q('.te-demo-bar').length)tl.from(q('.te-demo-bar'), { scaleY: .08, duration: 1.25, stagger: .2, transformOrigin: '50% 100%' }, .45)
-   if(q('.te-demo-cursor').length){
-    tl.fromTo(q('.te-demo-cursor'), { x: 20, y: 22, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: .65 }, 1.1)
-    tl.fromTo(q('.te-demo-click'), { scale: .5, opacity: .8 }, { scale: 2.6, opacity: 0, duration: .7 }, 1.8)
-    tl.to(q('.te-demo-cursor'), { opacity: 0, duration: .3 }, 2.6)
-   }
    tl.fromTo(q('.te-demo-shine'), { xPercent: -110, opacity: 0 }, { xPercent: 110, opacity: .65, duration: 1.3 }, .4)
    tl.to(q('.te-demo-shine'), { opacity: 0, duration: .2 }, 1.7)
-   tl.to(q('.te-demo-halo'), { opacity: .3, scale: 1, duration: .8 }, 2.5)
+   tl.to(q('.te-demo-halo'), { opacity: .3, scale: 1, duration: 1 }, 4.4)
   }, panel)
  }, [])
  useEffect(() => {
@@ -117,7 +97,7 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
 
 export default function ToolExplanations() {
  return <section id="servicos" className="hv-section te-section" aria-labelledby="tools-title"><div className="te-inner">
-  <header className="te-heading"><RevealText as="h2" id="tools-title"><span className="te-heading-line">Como cada ferramenta</span>{' '}<span className="te-heading-line">ajuda sua lavanderia.</span></RevealText><RevealText as="p" variant="body">Da primeira busca ao contato com a sua loja.</RevealText></header>
+  <header className="te-heading"><RevealText as="h2" id="tools-title"><span className="te-heading-line">Como cada ferramenta</span>{' '}<span className="te-heading-line">ajuda sua lavanderia.</span></RevealText><RevealText as="p" variant="body">Da primeira busca no Google à visita à sua loja.</RevealText></header>
   <ol className="te-grid">{tools.map((tool,index)=><li key={tool.tag} className={index===0?'te-featured':undefined}><ToolCard tool={tool} index={index}/></li>)}</ol>
   <div className="te-footer"><a className="te-cta cta-beam" href="#portfolio" onClick={()=>trackClick({label:'Ver soluções na prática',destination:'#portfolio'})}><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-rim"/><span className="cta-beam-sweep"/></span><span>Ver soluções na prática</span><ArrowUpRight size={18} aria-hidden="true"/></a></div>
  </div></section>
