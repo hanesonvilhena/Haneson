@@ -65,8 +65,8 @@ export function initSiteTracking(){
   if(button instanceof HTMLAnchorElement){
    const id=whatsappId(button)
    if(id){emitTracking('whatsapp_click',{cta_id:id,...ctas[id]});return}
-   if(button.matches('#portfolio .pf-project-link,#portfolio .pf-index a,.hero-actions a[href="#portfolio"]')){
-    emitTracking('portfolio_interaction',{section_id:sectionOf(button),portfolio_action:button.matches('.pf-index a')?'navigate_chapter':button.hash==='#portfolio'?'open_portfolio':'open_project',portfolio_item:button.closest('[data-pf-chapter]')?.getAttribute('data-pf-chapter')??button.hash.replace('#portfolio-','')??'site'})
+   if(button.matches('#portfolio .pf-project-link,#portfolio .pf-index a,.hero-actions a.primary-button')){
+    emitTracking('portfolio_interaction',{section_id:sectionOf(button),portfolio_action:button.matches('.pf-index a')?'navigate_chapter':button.hash==='#portfolio'?'open_portfolio':'open_project',portfolio_item:button.closest('[data-pf-chapter]')?.getAttribute('data-pf-chapter')||(button.hash.replace('#portfolio-','')||'site')})
    }
   }
   if(button.matches('.ip-goals button')&&button.getAttribute('aria-pressed')!=='true'){
