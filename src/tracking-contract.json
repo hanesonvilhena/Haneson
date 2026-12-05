@@ -1,0 +1,22 @@
+{
+  "metaPixelId": "1198220019292323",
+  "productionOrigins": ["https://impulseiadigital.com.br", "https://www.impulseiadigital.com.br"],
+  "events": ["whatsapp_click", "section_view", "plan_view", "plan_filter", "portfolio_interaction", "faq_open", "conversion_bar_view", "conversion_bar_dismiss", "scroll_depth"],
+  "sections": ["inicio", "problema", "solucoes", "servicos", "portfolio", "beneficios", "sobre", "planos", "gestao", "duvidas-frequentes", "contato"],
+  "plans": ["site", "google", "social", "360", "complete"],
+  "ctas": {
+    "nav_contact": {"section_id":"navbar","interest_type":"general"},
+    "plan_site": {"section_id":"planos","interest_type":"plan","plan_id":"site"},
+    "plan_google": {"section_id":"planos","interest_type":"plan","plan_id":"google"},
+    "plan_social": {"section_id":"planos","interest_type":"plan","plan_id":"social"},
+    "plan_360": {"section_id":"planos","interest_type":"plan","plan_id":"360"},
+    "plan_complete": {"section_id":"planos","interest_type":"plan","plan_id":"complete"},
+    "monthly_contact": {"section_id":"gestao","interest_type":"management"},
+    "payment_contact": {"section_id":"parcelamento","interest_type":"payment"},
+    "faq_contact": {"section_id":"duvidas-frequentes","interest_type":"questions"},
+    "footer_contact": {"section_id":"contato","interest_type":"general"},
+    "footer_neighborhood": {"section_id":"contato","interest_type":"neighborhood"},
+    "bar_neighborhood": {"section_id":"mobile_bar","interest_type":"neighborhood"},
+    "other_whatsapp": {"section_id":"unknown","interest_type":"general"}
+  }
+}

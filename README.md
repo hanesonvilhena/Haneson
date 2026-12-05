@@ -30,7 +30,7 @@ A prévia de desenvolvimento costuma abrir em http://127.0.0.1:5173.
 | public/assets e public/portfolio | Imagens, fonte e capturas servidas pelo site |
 | scripts/ | Pré-renderização, pacote estático e validação |
 
-Stack: React, TypeScript, Vite, Tailwind CSS, GSAP/ScrollTrigger, Lenis, Motion e Lucide. As animações existentes usam CSS e essas bibliotecas. Nenhuma integração de analytics envia dados externamente. src/analytics.ts emite apenas um evento local para integração futura.
+Stack: React, TypeScript, Vite, Tailwind CSS, GSAP/ScrollTrigger, Lenis, Motion e Lucide. As animações existentes usam CSS e essas bibliotecas. src/analytics.ts mantém o evento local legado; src/siteTracking.ts envia os eventos de negócio à dataLayer do GTM. O Pixel é administrado pelo GTM, e a CAPI pelo Worker, habilitada somente com segredo configurado. Consulte [o guia de rastreamento](output/tracking/LEIA-ME.md) para ativação e testes.
 
 ## Produção
 
@@ -53,7 +53,7 @@ Com SITE_URL, o build acrescenta canonical, URL e imagem social absolutas, sitem
 ## Publicar e atualizar
 
 1. Versione o código-fonte e pnpm-lock.yaml no GitHub. O .gitignore deixa de fora arquivos locais, referências e resultados de build.
-2. Para o site comercial, conecte o repositório ao Cloudflare Pages. Configure Node.js 24, comando pnpm production e pasta de saída site-producao. Alternativamente, faça upload direto dessa pasta. Os cabeçalhos de public/_headers são interpretados no Cloudflare Pages.
+2. A implantação atual usa Cloudflare Workers Builds, Worker impulseia-digital. Configure Node.js 24, build pnpm production e deploy com wrangler deploy, usando wrangler.jsonc. A pasta site-producao contém os assets; worker/index.mjs atende as rotas da CAPI. Hospedagem apenas estática não executa essas rotas.
 3. Configure SITE_URL depois de escolher o endereço definitivo. Gere uma nova versão e verifique as URLs públicas, o sitemap, os redirecionamentos e os links de atendimento.
 4. Para atualizar, edite src ou public e gere novamente. Em implantação conectada ao GitHub, o push autorizado na branch configurada dispara o novo build. Em upload manual, envie a nova pasta de produção.
 

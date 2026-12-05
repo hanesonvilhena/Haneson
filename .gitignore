@@ -21,6 +21,10 @@ dist/
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
 
 # Original media retained locally
 /public/assets/agente-celular.png

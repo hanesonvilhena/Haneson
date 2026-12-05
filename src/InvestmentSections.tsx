@@ -126,13 +126,13 @@ export function PricingSection() {
       </div>
       <div className="ip-plan-finder">
         <div className="ip-finder-heading"><Sparkles size={19} aria-hidden="true"/><strong>O que você quer para sua loja?</strong><span>Escolha as opções que deseja comparar.</span></div>
-        <div className="ip-goals" role="group" aria-label="Escolher o que comparar">{goals.map(item => <button key={item.id} type="button" aria-pressed={goal === item.id} aria-controls="investment-options" onClick={event => { instant.current = event.detail === 0; setGoal(item.id) }}><Check size={14} aria-hidden="true"/>{item.label}</button>)}</div>
+        <div className="ip-goals" role="group" aria-label="Escolher o que comparar">{goals.map(item => <button key={item.id} data-filter-id={item.id} type="button" aria-pressed={goal === item.id} aria-controls="investment-options" onClick={event => { instant.current = event.detail === 0; setGoal(item.id) }}><Check size={14} aria-hidden="true"/>{item.label}</button>)}</div>
         <p className="ip-finder-status" role="status">{goal === 'all' ? '5 pacotes de implantação. Escolha no seu ritmo.' : `${selection.plans.length} ${selection.plans.length === 1 ? 'pacote para começar pelo site.' : 'pacotes com as ferramentas que você escolheu.'}`}</p>
       </div>
       <div className="ip-plan-grid" id="investment-options" data-count={selection.plans.length} aria-label="Pacotes de implantação">
         {implementationPlans.map((plan, index) => {
           const Icon = planIcons[index]
-          return <article hidden={!selection.plans.includes(plan.id)} onPointerMove={moveLight} className={`hv-price-card ip-plan${plan.featured ? ' ip-plan-complete' : ''}`} key={plan.id} aria-labelledby={`pricing-${plan.id}`} data-investment-reveal>
+          return <article hidden={!selection.plans.includes(plan.id)} onPointerMove={moveLight} className={`hv-price-card ip-plan${plan.featured ? ' ip-plan-complete' : ''}`} key={plan.id} data-plan-id={plan.id} aria-labelledby={`pricing-${plan.id}`} data-investment-reveal>
             <span className="ip-card-light" aria-hidden="true"/>
             <div className="ip-plan-top"><span className="ip-tool-icon"><Icon size={23} aria-hidden="true"/></span><span className="ip-scope">{plan.featured ? 'O pacote mais completo' : planScopes[index]}</span></div>
             <PlanVisual index={index}/>

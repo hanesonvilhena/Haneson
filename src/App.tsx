@@ -3,6 +3,7 @@ import RevealText from './RevealText'
 import CommercialSections from './CommercialSections'
 import { siteConfig, whatsappUrl } from './siteConfig'
 import { trackClick } from './analytics'
+import { initSiteTracking } from './siteTracking'
 import { useEffect, useRef, useState } from 'react'
 
 import { ArrowUpRight, Globe2, MapPin, Megaphone, MessageCircle, Monitor, MousePointer2, Search, Sparkles } from 'lucide-react'
@@ -118,6 +119,7 @@ function HeroSection(){
 }
 
 export default function App(){const root=useRef<HTMLDivElement>(null); const smoothScroll = useRef<Lenis | null>(null);
+useEffect(()=>initSiteTracking(),[])
 useEffect(() => {
   const page = root.current
   if (!page || typeof IntersectionObserver === 'undefined') return
