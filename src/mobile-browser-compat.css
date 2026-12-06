@@ -6,7 +6,21 @@
   min-height:100vh;
   min-height:100svh;
  }
- .hero.hero-light.impulse-hero .hero-grid{min-height:0;padding-bottom:48px}
+ /* Put the viewport minimum on the content too. In Instagram's taller
+    webview, the section previously grew while its content stayed short,
+    leaving all remaining space below the services. Let only the copy's
+    existing gaps share that space; shorter browser viewports keep their
+    natural layout and the artwork stays beside its badge. */
+ .hero.hero-light.impulse-hero .hero-grid{
+  min-height:100vh;
+  min-height:100svh;
+  padding-bottom:48px;
+ }
+ .hero.hero-light.impulse-hero .hero-visual{flex-shrink:0}
+ .hero.hero-light.impulse-hero .hero-copy{
+  flex:1 0 auto;
+  justify-content:space-between;
+ }
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .ip-plan h3{overflow-wrap:break-word}
 
