@@ -1,75 +1,42 @@
-/* Chapter names share one visual language, with contrast adapted to each surface. */
+/* Section names are reading cues, not buttons or repeated brand signatures. */
 .hv-commercial .section-label.section-label {
   position: relative;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
   width: fit-content;
   max-width: 100%;
-  min-height: 44px;
-  margin: 0 0 20px;
-  padding: 9px 18px 9px 13px;
-  overflow: hidden;
-  isolation: isolate;
-  border: 1px solid #6425c54a;
-  border-radius: 100px;
-  background: linear-gradient(110deg, #fff, #f0eaf9);
-  color: #54229a;
-  box-shadow: inset 0 1px #fff, 0 5px 15px -12px #6425c56b;
+  min-height: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #6426b8;
+  box-shadow: none;
   font-family: 'Satoshi', sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -.01em;
+  line-height: 1.5;
+  letter-spacing: .025em;
   text-transform: none;
   text-wrap: balance;
   vertical-align: middle;
 }
-.hv-commercial .section-label[data-label-tone="dark"] {
-  color: #f8f5ff;
-  background: linear-gradient(110deg, #ba80ff18, #ba80ff08);
-  border-color: #ba80ff70;
-  box-shadow: inset 0 1px #ffffff12, 0 5px 15px -12px #ba80ff60;
-}
+.hv-commercial .section-label[data-label-tone="dark"] { color: #d3b3ef; }
 .hv-commercial .section-label.section-label::before { content: none; }
-.section-label > span { transform: skewX(-5deg); }
-.section-label-orbit { display: block; width: 34px; height: 24px; object-fit: contain; flex: none; }
+.section-label > span { transform: none; }
 .section-label::after {
   content: '';
-  position: absolute;
-  right: 17px;
-  bottom: 0;
-  width: 32px;
+  width: 28px;
   height: 2px;
-  background: linear-gradient(90deg, #d3972e, #d3972e00);
+  background: linear-gradient(90deg, #6426b8 60%, #c39743 60%);
 }
-.section-label[data-label-tone="dark"]::after { background: linear-gradient(90deg, #f3d18c, #f3d18c00); }
+.section-label[data-label-tone="dark"]::after {
+  background: linear-gradient(90deg, #b383df 60%, #edc97d 60%);
+}
 .hv-commercial .ip-heading .section-label.section-label { margin-bottom: 0; }
-.section-label-reflection {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(-110%);
-  background: linear-gradient(105deg, transparent 25%, #ffffff65 48%, transparent 70%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .section-label[data-label-seen="true"] .section-label-reflection {
-    animation: section-label-light 700ms var(--ease) both;
-  }
-}
-@keyframes section-label-light {
-  0% { transform: translateX(-110%); opacity: 0; }
-  25% { opacity: .7; }
-  100% { transform: translateX(110%); opacity: 0; }
-}
 @media (max-width: 800px) {
-  .hv-commercial .section-label.section-label {
-    min-height: 42px;
-    font-size: 14px;
-    padding: 8px 15px 8px 11px;
-    gap: 9px;
-    margin-bottom: 18px;
-  }
-  .section-label-orbit { width: 30px; height: 22px; }
+  .hv-commercial .section-label.section-label { font-size: 14px; margin-bottom: 12px; gap: 8px; }
 }

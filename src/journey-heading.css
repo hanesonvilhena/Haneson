@@ -4,10 +4,10 @@
 .hv-journey-flow .jf-header:before{content:'';position:absolute;z-index:-1;pointer-events:none;inset:-48px -20px -24px;background:radial-gradient(ellipse at 50% 42%,#9859d526,transparent 68%)}
 .hv-journey-flow .jf-header>div{width:100%}
 .hv-commercial .hv-journey-flow .jf-eyebrow{font-size:11px;font-weight:650;letter-spacing:1.5px;text-transform:uppercase;color:#edc97d;margin:0 0 17px;line-height:1.5}
-.hv-commercial .hv-journey-flow .jf-header h2{font-family:var(--font-sans,'Satoshi',sans-serif);font-size:clamp(40px,4.8vw,66px);font-weight:750;line-height:1.08;letter-spacing:-2.3px;margin:0;text-wrap:balance;color:#fbf8ff}
+.hv-commercial .hv-journey-flow .jf-header h2{font-family:var(--font-sans,'Satoshi',sans-serif);font-size:clamp(40px,4.8vw,66px);font-weight:750;line-height:1.15;letter-spacing:-.015em;word-spacing:.06em;margin:0;text-wrap:balance;color:#fbf8ff}
 .hv-journey-flow .jf-header h2>span{display:block}
 .hv-journey-flow .jf-header h2>span:last-child{color:#edc97d}
-.hv-commercial .hv-journey-flow .jf-header-intro{font-size:17px;font-weight:400;line-height:1.6;color:#d7cedf;max-width:550px;margin:20px auto 0}
+.hv-commercial .hv-journey-flow .jf-header-intro{font-size:17px;font-weight:400;line-height:1.6;color:#d7cedf;max-width:550px;margin:14px auto 0}
 .jf-journey-preview{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,360px);margin:28px auto 0}
 .jf-preview-stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;color:#d7cedf;font-size:12px;line-height:1.4}
 .jf-preview-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid #b383df66;border-radius:50%;background:#21162e;color:#d3b3ef;box-shadow:inset 0 1px 0 #ffffff0d}
@@ -25,8 +25,8 @@
  .hv-commercial .hv-journey-flow.hv-section{padding-top:42px}
  .hv-journey-flow .jf-header{margin:0 8px 26px}
  .hv-commercial .hv-journey-flow .jf-eyebrow{font-size:10px;letter-spacing:1.2px;margin-bottom:13px}
- .hv-commercial .hv-journey-flow .jf-header h2{font-size:clamp(28px,7.9vw,43px);font-weight:750;letter-spacing:-1.1px;line-height:1.12;max-width:none}
- .hv-commercial .hv-journey-flow .jf-header-intro{font-size:14px;line-height:1.55;margin-top:14px;max-width:none}
+ .hv-commercial .hv-journey-flow .jf-header h2{font-size:clamp(1.25rem,6.7vw,2.6875rem);font-weight:750;letter-spacing:0;line-height:1.18;max-width:none}
+ .hv-commercial .hv-journey-flow .jf-header-intro{font-size:14px;line-height:1.55;margin-top:10px;max-width:none}
  .hv-journey-flow .jf-header:before{inset:-24px -8px -12px}
  .jf-journey-preview{width:min(100%,300px);margin-top:22px}
  .jf-preview-stop{font-size:11px;gap:7px}
