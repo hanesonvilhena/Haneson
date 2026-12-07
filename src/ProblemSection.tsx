@@ -2,7 +2,7 @@ import SectionLabel from './SectionLabel'
 import RevealText from './RevealText'
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
-import { MousePointer2 } from 'lucide-react'
+import { MapPin, MousePointer2, Search, Store } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
@@ -18,10 +18,23 @@ export const journeySteps = [
 
 export default function ProblemSection() {
   const section = useRef<HTMLElement>(null)
+  const heading = useRef<HTMLElement>(null)
   const videos = useRef<(HTMLVideoElement | null)[]>([])
   const reduced = useReducedMotion()
   const enabled = !reduced
   const [failed, setFailed] = useState<number[]>([])
+
+  useEffect(() => {
+    const node = heading.current
+    if (!node || reduced || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      node.dataset.journeyEntered = 'true'
+      observer.disconnect()
+    }, { threshold: .45, rootMargin: '-80px 0px 0px' })
+    observer.observe(node)
+    return () => { observer.disconnect(); delete node.dataset.journeyEntered }
+  }, [reduced])
 
   useEffect(() => {
     const elements = videos.current.filter((video): video is HTMLVideoElement => !!video)
@@ -145,8 +158,18 @@ export default function ProblemSection() {
   const asset = (file: string) => import.meta.env.BASE_URL + 'assets/' + file
   return <section ref={section} id="problema" className="hv-section hv-journey-flow" aria-labelledby="jf-title">
     <div className="jf-inner">
-      <header className="jf-header">
-        <div><SectionLabel className="jf-eyebrow" tone="dark">A jornada do seu cliente</SectionLabel><RevealText as="h2" id="jf-title"><span>Ele busca no Google.</span>{' '}<span>Sua lavanderia aparece?</span></RevealText><RevealText as="p" variant="body" className="jf-header-intro">Uma busca por “lavanderia perto de mim” pode virar uma visita. Veja o caminho até a sua loja.</RevealText></div>
+      <header ref={heading} className="jf-header">
+        <div>
+          <SectionLabel className="jf-eyebrow" tone="dark">A jornada do seu cliente</SectionLabel>
+          <RevealText as="h2" id="jf-title"><span>Da busca no Google</span>{' '}<span>à visita à sua lavanderia.</span></RevealText>
+          <RevealText as="p" variant="body" className="jf-header-intro">Antes de sair de casa, ele pesquisa, compara as opções e escolhe onde ir. Veja esse caminho.</RevealText>
+          <div className="jf-journey-preview" aria-hidden="true">
+            <span className="jf-preview-path"><i/></span>
+            <span className="jf-preview-stop"><span className="jf-preview-icon"><Search size={19}/></span><span>Busca</span></span>
+            <span className="jf-preview-stop"><span className="jf-preview-icon"><MapPin size={19}/></span><span>Localização</span></span>
+            <span className="jf-preview-stop"><span className="jf-preview-icon"><Store size={19}/></span><span>Sua loja</span></span>
+          </div>
+        </div>
       </header>
       <div className="jf-story"><div className="jf-trace" aria-hidden="true"><span className="jf-trace-fill"/></div><ol className="jf-scenes">
         {journeySteps.map((step, index) => <li key={step.file} className="jf-scene">
