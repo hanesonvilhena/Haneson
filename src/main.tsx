@@ -58,3 +58,7 @@ import './section-labels.css'
 
 
 import './icon-life.css'
+
+import './section-palette.css'
+
+import './footer-refinement.css'

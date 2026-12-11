@@ -1,4 +1,3 @@
-import AccentIcon from './AccentIcon'
 import SectionLabel from './SectionLabel'
 import RevealText from './RevealText'
 import { useEffect, useRef } from 'react'
@@ -12,17 +11,17 @@ import './BenefitsMotion.css'
 gsap.registerPlugin(ScrollTrigger)
 const benefitAsset = (file: string) => import.meta.env.BASE_URL + 'assets/' + encodeURIComponent(file)
 const customerBenefits=[
- {icon:Search,tone:'location' as const,title:'Seja encontrado na região',text:'Ajude quem procura uma lavanderia por perto a encontrar informações atualizadas sobre sua unidade.'},
- {icon:ShieldCheck,tone:'trust' as const,title:'Transmita confiança',text:'Mostre a loja com fotos reais, serviços e preços que o cliente pode consultar antes da visita.'},
- {icon:Navigation,tone:'web' as const,title:'Facilite a chegada dos clientes',text:'Deixe a rota e o WhatsApp a um toque de distância.'},
+ {icon:Search,title:'Seja encontrado na região',text:'Ajude quem procura uma lavanderia por perto a encontrar informações atualizadas sobre sua unidade.'},
+ {icon:ShieldCheck,title:'Transmita confiança',text:'Mostre a loja com fotos reais, serviços e preços que o cliente pode consultar antes da visita.'},
+ {icon:Navigation,title:'Facilite a chegada dos clientes',text:'Deixe a rota e o WhatsApp a um toque de distância.'},
 ]
 const ownerBenefits=[
- {icon:TrendingUp,tone:'ads' as const,title:'Divulgue sua lavanderia',text:'Divulgue sua unidade com campanhas voltadas a pessoas da sua região.'},
- {icon:BarChart3,tone:'analytics' as const,title:'Acompanhe os resultados',text:'Veja quais canais geram visitas ao site, cliques no WhatsApp e pedidos de rota.'},
+ {icon:TrendingUp,title:'Divulgue sua lavanderia',text:'Divulgue sua unidade com campanhas voltadas a pessoas da sua região.'},
+ {icon:BarChart3,title:'Acompanhe os resultados',text:'Veja quais canais geram visitas ao site, cliques no WhatsApp e pedidos de rota.'},
 ]
 
-function BenefitsList({items}:{items:ReadonlyArray<{icon:typeof Search;tone:import('./AccentIcon').IconTone;title:string;text:string}>}){
- return <ul className="bn-list" role="list">{items.map(item=><li key={item.title}><AccentIcon icon={item.icon} tone={item.tone} size={30}/><div><h4>{item.title}</h4><p>{item.text}</p></div></li>)}</ul>
+function BenefitsList({items}:{items:typeof customerBenefits}){
+ return <ul className="bn-list" role="list">{items.map(item=><li key={item.title}><item.icon size={21} strokeWidth={1.6} aria-hidden="true"/><div><h4>{item.title}</h4><p>{item.text}</p></div></li>)}</ul>
 }
 
 export default function BenefitsSection(){
@@ -88,7 +87,7 @@ export default function BenefitsSection(){
    <header className="bn-heading"><SectionLabel className="bn-eyebrow">Os benefícios</SectionLabel><RevealText as="h2" id="benefits-title"><span>Mais clareza para o cliente.</span>{' '}<span>Mais controle para você.</span></RevealText><RevealText as="p" variant="body">Facilite a escolha de quem procura uma lavanderia e acompanhe o caminho até a sua loja.</RevealText></header>
    <div className="bn-grid">
     <article className="bn-panel bn-customer" aria-labelledby="bn-customer-title">
-     <header className="bn-panel-heading"><AccentIcon icon={Users} tone="web" size={32}/><h3 id="bn-customer-title">Para quem vai visitar</h3></header>
+     <header className="bn-panel-heading"><span aria-hidden="true"><Users size={20}/></span><h3 id="bn-customer-title">Para quem vai visitar</h3></header>
      <div className="bn-demo bn-search-demo" role="img" aria-label="Exemplo ilustrativo: uma busca por lavanderia perto de mim encontra a loja e facilita a escolha da rota.">
       <div className="bn-search" aria-hidden="true"><Search size={17}/><span>lavanderia perto de mim</span><i className="bn-search-beam"/></div>
       <div className="bn-result" aria-hidden="true"><span className="bn-store"><img src={benefitAsset('lavanderia-storefront.webp')} alt="" width={900} height={900} loading="lazy" decoding="async"/></span><div><strong>Sua lavanderia</strong><span>Fotos, serviços e endereço</span></div><Check className="bn-confirm" size={18}/></div>
@@ -97,7 +96,7 @@ export default function BenefitsSection(){
      <BenefitsList items={customerBenefits}/>
     </article>
     <article className="bn-panel bn-owner" aria-labelledby="bn-owner-title">
-     <header className="bn-panel-heading"><AccentIcon icon={BarChart3} tone="analytics" size={32}/><h3 id="bn-owner-title">Para quem cuida da loja</h3></header>
+     <header className="bn-panel-heading"><span aria-hidden="true"><BarChart3 size={20}/></span><h3 id="bn-owner-title">Para quem cuida da loja</h3></header>
      <div className="bn-demo bn-channels-demo" role="img" aria-label="Exemplo ilustrativo de acompanhamento: buscas no Google, pedidos de rota e contatos pelo WhatsApp. As barras não representam resultados reais.">
       <span className="bn-demo-label" aria-hidden="true">Exemplo de acompanhamento</span><strong className="bn-demo-title" aria-hidden="true">O caminho até a sua loja.</strong>
       <div className="bn-channel" aria-hidden="true"><img className="bn-channel-brand" src={benefitAsset('google meu negócio logo.webp')} alt="" width={36} height={36} loading="lazy" decoding="async"/><span>Busca no Google</span><Check className="bn-channel-check" size={14}/><i><b className="bn-channel-fill"/></i></div>

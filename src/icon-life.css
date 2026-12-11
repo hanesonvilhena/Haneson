@@ -21,22 +21,14 @@
 .impulse-site .accent-icon-plain:after{display:none}
 .impulse-site .accent-icon-plain .accent-icon-art>img{width:100%;height:100%}
 /* Keep the existing structures and text sizes; only the icon column gains space. */
-.impulse-site .bn-list li{grid-template-columns:30px minmax(0,1fr)}
-.impulse-site .bn-list .accent-icon{margin-top:1px}
-.impulse-site .bn-panel-heading>.accent-icon{border-radius:10px}
-.impulse-site .ip-month-top>.accent-icon{font-size:0}
-.impulse-site .ip-payment-symbol{margin-bottom:20px}
 .impulse-site .hero .chips>span{gap:8px;align-items:center}
 .impulse-site .hero-card-icon.accent-icon{width:34px;height:34px}
 /* Journey markers and recurring-work steps keep their approved footprints. */
 .impulse-site .jf-preview-stop:nth-of-type(2) .jf-preview-icon{color:#394b87;background:linear-gradient(145deg,#dcecff,#9ab5e5);border-color:#c2d5f7;box-shadow:inset 0 1px 0 #fff9,0 5px 14px -9px #6673ca}
 .impulse-site .jf-preview-stop:nth-of-type(3) .jf-preview-icon{color:#245a69;background:linear-gradient(145deg,#c6f4f4,#7cbcc7);border-color:#b1e0e5;box-shadow:inset 0 1px 0 #fff9,0 5px 14px -9px #4295a6}
 .impulse-site .jf-preview-stop:nth-of-type(4) .jf-preview-icon{color:#643373;background:linear-gradient(145deg,#f2d9fc,#b89bd8);border-color:#dfc3f0;box-shadow:inset 0 1px 0 #fff9,0 5px 14px -9px #9575bd}
-.impulse-site .ip-process-step>i{color:#713b18;background:linear-gradient(145deg,#fff0d1,#efbc72);border-color:#e3bd84;box-shadow:inset 0 1px 0 #fff,0 4px 8px -6px #75592f}
-.impulse-site .ip-process-step:nth-child(2)>i{color:#334f87;background:linear-gradient(145deg,#e3edff,#a8c2ef);border-color:#bbceee}
-.impulse-site .ip-process-step:last-child>i{color:#265f49;background:linear-gradient(145deg,#ddf4e6,#a2d2b8);border-color:#afd5bf}
 /* Brand artwork stays intact; its glass mounting gains a quieter bevel. */
-.impulse-site :is(.ec-logo,.te-demo-icon,.pf-tool-icon,.ip-channel-node){filter:drop-shadow(0 3px 4px #4b28641a)}
+.impulse-site :is(.ec-logo,.te-demo-icon,.pf-tool-icon){filter:drop-shadow(0 3px 4px #4b28641a)}
 .impulse-site .pf-tool-icon{box-shadow:inset 0 1px 0 #fff,0 6px 12px -10px #452d6b88}
 .impulse-site .pf-tool-icon[data-tool=site]{background:linear-gradient(145deg,#dcecff,#b5c8f0);color:#334c89;border-color:#bbceee}
 .impulse-site .pf-index a>svg{color:#6376b5}
@@ -47,9 +39,6 @@
 .impulse-site .ab-machines svg{color:#687baa;fill:#e1eafa66}
 .impulse-site .ab-machines .ab-added-machine{color:#8560ab;fill:#e6d8f577}
 .impulse-site .ab-footer li>svg{color:#388065;background:#e5f2eb;border-radius:50%;padding:2px;box-sizing:content-box}
-.impulse-site .ip-features li>svg{color:#9bd2b7}
-.impulse-site .bn-owner-note>svg{color:#32838d}
-.impulse-site .bn-map-pin{background:linear-gradient(145deg,#c9edff,#a9c4e8);color:#345a8c;box-shadow:inset 0 1px 0 #fff,0 5px 10px -8px #2d5999}
 .impulse-site .fq-toggle{box-shadow:inset 0 1px 0 #ffffffa6;background:linear-gradient(145deg,#f3eafb,#e3d4f0);color:#75558f}
 .impulse-site .fq-item[data-open=true] .fq-toggle{background:linear-gradient(145deg,#e5d4fb,#c5a8e5);color:#4b2b71}
 .impulse-site :is(.fq-help,.end-contact-link)>.accent-icon{margin:0}

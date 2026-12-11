@@ -20,7 +20,7 @@ try{
    try{await route.fulfill({path})}catch{await route.abort()}
   })
   await page.goto(origin);await page.waitForTimeout(600)
-  await page.evaluate(()=>document.addEventListener('click',e=>{if(e.target.closest('a[target="_blank"]'))e.preventDefault()}))
+  await page.evaluate(()=>document.addEventListener('click',e=>{if(e.target.closest('a[target="_blank"],.hero-actions a.primary-button'))e.preventDefault()}))
   assert.equal((await events(page)).filter(x=>x.event==='meta_page_view').length,1,profile+' single PageView')
   const click=async selector=>{
    const link=page.locator(selector).first()
@@ -32,8 +32,8 @@ try{
   const heroEvents=(await events(page)).filter(e=>e.event==='portfolio_interaction')
   assert.equal(heroEvents.length,1,profile+' hero CTA generates exactly one event')
   assert.equal(heroEvents[0].section_id,'inicio')
-  assert.equal(heroEvents[0].portfolio_action,'open_project')
-  assert.equal(heroEvents[0].portfolio_item,'site')
+  assert.equal(heroEvents[0].portfolio_action,'open_case')
+  assert.equal(heroEvents[0].portfolio_item,'case_itaipu')
   await click('.impulse-nav-contact')
   await page.locator('#inicio h1').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}))
   await page.waitForTimeout(2300)

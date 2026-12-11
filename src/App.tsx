@@ -16,7 +16,7 @@ import 'lenis/dist/lenis.css'
 import './styles.css'
 import './hero-light.css'
 gsap.registerPlugin(ScrollTrigger)
-const example = siteConfig.projectUrl
+const example = '/case-itaipu/'
 const heroServices = [
   { label: 'SITE PROFISSIONAL', icon: Globe2, tone: 'web' as const },
   { label: 'SUA LOJA NO GOOGLE', icon: MapPin, tone: 'location' as const },
@@ -25,17 +25,34 @@ const heroServices = [
 ]
 function SiteHeader() {
  const [scrolled,setScrolled]=useState(false)
+ const header=useRef<HTMLElement>(null)
+ const frost=useRef<HTMLDivElement>(null)
+ useEffect(()=>{
+  const node=header.current,layer=frost.current
+  const capsule=node?.querySelector<HTMLElement>('.header-inner')
+  if(!node||!layer||!capsule)return
+  const measure=()=>{
+   // Measure the layout box, so hiding the navbar does not shrink its halo.
+   const top=parseFloat(getComputedStyle(node).top)||0
+   layer.style.setProperty('--nav-frost-height',`${top+capsule.offsetHeight+24}px`)
+  }
+  measure()
+  const observer=new ResizeObserver(measure)
+  observer.observe(capsule)
+  window.addEventListener('resize',measure,{passive:true})
+  return()=>{observer.disconnect();window.removeEventListener('resize',measure)}
+ },[])
  useEffect(()=>{
    const update=()=>setScrolled(window.scrollY>24)
    update();window.addEventListener('scroll',update,{passive:true})
    return()=>window.removeEventListener('scroll',update)
  },[])
  const contact=whatsappUrl(siteConfig.messages.proposal) ?? '#contato'
- return <><div className="impulse-nav-frost" aria-hidden="true"><i/><i/><i/></div><header className={`site-header nav-light nav-aura impulse-header ${scrolled?'is-scrolled':''}`}>
+ return <><div ref={frost} className="impulse-nav-frost" aria-hidden="true"><i/><i/><i/></div><header ref={header} className={`site-header nav-light nav-aura impulse-header ${scrolled?'is-scrolled':''}`}>
    <div className="header-inner">
      <a href="#inicio" aria-label="Impulse IA Digital — início" className="brand"><img width="1200" height="235" src={import.meta.env.BASE_URL+'assets/brand/impulseia-orbita-light.webp'} alt="Impulse IA Digital"/></a>
      <nav className="desktop-nav" aria-label="Navegação principal"><a href="#solucoes">Soluções</a><a href="#portfolio">Portfólio</a><a href="#planos">Planos</a><a href="#sobre">Sobre</a></nav>
-     <div className="header-actions"><a className="nav-proposal impulse-nav-contact cta-beam" href={contact} target="_blank" rel="noopener noreferrer" aria-label="Contato com a Impulse IA pelo WhatsApp (nova aba)" onClick={()=>trackClick({label:'Navbar Contato',destination:'whatsapp'})}><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-sweep"/></span><AccentIcon image="whatsapp.webp" tone="contact" size={20} plain/><span className="nav-contact-desktop">Vamos conversar</span><span className="nav-contact-mobile">Contato</span><ArrowUpRight size={16} aria-hidden="true"/></a></div>
+     <div className="header-actions"><a className="nav-proposal impulse-nav-contact cta-beam" href={contact} target="_blank" rel="noopener noreferrer" aria-label="Contato com a Impulse IA pelo WhatsApp (nova aba)" onClick={()=>trackClick({label:'Navbar Contato',destination:'whatsapp'})}><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-sweep"/></span><MessageCircle size={16} aria-hidden="true"/><span className="nav-contact-desktop">Vamos conversar</span><span className="nav-contact-mobile">Contato</span><ArrowUpRight size={16} aria-hidden="true"/></a></div>
    </div>
  </header></>
 }
@@ -112,7 +129,7 @@ function HeroSection(){
        <div className="eyebrow"><Sparkles size={13} aria-hidden="true"/>PRESENÇA DIGITAL PARA LAVANDERIAS SELF-SERVICE</div>
        <RevealText as="h1" variant="hero">{['SUA LAVANDERIA','MERECE SER','ENCONTRADA.'].map((line,i)=><span className="line-mask" key={line}><span className={i===2?'headline-line green':'headline-line'}>{line}</span></span>)}</RevealText>
        <RevealText as="p" variant="body" className="hero-description">Atraia clientes da sua região com um site profissional, sua loja no Google, redes sociais e anúncios — com análise dos resultados.</RevealText>
-       <div className="hero-actions"><a className="primary-button cta-beam" href={example} target="_blank" rel="noopener noreferrer"><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-rim"/><span className="cta-beam-sweep"/></span>VER PROJETO REAL <ArrowUpRight size={21} aria-hidden="true"/></a></div>
+       <div className="hero-actions"><a className="primary-button cta-beam" href={example}><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-rim"/><span className="cta-beam-sweep"/></span>VER PROJETO REAL <ArrowUpRight size={21} aria-hidden="true"/></a></div>
        <div className="chips">{heroServices.map(({label,icon:Icon,tone})=><span key={label}><AccentIcon icon={Icon} tone={tone} size={23}/>{label}</span>)}</div>
      </div>
    </div>
@@ -147,5 +164,5 @@ useEffect(() => {
     document.removeEventListener('visibilitychange', update)
   }
 }, [])
-useEffect(()=>{const mm=gsap.matchMedia();mm.add({ desktop: '(min-width: 801px)', mobile: '(max-width: 800px)', motion: '(prefers-reduced-motion: no-preference)' },({conditions})=>{if(!conditions?.motion)return;const mobile=conditions.mobile;const lenis=new Lenis({anchors:{offset:-80},duration:1.05});smoothScroll.current = lenis;lenis.on('scroll',ScrollTrigger.update);const tick=(time:number)=>lenis.raf(time*1000);gsap.ticker.add(tick);const ctx=gsap.context(()=>{const tl=gsap.timeline({defaults:{ease:'power3.out',duration:.8}});tl.from('.site-header',{y:-12,opacity:0},0).from('.hero-copy .eyebrow',{y:12,opacity:0},.15).from('.chips, .hero-actions, .hero-note',{y:15,opacity:0,stagger:.08},.55);tl.from('.hero-floating-card',{y:18,opacity:0,stagger:.12,duration:.65},1.05);if(!mobile)tl.from('.hero-art',{y:26,scale:.98,opacity:.86,duration:1.05},.95);if(mobile){tl.from('.hero-art',{y:16,scale:.97,opacity:.86,duration:.8},.1);tl.fromTo('.hero-visual-halo',{scale:.9,opacity:.15},{scale:1,opacity:.6,duration:1.1},.15);gsap.to('.composition-parallax',{y:-8,ease:'none',scrollTrigger:{trigger:'.hero-visual',start:'top top',end:'bottom top',scrub:true}});gsap.to('.hero-visual-halo',{y:6,ease:'none',scrollTrigger:{trigger:'.hero-visual',start:'top top',end:'bottom top',scrub:true}});return}const scroll={trigger:'.hero',start:'top top',end:'bottom top',scrub:1.2};gsap.to('.composition-parallax',{y:-30,scrollTrigger:scroll});gsap.to('.ambient',{y:60,opacity:.65,scrollTrigger:scroll});},root);return()=>{ctx.revert();gsap.ticker.remove(tick);smoothScroll.current = null;lenis.destroy()}});return()=>mm.revert()},[])
-return <MotionConfig reducedMotion="user"><div ref={root} className="impulse-site" onClickCapture={e=>{const link=(e.target as Element).closest('.hero a');if(link instanceof HTMLAnchorElement)trackClick({label:link.textContent?.trim()??'Hero',destination:link.getAttribute('href')??undefined})}}><a href="#problema" className="skip-link">Pular para o conteúdo</a><SiteHeader/><main><HeroSection/><CommercialSections scrollToPosition={position => { const lenis = smoothScroll.current; if (lenis) lenis.scrollTo(position, { immediate: true }); else window.scrollTo({ top: position, behavior: "instant" }) }}/></main><NeighborhoodConversion/></div></MotionConfig>}
+useEffect(()=>{const mm=gsap.matchMedia();mm.add({ desktop: '(min-width: 801px)', mobile: '(max-width: 800px)', motion: '(prefers-reduced-motion: no-preference)' },({conditions})=>{if(!conditions?.motion)return;const mobile=conditions.mobile;const lenis=new Lenis({anchors:{offset:-80},duration:1.05});smoothScroll.current = lenis;lenis.on('scroll',ScrollTrigger.update);const tick=(time:number)=>lenis.raf(time*1000);gsap.ticker.add(tick);const ctx=gsap.context(()=>{const tl=gsap.timeline({defaults:{ease:'power3.out',duration:.8}});tl.from('.hero-copy .eyebrow',{y:12,opacity:0},.15).from('.chips, .hero-actions, .hero-note',{y:15,opacity:0,stagger:.08},.55);tl.from('.hero-floating-card',{y:18,opacity:0,stagger:.12,duration:.65},1.05);if(!mobile)tl.from('.hero-art',{y:26,scale:.98,opacity:.86,duration:1.05},.95);if(mobile){tl.from('.hero-art',{y:16,scale:.97,opacity:.86,duration:.8},.1);tl.fromTo('.hero-visual-halo',{scale:.9,opacity:.15},{scale:1,opacity:.6,duration:1.1},.15);gsap.to('.composition-parallax',{y:-8,ease:'none',scrollTrigger:{trigger:'.hero-visual',start:'top top',end:'bottom top',scrub:true}});gsap.to('.hero-visual-halo',{y:6,ease:'none',scrollTrigger:{trigger:'.hero-visual',start:'top top',end:'bottom top',scrub:true}});return}const scroll={trigger:'.hero',start:'top top',end:'bottom top',scrub:1.2};gsap.to('.composition-parallax',{y:-30,scrollTrigger:scroll});gsap.to('.ambient',{y:60,opacity:.65,scrollTrigger:scroll});},root);return()=>{ctx.revert();gsap.ticker.remove(tick);smoothScroll.current = null;lenis.destroy()}});return()=>mm.revert()},[])
+return <MotionConfig reducedMotion="user"><div ref={root} className="impulse-site" data-palette="tools-dark" onClickCapture={e=>{const link=(e.target as Element).closest('.hero a');if(link instanceof HTMLAnchorElement)trackClick({label:link.textContent?.trim()??'Hero',destination:link.getAttribute('href')??undefined})}}><a href="#problema" className="skip-link">Pular para o conteúdo</a><SiteHeader/><main><HeroSection/><CommercialSections scrollToPosition={position => { const lenis = smoothScroll.current; if (lenis) lenis.scrollTo(position, { immediate: true }); else window.scrollTo({ top: position, behavior: "instant" }) }}/></main><NeighborhoodConversion/></div></MotionConfig>}

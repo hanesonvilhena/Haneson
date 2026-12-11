@@ -54,9 +54,9 @@ export function FooterSection(){
   media.add('(prefers-reduced-motion: no-preference)',()=>{
    const context=gsap.context(()=>{
     gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{trigger:footer.current,start:'top 93%',once:true}})
-     .from('.end-brand img',{y:12,opacity:.5,duration:.7})
+     .from('.end-brand img',{y:8,duration:.6})
      .from('.end-brand-halo',{opacity:0,scale:.94,duration:1},0)
-     .from('.end-contact',{y:10,opacity:.5,duration:.6},.18)
+     .from('.end-contact',{y:8,duration:.5},.18)
      .from('.end-rule span',{scaleX:0,duration:.85,transformOrigin:'left'},.15)
    },footer)
    return()=>context.revert()
@@ -65,12 +65,12 @@ export function FooterSection(){
  },[])
  const contact=whatsappUrl(siteConfig.messages.proposal)??'#duvidas-frequentes'
  const neighborhood=whatsappUrl(siteConfig.messages.neighborhood)??'#duvidas-frequentes'
- return <footer ref={footer} className="hv-footer end-footer" id="contato" role="contentinfo">
+ return <footer ref={footer} className="hv-footer end-footer end-footer-signature" id="contato" role="contentinfo">
   <div className="ending-inner">
    <div className="end-top">
-    <div className="end-brand"><span className="end-brand-halo" aria-hidden="true"/><a href="#inicio" aria-label="Impulse IA Digital — voltar ao início"><img src={import.meta.env.BASE_URL+'assets/brand/impulseia-orbita-dark.webp'} width={1200} height={235} alt="Impulse IA Digital" loading="lazy" decoding="async"/></a><p>Presença digital especializada.<br/><strong>Uma lavanderia de cada vez.</strong></p></div>
-    <nav className="end-nav" aria-label="Navegação do rodapé"><span>Navegue pelo site</span><div>{[['Soluções','solucoes'],['Portfólio','portfolio'],['Benefícios','beneficios'],['Planos','planos'],['Sobre','sobre'],['Contato','contato']].map(([label,id])=><a key={id} href={id==='contato'?contact:`#${id}`} target={id==='contato'?'_blank':undefined} rel={id==='contato'?'noopener noreferrer':undefined} onClick={()=>{if(id==='contato')trackClick({label:'Contato no rodapé',destination:'whatsapp'})}}>{label}{id==='contato'&&<span className="hv-sr-only"> (WhatsApp, nova aba)</span>}</a>)}</div></nav>
-    <div className="end-contact"><span>Seu bairro, sua lavanderia.</span><p>Só atendemos uma lavanderia por bairro. Consulte a disponibilidade.</p><a className="end-contact-link" href={neighborhood} target="_blank" rel="noopener noreferrer" onClick={()=>trackClick({label:'Consultar meu bairro no rodapé',destination:'whatsapp'})}><MessageCircle size={16} aria-hidden="true"/><span>Consultar meu bairro</span><ArrowUpRight size={16} aria-hidden="true"/><span className="hv-sr-only"> (WhatsApp, nova aba)</span></a></div>
+    <div className="end-brand"><span className="end-brand-halo" aria-hidden="true"/><a href="#inicio" aria-label="Impulse IA Digital — voltar ao início"><img src={import.meta.env.BASE_URL+'assets/brand/impulseia-orbita-dark.webp'} width={1200} height={235} alt="Impulse IA Digital" loading="lazy" decoding="async"/></a></div>
+    <div className="end-contact"><h2>Seu bairro, sua lavanderia.</h2><p>Só atendemos uma lavanderia por bairro. Consulte a disponibilidade.</p><a className="end-contact-link" href={neighborhood} target="_blank" rel="noopener noreferrer" onClick={()=>trackClick({label:'Consultar meu bairro no rodapé',destination:'whatsapp'})}><MessageCircle size={18} aria-hidden="true"/><span>Consultar meu bairro</span><ArrowUpRight size={18} aria-hidden="true"/><span className="hv-sr-only"> (WhatsApp, nova aba)</span></a></div>
+    <nav className="end-nav" aria-label="Navegação do rodapé"><div>{[['Soluções','solucoes'],['Portfólio','portfolio'],['Benefícios','beneficios'],['Planos','planos'],['Sobre','sobre'],['Contato','contato']].map(([label,id])=><a key={id} href={id==='contato'?contact:`#${id}`} target={id==='contato'?'_blank':undefined} rel={id==='contato'?'noopener noreferrer':undefined} onClick={()=>{if(id==='contato')trackClick({label:'Contato no rodapé',destination:'whatsapp'})}}>{label}{id==='contato'&&<span className="hv-sr-only"> (WhatsApp, nova aba)</span>}</a>)}</div></nav>
    </div>
    <div className="end-rule" aria-hidden="true"><span/></div>
    <div className="end-bottom"><div><span>© {new Date().getFullYear()} Impulse IA Digital</span><p>Serviço independente de presença digital. Sem vínculo de representação oficial com franqueadoras.</p></div><a className="end-back" href="#inicio"><span>Voltar ao início</span><ArrowUp size={17} aria-hidden="true"/></a></div>

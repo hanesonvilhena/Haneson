@@ -1,4 +1,3 @@
-import AccentIcon, { type IconTone } from './AccentIcon'
 import './InvestmentMotion.css'
 import SectionLabel from './SectionLabel'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
@@ -54,7 +53,6 @@ function Contact({ message, children, plan }: { message: string; children: strin
 }
 
 const planIcons = [Monitor, MapPin, MessageCircle, Globe2, Sparkles]
-const planIconTones: IconTone[] = ['web', 'location', 'social', 'analytics', 'ads']
 const planScopes = ['Seu endereço na internet', 'Site e busca local', 'Site, Instagram e Facebook', 'Seus canais conectados', 'Canais e medição no site']
 function PlanName({ name }: { name: string }) {
   if (name.endsWith('no Google')) return <>{name.slice(0, -9)}<bdi className="ip-name-group">no Google</bdi></>
@@ -123,7 +121,7 @@ export function PricingSection() {
         <RevealText as="p" variant="body">Comece pelo que sua loja precisa hoje. Compare os pacotes e escolha o que faz sentido para você.</RevealText>
       </header>
       <div className="ip-payment-guide" data-investment-reveal>
-        <div><AccentIcon className="ip-guide-icon" icon={Monitor} tone="web" size={38}/><p><strong>Implantação: uma única vez.</strong><span>Criação e configuração dos seus canais.</span></p></div>
+        <div><span className="ip-guide-icon"><Monitor size={21} aria-hidden="true"/></span><p><strong>Implantação: uma única vez.</strong><span>Criação e configuração dos seus canais.</span></p></div>
         <a href="#gestao">Procurando gestão mensal? <ArrowDown size={17} aria-hidden="true"/></a>
       </div>
       <div className="ip-plan-finder">
@@ -136,7 +134,7 @@ export function PricingSection() {
           const Icon = planIcons[index]
           return <article hidden={!selection.plans.includes(plan.id)} onPointerMove={moveLight} className={`hv-price-card ip-plan${plan.featured ? ' ip-plan-complete' : ''}`} key={plan.id} data-plan-id={plan.id} aria-labelledby={`pricing-${plan.id}`} data-investment-reveal>
             <span className="ip-card-light" aria-hidden="true"/>
-            <div className="ip-plan-top"><AccentIcon className="ip-tool-icon" icon={Icon} tone={planIconTones[index]} size={44}/><span className="ip-scope">{plan.featured ? 'O pacote mais completo' : planScopes[index]}</span></div>
+            <div className="ip-plan-top"><span className="ip-tool-icon"><Icon size={23} aria-hidden="true"/></span><span className="ip-scope">{plan.featured ? 'O pacote mais completo' : planScopes[index]}</span></div>
             <PlanVisual index={index}/>
             <h3 id={`pricing-${plan.id}`}><PlanName name={plan.name}/></h3>
             <div className="ip-value"><strong>{brl(plan.price)}</strong><span>à vista / por unidade</span></div>
@@ -162,7 +160,7 @@ export function MonthlySection() {
         const Icon = index === 0 ? TrendingUp : index === 1 ? Megaphone : MessageCircle
         return <article key={plan.id} onPointerMove={moveLight} className={`ip-month-card${plan.addon ? ' ip-addon' : ''}`} data-investment-reveal>
           <span className="ip-card-light" aria-hidden="true"/>
-          <div className="ip-month-top"><AccentIcon icon={Icon} tone={index === 0 ? 'web' : index === 1 ? 'ads' : 'social'} size={35}/><span>{plan.addon ? 'Serviço adicional' : 'Gestão de campanhas'}</span></div>
+          <div className="ip-month-top"><Icon size={24} aria-hidden="true"/><span>{plan.addon ? 'Serviço adicional' : 'Gestão de campanhas'}</span></div>
           <h3>{plan.name}{plan.nameDetail && <> {plan.nameDetail}</>}</h3>
           <div className="ip-value"><strong>{plan.addon ? '+ ' : ''}{brl(plan.price)}</strong><span>/mês</span></div>
           <div className="ip-month-process" aria-label={plan.addon ? 'Criamos, agendamos e publicamos' : 'Criamos, acompanhamos e ajustamos'}>{(plan.addon ? ['Criamos', 'Agendamos', 'Publicamos'] : ['Criamos', 'Acompanhamos', 'Ajustamos']).map((step, stepIndex) => <span key={step} className="ip-process-step"><i aria-hidden="true">{stepIndex === 0 ? <Megaphone size={17}/> : stepIndex === 1 ? <TrendingUp size={17}/> : <Check size={17}/>}</i>{step}</span>)}</div>
@@ -171,7 +169,7 @@ export function MonthlySection() {
       })}</div>
       <div className="ip-month-action"><p><strong>{siteConfig.terms.monthlyMinimum}</strong>{' '}{siteConfig.terms.monthly}</p><Contact message={siteConfig.messages.monthly}>Conversar sobre a gestão</Contact></div>
       <section className="ip-installments" id="parcelamento" aria-labelledby="installments-title" data-investment-reveal>
-        <div className="ip-installment-intro"><AccentIcon className="ip-payment-symbol" icon={CreditCard} tone="ads" size={40}/><span className="ip-eyebrow">Formas de pagamento</span><h3 id="installments-title">À vista ou<br/>em até 10 vezes.</h3><p>{siteConfig.terms.installment}</p><a href={whatsappUrl(siteConfig.messages.payment) ?? undefined} target="_blank" rel="noopener noreferrer" onClick={() => trackClick({ label: 'Tirar dúvidas sobre pagamento', destination: 'whatsapp' })}>Tirar dúvidas sobre pagamento <ArrowUpRight size={16} aria-hidden="true"/><span className="hv-sr-only"> (nova aba)</span></a></div>
+        <div className="ip-installment-intro"><CreditCard size={28} aria-hidden="true"/><span className="ip-eyebrow">Formas de pagamento</span><h3 id="installments-title">À vista ou<br/>em até 10 vezes.</h3><p>{siteConfig.terms.installment}</p><a href={whatsappUrl(siteConfig.messages.payment) ?? undefined} target="_blank" rel="noopener noreferrer" onClick={() => trackClick({ label: 'Tirar dúvidas sobre pagamento', destination: 'whatsapp' })}>Tirar dúvidas sobre pagamento <ArrowUpRight size={16} aria-hidden="true"/><span className="hv-sr-only"> (nova aba)</span></a></div>
         <div className="ip-payment-table"><table><caption>Implantação única · valores por unidade</caption><thead><tr><th scope="col">Pacote</th><th scope="col">À vista</th><th scope="col">Cartão em 10x</th></tr></thead><tbody>{implementationPlans.map(plan => <tr key={plan.id}><th scope="row">{plan.name}</th><td>{brl(plan.price)}</td><td><span>10x </span>{brl(plan.installment)}</td></tr>)}</tbody></table></div>
       </section>
       <p className="hv-hiring-note" id="como-contratar"><strong>Como começar</strong><span>Conversamos sobre sua loja, definimos o pacote e iniciamos a implantação.</span></p>
