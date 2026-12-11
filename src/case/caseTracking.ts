@@ -1,11 +1,12 @@
 import { useEffect, type RefObject } from 'react'
 import { caseInfo, type CaseEvent } from './caseContent'
+import labels from './case-event-labels.json'
 
-export function trackCase(event: CaseEvent, section = 'case-itaipu') {
+export function trackCase(event: CaseEvent, section = 'case-itaipu', properties: Record<string,string|number> = {}) {
   const target = window as Window & { dataLayer?: Record<string, unknown>[] }
   target.dataLayer ??= []
   // GTM remains the only sender to analytics. No direct gtag/fbq or duplicate container.
-  target.dataLayer.push({ event, case_id: caseInfo.id, section_id: section, tracking_scope: 'case', event_id: crypto.randomUUID(), tracking_version: '1' })
+  target.dataLayer.push({ video_title:null, video_percent:null, ...properties, event, event_label:labels[event], case_id: caseInfo.id, section_id: section, tracking_scope: 'case', event_id: crypto.randomUUID(), tracking_version: '1' })
 }
 
 export function useCaseTracking(root: RefObject<HTMLElement | null>) {
@@ -39,6 +40,25 @@ export function useCaseTracking(root: RefObject<HTMLElement | null>) {
       })
     })
     page.querySelectorAll('[data-case-depth]').forEach(element => depthObserver.observe(element))
+    const mediaSeen = new Set<string>()
+    const mediaEvent = (event: Event) => {
+      const video=event.target
+      if (!(video instanceof HTMLVideoElement) || document.hidden) return
+      const send=(name:CaseEvent,percent?:number)=>{
+        const key=name+':'+(percent??'')
+        if(mediaSeen.has(key))return
+        mediaSeen.add(key)
+        trackCase(name,'case-relatorios',{video_title:'relatorio_mensal_itaipu',...(percent===undefined?{}:{video_percent:percent})})
+      }
+      if(event.type==='play')send('case_video_start')
+      if(event.type==='timeupdate'&&Number.isFinite(video.duration)&&video.duration>0){
+        const percent=video.currentTime/video.duration*100
+        for(const milestone of [25,50,75,90])if(percent>=milestone)send('case_video_progress',milestone)
+        if(percent>=98)send('case_video_complete',100)
+      }
+    }
+    page.addEventListener('play',mediaEvent,true)
+    page.addEventListener('timeupdate',mediaEvent,true)
     // Preserve campaign attribution when moving from the case to the institutional site.
     const query = new URLSearchParams(location.search)
     const campaign = new URLSearchParams()
@@ -51,6 +71,6 @@ export function useCaseTracking(root: RefObject<HTMLElement | null>) {
       campaign.forEach((value, key) => url.searchParams.set(key, value))
       link.href = url.href
     })
-    return () => { document.removeEventListener('visibilitychange', pageView); viewObserver.disconnect(); depthObserver.disconnect() }
+    return () => { document.removeEventListener('visibilitychange', pageView); viewObserver.disconnect(); depthObserver.disconnect();page.removeEventListener('play',mediaEvent,true);page.removeEventListener('timeupdate',mediaEvent,true) }
   }, [root])
 }

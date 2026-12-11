@@ -15,6 +15,6 @@ export const caseMedia = (file: string) => '/portfolio/' + encodeURIComponent(fi
 export const caseVideos = {
   report: { file: 'report-scroll.mp4', poster: 'report-scroll-poster.jpg', label: 'Relatório mensal da unidade, já apresentado no portfólio institucional', height: 1060 },
 }
-export const caseEvents = ['click_planos_impulseia', 'view_case_itaipu', 'click_site_lavanderia', 'click_instagram_lavanderia', 'click_perfil_google', 'view_relatorios', 'view_sistema_impulseia', 'scroll_25', 'scroll_50', 'scroll_75', 'scroll_90'] as const
+export const caseEvents = ['click_planos_impulseia', 'view_case_itaipu', 'click_site_lavanderia', 'click_instagram_lavanderia', 'click_perfil_google', 'view_relatorios', 'open_relatorios', 'case_video_start', 'case_video_progress', 'case_video_complete', 'view_sistema_impulseia', 'scroll_25', 'scroll_50', 'scroll_75', 'scroll_90'] as const
 export type CaseEvent = typeof caseEvents[number]
 

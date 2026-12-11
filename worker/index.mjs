@@ -42,7 +42,9 @@ export async function handleTracking(request,env,fetcher=fetch){
   if(typeof input[key]!=='string'||!/^fb\.\d\.\d{10,13}\.[\w-]{1,500}$/.test(input[key]))return json({error:'invalid_identifier'},400)
   user_data[key]=input[key]
  }
- const event={event_name:input.event_name,event_id:input.event_id,event_time:Math.floor(Date.now()/1000),action_source:'website',event_source_url:url.origin+'/',user_data}
+ let sourcePath='/'
+ try{const source=new URL(request.headers.get('Referer')??url.origin);if(source.origin===url.origin&&/^\/case-itaipu\/?$/.test(source.pathname))sourcePath='/case-itaipu/'}catch{}
+ const event={event_name:input.event_name,event_id:input.event_id,event_time:Math.floor(Date.now()/1000),action_source:'website',event_source_url:url.origin+sourcePath,user_data}
  if(cta)event.custom_data={...cta,cta_id:input.cta_id,contact_channel:'whatsapp',contact_stage:'click_intent'}
  const payload={data:[event]}
  if(env.META_TEST_EVENT_CODE)payload.test_event_code=env.META_TEST_EVENT_CODE

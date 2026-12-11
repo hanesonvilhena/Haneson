@@ -49,7 +49,7 @@ export default function CaseItaipu() {
           <ArrowUpRight className="ci-link-arrow" size={18} aria-hidden="true"/><span className="ci-sr"> (abre em nova aba)</span>
         </a>)}
       </nav>
-      <details className="ci-report" id="case-relatorios" onToggle={event => setReportOpen(event.currentTarget.open)}>
+      <details className="ci-report" id="case-relatorios" onToggle={event => {setReportOpen(event.currentTarget.open);if(event.currentTarget.open)trackCase('open_relatorios','case-relatorios')}}>
         <summary data-case-view="view_relatorios"><span className="ci-report-thumb" aria-hidden="true"><img src={caseMedia('report-scroll-poster.jpg')} width={480} height={1060} alt="" decoding="async"/><span><Play size={12}/></span></span><span className="ci-shortcut-copy"><strong>Ver relatório em vídeo</strong><span>Resumo + relatório técnico do mês</span></span><ChevronDown size={18} className="ci-report-chevron" aria-hidden="true"/></summary>
         {reportOpen && <div className="ci-report-viewer"><CaseVideo kind="report"/><p><BarChart3 size={13} aria-hidden="true"/>Relatório real da unidade de Itaipu.</p></div>}
       </details>
@@ -58,7 +58,7 @@ export default function CaseItaipu() {
       ].map(step => <li key={step.label} className={`ci-feature-${step.tone}`}><span aria-hidden="true">{step.tone === 'whatsapp' ? <img src={caseAsset('whatsapp.webp')} width={37} height={37} alt=""/> : <step.icon size={24}/>}</span><span>{step.label}</span></li>)}</ul><span className="ci-platform-status">Em desenvolvimento. Dados de clientes cadastrados e autorizados.</span></section>
       <section className="ci-contact" data-ambient-observed="true" aria-label="Contato e planos da Impulse IA">
         <p>Quer esse ecossistema na sua lavanderia?</p>
-        <a className="cta-beam" href={caseInfo.contact} target="_blank" rel="noopener noreferrer" onClick={() => emitTracking('whatsapp_click', { cta_id: 'other_whatsapp', section_id: 'case-itaipu', interest_type: 'proposal' })}><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-rim"/><span className="cta-beam-sweep"/></span><span className="ci-action-icon ci-action-whatsapp" aria-hidden="true"><img src={caseAsset('whatsapp.webp')} width={38} height={38} alt=""/></span><span className="ci-contact-copy">Solicitar orçamento<small>Fale com a Impulse IA no WhatsApp</small></span><ArrowUpRight size={19} aria-hidden="true"/><span className="ci-sr"> (abre em nova aba)</span></a>
+        <a className="cta-beam" href={caseInfo.contact} target="_blank" rel="noopener noreferrer" onClick={() => emitTracking('whatsapp_click', { cta_id: 'case_contact', section_id: 'case-itaipu', interest_type: 'proposal', case_id: 'itaipu', tracking_scope: 'case' })}><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-rim"/><span className="cta-beam-sweep"/></span><span className="ci-action-icon ci-action-whatsapp" aria-hidden="true"><img src={caseAsset('whatsapp.webp')} width={38} height={38} alt=""/></span><span className="ci-contact-copy">Solicitar orçamento<small>Fale com a Impulse IA no WhatsApp</small></span><ArrowUpRight size={19} aria-hidden="true"/><span className="ci-sr"> (abre em nova aba)</span></a>
         <div className="ci-site-followup"><p>Prefere conhecer as opções primeiro?</p><a data-case-home="true" href="https://impulseiadigital.com.br/#planos" target="_blank" rel="noopener noreferrer" onClick={() => trackCase('click_planos_impulseia', 'planos')}><span className="ci-action-icon ci-action-site" aria-hidden="true"><Monitor size={23}/></span><span className="ci-site-copy">Conheça nossos planos e pacotes<small>No site da Impulse IA</small></span><ArrowUpRight size={17} aria-hidden="true"/><span className="ci-sr"> (abre em nova aba)</span></a></div>
       </section>
       <footer className="ci-hub-footer">Um projeto desenvolvido pela Impulse IA Digital.</footer>
@@ -66,5 +66,3 @@ export default function CaseItaipu() {
     {[25, 50, 75, 90].map(depth => <span className="ci-depth" key={depth} data-case-depth={`scroll_${depth}`} style={{ top: `${depth}%` }} aria-hidden="true"/>)}
   </div>
 }
-
-

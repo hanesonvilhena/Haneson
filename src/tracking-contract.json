@@ -17,6 +17,7 @@
     "footer_contact": {"section_id":"contato","interest_type":"general"},
     "footer_neighborhood": {"section_id":"contato","interest_type":"neighborhood"},
     "bar_neighborhood": {"section_id":"mobile_bar","interest_type":"neighborhood"},
-    "other_whatsapp": {"section_id":"unknown","interest_type":"general"}
+    "other_whatsapp": {"section_id":"unknown","interest_type":"general"},
+    "case_contact": {"section_id":"case-itaipu","interest_type":"proposal","case_id":"itaipu","tracking_scope":"case"}
   }
 }
