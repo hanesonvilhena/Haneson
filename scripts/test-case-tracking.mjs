@@ -64,5 +64,7 @@ await handleTracking(req(origin+'/case-itaipu/?private=never-send'),{META_CAPI_T
 assert.equal(payload.data[0].event_source_url,origin+'/case-itaipu/');assert.equal(payload.data[0].custom_data.case_id,'itaipu')
 await handleTracking(req('https://untrusted.example/case-itaipu/'),{META_CAPI_TOKEN:'local-test'},async(u,o)=>{payload=JSON.parse(o.body);return send()})
 assert.equal(payload.data[0].event_source_url,origin+'/')
+await handleTracking(req(origin+'/case-itaipu/?meta_test_event_code=TEST12345'),{META_CAPI_TOKEN:'local-test'},async(u,o)=>{payload=JSON.parse(o.body);return send()})
+assert.equal(payload.test_event_code,'TEST12345');assert.equal(payload.data[0].event_source_url,origin+'/case-itaipu/')
 await writeFile('.review/case-tracking-verification.json',JSON.stringify({results,capiCanonicalCaseUrl:true},null,2))
 console.log('CAPI: URL canônica do case, CTA exclusivo e sanitização OK')
