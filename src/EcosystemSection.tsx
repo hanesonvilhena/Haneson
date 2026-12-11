@@ -16,9 +16,8 @@ const channels = [
   { name: 'Google Analytics', file: 'google anali.webp' },
   { name: 'Tag Manager', file: 'google tag manager.webp' },
 ]
-const asset = (file: string) => import.meta.env.BASE_URL + 'assets/' + encodeURIComponent(file)
-
-export default function EcosystemSection() {
+export default function EcosystemSection({ compact = false, onWebsiteClick }: { compact?: boolean; onWebsiteClick?: () => void } = {}) {
+  const asset = (file: string) => (compact ? '/' : import.meta.env.BASE_URL) + 'assets/' + encodeURIComponent(file)
   const diagram = useRef<HTMLDivElement>(null)
   const [connections, setConnections] = useState<Connection[]>([])
   const [size, setSize] = useState({ width: 1100, height: 560 })
@@ -35,7 +34,7 @@ export default function EcosystemSection() {
       const phone = container.querySelector<HTMLElement>('.ec-site-link')?.getBoundingClientRect()
       const machine = container.querySelector<HTMLElement>('.ec-washer-anchor')?.getBoundingClientRect()
       if (!phone || !machine || !bounds.width) return
-      const mobile = window.matchMedia('(max-width: 700px)').matches
+      const mobile = compact || window.matchMedia('(max-width: 700px)').matches
       const hubX = phone.left - bounds.left + phone.width / 2
       const hubY = phone.top - bounds.top + phone.height / 2
       const paths: Connection[] = [...container.querySelectorAll<HTMLElement>('.ec-logo')].map((node, index) => {
@@ -50,14 +49,14 @@ export default function EcosystemSection() {
         return { id: 'channel-' + index, path: `M ${startX} ${y} C ${control} ${y}, ${control} ${endY}, ${endX} ${endY}`, delay: index * .08 }
       })
       const fromX = mobile ? hubX : phone.right - bounds.left
-      const label = container.querySelector('.ec-site-label')?.getBoundingClientRect()
-      const fromY = mobile ? (label?.bottom ?? phone.bottom) - bounds.top + 18 : hubY
+      const label = compact ? null : container.querySelector('.ec-site-label')?.getBoundingClientRect()
+      const fromY = mobile ? (label?.bottom ?? phone.bottom) - bounds.top + (compact ? 4 : 18) : hubY
       const toX = machine.left - bounds.left + machine.width * (mobile ? .5 : .12)
       const toY = machine.top - bounds.top + machine.height * (mobile ? .13 : .55)
       const path = mobile
         ? `M ${fromX} ${fromY} C ${fromX} ${fromY + 30}, ${toX} ${toY - 25}, ${toX} ${toY}`
         : `M ${fromX} ${fromY} C ${fromX + 65} ${fromY}, ${toX - 65} ${toY}, ${toX} ${toY}`
-      paths.push({ id: 'to-laundry', path, delay: 2.9, output: true })
+      paths.push({ id: 'to-laundry', path, delay: compact ? 2.4 : 2.9, output: true })
       setSize({ width: bounds.width, height: bounds.height })
       setConnections(previous => JSON.stringify(previous) === JSON.stringify(paths) ? previous : paths)
     }
@@ -90,13 +89,13 @@ export default function EcosystemSection() {
       document.removeEventListener('visibilitychange', visibility)
       window.removeEventListener('resize', schedule)
     }
-  }, [])
+  }, [compact])
 
-  return <section id="solucoes" className="hv-section hv-ecosystem" aria-labelledby="ecosystem-title">
-    <span id="a-solucao" className="hv-anchor-alias" aria-hidden="true"/>
+  return <section id={compact ? undefined : 'solucoes'} className={`hv-section hv-ecosystem${compact ? ' ec-compact' : ''}`} aria-labelledby={compact ? undefined : 'ecosystem-title'} aria-label={compact ? 'Ferramentas conectadas ao site e à lavanderia' : undefined}>
+    {!compact && <span id="a-solucao" className="hv-anchor-alias" aria-hidden="true"/>}
     <div className="ec-inner">
-      <header className="ec-heading"><SectionLabel className="ec-kicker">A solução</SectionLabel><RevealText as="h2" id="ecosystem-title"><span className="ec-title-line">Todos os canais</span>{' '}<span className="ec-title-line">conectados.</span></RevealText><RevealText as="p" variant="body">Google, redes sociais e anúncios conectados ao seu site para levar mais clientes até sua lavanderia.</RevealText></header>
-      <figure className="ec-figure" aria-labelledby="ec-caption">
+      {!compact && <header className="ec-heading"><SectionLabel className="ec-kicker">A solução</SectionLabel><RevealText as="h2" id="ecosystem-title"><span className="ec-title-line">Todos os canais</span>{' '}<span className="ec-title-line">conectados.</span></RevealText><RevealText as="p" variant="body">Google, redes sociais e anúncios conectados ao seu site para levar mais clientes até sua lavanderia.</RevealText></header>}
+      <figure className="ec-figure" aria-labelledby={compact ? 'case-ec-caption' : 'ec-caption'}>
         <div ref={diagram} className="ec-diagram">
           <svg className="ec-connections" viewBox={`0 0 ${size.width} ${size.height}`} aria-hidden="true" preserveAspectRatio="none">
             {connections.map(connection => <path key={connection.id} d={connection.path} className={connection.output ? 'ec-line ec-line-output' : 'ec-line'}/>)}
@@ -105,10 +104,10 @@ export default function EcosystemSection() {
           <div className="ec-tools">{channels.map((channel, index) => <div key={channel.name} className={`ec-tool ec-tool-${index}`}>
             <div className="ec-logo"><img src={asset(channel.file)} alt="" width={48} height={48} loading="lazy" decoding="async"/></div><span>{channel.name}</span>
           </div>)}</div>
-          <div className="ec-site"><a className="ec-site-link" href={siteConfig.projectUrl} target="_blank" rel="noopener noreferrer" aria-label="Ver o site real da Lavanderia Itaipu (nova aba)"><div className="ec-phone"><img src={asset('ecosystem-site-mobile.jpeg')} alt="Site da Lavanderia Itaipu exibido no celular" width={668} height={1280} loading="lazy" decoding="async"/></div></a><p className="ec-site-label ec-destination-label"><Monitor aria-hidden="true"/><span>Seu site</span></p></div>
-          <div className="ec-laundry ec-laundry-storefront"><div className="ec-washer-anchor"><img className="ec-washer-image" src={asset('lavanderia-storefront.webp')} alt="Ilustração de uma lavanderia sem marca, com fachada roxa e máquinas visíveis pela vitrine" width={900} height={900} loading="lazy" decoding="async"/></div><p className="ec-destination-label"><Store aria-hidden="true"/><span>Sua lavanderia</span></p></div>
+          <div className="ec-site"><a className="ec-site-link" href={siteConfig.projectUrl} target="_blank" rel="noopener noreferrer" onClick={onWebsiteClick} aria-label="Ver o site real da Lavanderia Itaipu (nova aba)"><div className="ec-phone"><img src={asset('ecosystem-site-mobile.jpeg')} alt="Site da Lavanderia Itaipu exibido no celular" width={668} height={1280} loading="lazy" decoding="async"/></div></a><p className="ec-site-label ec-destination-label"><Monitor aria-hidden="true"/><span>{compact ? 'Site da unidade' : 'Seu site'}</span></p></div>
+          <div className="ec-laundry ec-laundry-storefront"><div className="ec-washer-anchor"><img className="ec-washer-image" src={asset('lavanderia-storefront.webp')} alt="Ilustração de uma lavanderia sem marca, com fachada roxa e máquinas visíveis pela vitrine" width={900} height={900} loading="lazy" decoding="async"/></div><p className="ec-destination-label"><Store aria-hidden="true"/><span>{compact ? 'Visita à lavanderia' : 'Sua lavanderia'}</span></p></div>
         </div>
-        <figcaption id="ec-caption" className="hv-sr-only">Perfil no Google, Instagram, Facebook, WhatsApp, Google Ads, Meta Ads, Google Analytics e Tag Manager conectados ao site, que direciona o cliente à lavanderia.</figcaption>
+        <figcaption id={compact ? 'case-ec-caption' : 'ec-caption'} className="hv-sr-only">Perfil no Google, Instagram, Facebook, WhatsApp, Google Ads, Meta Ads, Google Analytics e Tag Manager conectados ao site, que direciona o cliente à lavanderia.</figcaption>
       </figure>
     </div>
   </section>

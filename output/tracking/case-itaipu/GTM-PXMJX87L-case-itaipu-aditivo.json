@@ -1,0 +1,327 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-12-11T14:36:12.691Z",
+  "containerVersion": {
+    "accountId": "6403737108",
+    "containerId": "286024842",
+    "container": {
+      "path": "accounts/6403737108/containers/286024842",
+      "accountId": "6403737108",
+      "containerId": "286024842",
+      "name": "Meusite.com",
+      "publicId": "GTM-PXMJX87L",
+      "usageContext": [
+        "WEB"
+      ],
+      "fingerprint": "1794243223167",
+      "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/6403737108/containers/286024842/workspaces?apiLink=container",
+      "features": {
+        "supportUserPermissions": true,
+        "supportEnvironments": true,
+        "supportWorkspaces": true,
+        "supportGtagConfigs": false,
+        "supportBuiltInVariables": true,
+        "supportClients": false,
+        "supportFolders": true,
+        "supportTags": true,
+        "supportTemplates": true,
+        "supportTriggers": true,
+        "supportVariables": true,
+        "supportVersions": true,
+        "supportZones": true,
+        "supportTransformations": false
+      },
+      "tagIds": [
+        "GTM-PXMJX87L"
+      ]
+    },
+    "name": "Case Itaipu | Importação ADITIVA",
+    "description": "Somente os eventos do case. Importar usando COMBINAR e renomear conflitos. Não substitui nem publica o container existente. Não adiciona outro Google tag, Pixel ou CAPI. Clique no WhatsApp é intenção, não mensagem recebida.",
+    "tag": [
+      {
+        "accountId": "6403737108",
+        "containerId": "286024842",
+        "tagId": "91000",
+        "name": "GA4 | Case Itaipu | Ações e visualizações",
+        "type": "gaawe",
+        "parameter": [
+          {
+            "type": "BOOLEAN",
+            "key": "sendEcommerceData",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "eventName",
+            "value": "{{Event}}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "measurementIdOverride",
+            "value": "G-FG4JSKTY1N"
+          },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "case_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Case Itaipu | case_id}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "section_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Case Itaipu | section_id}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "tracking_scope"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Case Itaipu | tracking_scope}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "event_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Case Itaipu | event_id}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "tracking_version"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{Case Itaipu | tracking_version}}"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": [
+          "91000"
+        ],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "monitoringMetadata": {
+          "type": "MAP"
+        },
+        "consentSettings": {
+          "consentStatus": "NOT_SET"
+        }
+      }
+    ],
+    "trigger": [
+      {
+        "accountId": "6403737108",
+        "containerId": "286024842",
+        "triggerId": "91000",
+        "name": "Case Itaipu | Eventos da página",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "MATCH_REGEX",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "^(view_case_itaipu|click_site_lavanderia|click_instagram_lavanderia|click_perfil_google|view_relatorios|view_sistema_impulseia|scroll_25|scroll_50|scroll_75|scroll_90)$"
+              }
+            ]
+          }
+        ],
+        "filter": [
+          {
+            "type": "MATCH_REGEX",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{Page Hostname}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "^(www\\.)?impulseiadigital\\.com\\.br$"
+              }
+            ]
+          },
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{Case Itaipu | case_id}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "itaipu"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "variable": [
+      {
+        "accountId": "6403737108",
+        "containerId": "286024842",
+        "variableId": "91000",
+        "name": "Case Itaipu | case_id",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "case_id"
+          }
+        ]
+      },
+      {
+        "accountId": "6403737108",
+        "containerId": "286024842",
+        "variableId": "91001",
+        "name": "Case Itaipu | section_id",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "section_id"
+          }
+        ]
+      },
+      {
+        "accountId": "6403737108",
+        "containerId": "286024842",
+        "variableId": "91002",
+        "name": "Case Itaipu | tracking_scope",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "tracking_scope"
+          }
+        ]
+      },
+      {
+        "accountId": "6403737108",
+        "containerId": "286024842",
+        "variableId": "91003",
+        "name": "Case Itaipu | event_id",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "event_id"
+          }
+        ]
+      },
+      {
+        "accountId": "6403737108",
+        "containerId": "286024842",
+        "variableId": "91004",
+        "name": "Case Itaipu | tracking_version",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "tracking_version"
+          }
+        ]
+      }
+    ],
+    "builtInVariable": [
+      {
+        "accountId": "6403737108",
+        "containerId": "286024842",
+        "name": "Event",
+        "type": "EVENT"
+      },
+      {
+        "accountId": "6403737108",
+        "containerId": "286024842",
+        "name": "Page Hostname",
+        "type": "PAGE_HOSTNAME"
+      }
+    ]
+  }
+}

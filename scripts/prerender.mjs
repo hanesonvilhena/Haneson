@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createServer } from 'vite'
@@ -41,9 +41,39 @@ try {
   await writeFile(`${out}/index.html`, template
     .replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`)
     .replace('</head>', () => `${social}\n${structured}\n</head>`))
+
+  // Independent case document: its own metadata and prerendered content, one GTM installation.
+  const { default: CaseItaipu } = await vite.ssrLoadModule('/src/case/CaseItaipu.tsx')
+  const { caseInfo } = await vite.ssrLoadModule('/src/case/caseContent.ts')
+  const caseMarkup = renderToString(createElement(CaseItaipu))
+  const caseCss = (await readdir(`${out}/assets`)).find(file => /^CaseItaipu-.*\.css$/.test(file))
+  const caseSchema = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: caseInfo.title, description: caseInfo.description, url: caseInfo.url, creator: { '@type': 'Organization', name: 'Impulse IA Digital', url: 'https://impulseiadigital.com.br/' }, about: { '@type': 'LocalBusiness', name: caseInfo.client, address: { '@type': 'PostalAddress', addressLocality: 'Niterói', addressRegion: 'RJ', addressCountry: 'BR' } } }
+  const caseHead = `
+    ${caseCss ? `<link rel="stylesheet" href="../assets/${caseCss}">` : ''}
+    <link rel="preload" href="/assets/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/Bevellier-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="canonical" href="${caseInfo.url}">
+    <meta property="og:url" content="${caseInfo.url}">
+    <meta property="og:image" content="${caseInfo.url}og-case-itaipu.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Case ImpulseIA: website real da unidade de Itaipu em computador e celular">
+    <meta name="twitter:title" content="${escape(caseInfo.title)}">
+    <meta name="twitter:description" content="${escape(caseInfo.description)}">
+    <meta name="twitter:image" content="${caseInfo.url}og-case-itaipu.png">
+    <script type="application/ld+json">${JSON.stringify(caseSchema).replaceAll('<', '\\u003c')}</script>`
+  await mkdir(`${out}/case-itaipu`, { recursive: true })
+  await writeFile(`${out}/case-itaipu/index.html`, template
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(caseInfo.title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, (_, prefix) => prefix + escape(caseInfo.description))
+    .replace(/(<meta property="og:title" content=")[^"]*/, (_, prefix) => prefix + escape(caseInfo.title))
+    .replace(/(<meta property="og:description" content=")[^"]*/, (_, prefix) => prefix + escape(caseInfo.description))
+    .replace(/(src|href)="\.\/assets\//g, '$1="../assets/')
+    .replace('<div id="root"></div>', () => `<div id="root">${caseMarkup}</div>`)
+    .replace('</head>', () => `${caseHead}\n</head>`))
   const sitemap = publicUrl ? `Sitemap: ${new URL('sitemap.xml', publicUrl).href}\n` : ''
   await writeFile(`${out}/robots.txt`, `User-agent: *\nAllow: /\n${sitemap}`)
-  if (publicUrl) await writeFile(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(publicUrl.href)}</loc></url></urlset>\n`)
+  if (publicUrl) await writeFile(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(publicUrl.href)}</loc></url><url><loc>${escape(new URL('case-itaipu/', publicUrl).href)}</loc></url></urlset>\n`)
 } finally {
   await vite.close()
 }

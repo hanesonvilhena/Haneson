@@ -1,3 +1,4 @@
+import AccentIcon from './AccentIcon'
 import SectionLabel from './SectionLabel'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, MessageCircle, Plus } from 'lucide-react'
@@ -29,7 +30,7 @@ export function FAQSection(){
  const href=whatsappUrl(siteConfig.messages.questions)??'#contato'
  return <section className="hv-section fq-section" id="duvidas-frequentes" aria-labelledby="faq-title">
   <div className="ending-inner fq-layout">
-   <header className="fq-heading"><SectionLabel className="ending-eyebrow">Dúvidas frequentes</SectionLabel><RevealText as="h2" id="faq-title">Antes de começar,<br/><em>vamos esclarecer.</em></RevealText><p>Confira o que está incluído, o que você precisa enviar e como funciona o pagamento.</p><a className="fq-help" href={href} target="_blank" rel="noopener noreferrer" onClick={()=>trackClick({label:'Tirar dúvidas no WhatsApp',destination:'whatsapp'})}><MessageCircle size={17} aria-hidden="true"/><span>Falar no WhatsApp</span><ArrowUpRight size={16} aria-hidden="true"/><span className="hv-sr-only"> (nova aba)</span></a></header>
+   <header className="fq-heading"><SectionLabel className="ending-eyebrow">Dúvidas frequentes</SectionLabel><RevealText as="h2" id="faq-title">Antes de começar,<br/><em>vamos esclarecer.</em></RevealText><p>Confira o que está incluído, o que você precisa enviar e como funciona o pagamento.</p><a className="fq-help" href={href} target="_blank" rel="noopener noreferrer" onClick={()=>trackClick({label:'Tirar dúvidas no WhatsApp',destination:'whatsapp'})}><AccentIcon image="whatsapp.webp" tone="contact" size={24} plain/><span>Falar no WhatsApp</span><ArrowUpRight size={16} aria-hidden="true"/><span className="hv-sr-only"> (nova aba)</span></a></header>
    <div className="fq-groups" data-instant={instant?'true':'false'}>{groups.map(group=><div className="fq-group" key={group.title}>
     <h3>{group.title}</h3>
     {faq.slice(group.start,group.end).map(([question,answer],position)=>{

@@ -4,9 +4,14 @@ import App from './App'
 import { applyMobileTextCompatibility } from './mobile-text-compat'
 applyMobileTextCompatibility()
 const root = document.getElementById('root')!
-const app = <StrictMode><App/></StrictMode>
-if (root.hasChildNodes()) hydrateRoot(root, app)
-else createRoot(root).render(app)
+const render = (Page: typeof App) => {
+  const app = <StrictMode><Page/></StrictMode>
+  if (root.hasChildNodes()) hydrateRoot(root, app)
+  else createRoot(root).render(app)
+}
+if (/^\/case-itaipu\/?$/.test(window.location.pathname)) {
+  void import('./case/CaseItaipu').then(({ default: CaseItaipu }) => render(CaseItaipu))
+} else render(App)
 import './palette.css'
 import './mobile-refinement.css'
 import './section-colors.css'
@@ -48,3 +53,8 @@ import './investment-redesign.css'
 import './mobile-browser-compat.css'
 import './brand-identity.css'
 import './section-labels.css'
+
+
+
+
+import './icon-life.css'

@@ -52,7 +52,7 @@ const proofChapters=[
 function ToolLabel({id,index,label}:{id:string;index:string;label:string}){
  const logos:Record<string,string[]>={google:['google meu negócio logo.webp'],instagram:['instagram.webp'],anuncios:['google ads.webp','meta ads.webp'],relatorio:['google anali.webp','google tag manager.webp']}
  const icons=logos[id]??[]
- return <p className="pf-step-label"><span className={'pf-tool-icon'+(icons.length>1?' pf-tool-icon-pair':'')} aria-hidden="true">{icons.length?icons.map(file=><img key={file} src={asset(file)} width={24} height={24} alt="" loading="lazy" decoding="async"/>):<Globe2 size={21}/>}</span><span className="pf-tool-name">{label}</span><span className="pf-tool-number" aria-hidden="true">{index}</span></p>
+ return <p className="pf-step-label"><span data-tool={id} className={'pf-tool-icon'+(icons.length>1?' pf-tool-icon-pair':'')} aria-hidden="true">{icons.length?icons.map(file=><img key={file} src={asset(file)} width={24} height={24} alt="" loading="lazy" decoding="async"/>):<Globe2 size={21}/>}</span><span className="pf-tool-name">{label}</span><span className="pf-tool-number" aria-hidden="true">{index}</span></p>
 }
 const source=(image:Print)=>image.asset?asset(image.file):media(image.file)
 const preview=(file:string,kind:'thumb'|'preview')=>media('previews/'+file.replace('.jpg','-'+kind+'.webp'))

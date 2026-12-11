@@ -1,3 +1,4 @@
+import AccentIcon from './AccentIcon'
 import NeighborhoodConversion from './NeighborhoodConversion'
 import RevealText from './RevealText'
 import CommercialSections from './CommercialSections'
@@ -17,10 +18,10 @@ import './hero-light.css'
 gsap.registerPlugin(ScrollTrigger)
 const example = siteConfig.projectUrl
 const heroServices = [
-  { label: 'SITE PROFISSIONAL', icon: Globe2 },
-  { label: 'SUA LOJA NO GOOGLE', icon: MapPin },
-  { label: 'REDES SOCIAIS', icon: MessageCircle },
-  { label: 'ANÚNCIOS PAGOS', icon: Megaphone },
+  { label: 'SITE PROFISSIONAL', icon: Globe2, tone: 'web' as const },
+  { label: 'SUA LOJA NO GOOGLE', icon: MapPin, tone: 'location' as const },
+  { label: 'REDES SOCIAIS', icon: MessageCircle, tone: 'social' as const },
+  { label: 'ANÚNCIOS PAGOS', icon: Megaphone, tone: 'ads' as const },
 ]
 function SiteHeader() {
  const [scrolled,setScrolled]=useState(false)
@@ -34,7 +35,7 @@ function SiteHeader() {
    <div className="header-inner">
      <a href="#inicio" aria-label="Impulse IA Digital — início" className="brand"><img width="1200" height="235" src={import.meta.env.BASE_URL+'assets/brand/impulseia-orbita-light.webp'} alt="Impulse IA Digital"/></a>
      <nav className="desktop-nav" aria-label="Navegação principal"><a href="#solucoes">Soluções</a><a href="#portfolio">Portfólio</a><a href="#planos">Planos</a><a href="#sobre">Sobre</a></nav>
-     <div className="header-actions"><a className="nav-proposal impulse-nav-contact cta-beam" href={contact} target="_blank" rel="noopener noreferrer" aria-label="Contato com a Impulse IA pelo WhatsApp (nova aba)" onClick={()=>trackClick({label:'Navbar Contato',destination:'whatsapp'})}><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-sweep"/></span><MessageCircle size={16} aria-hidden="true"/><span className="nav-contact-desktop">Vamos conversar</span><span className="nav-contact-mobile">Contato</span><ArrowUpRight size={16} aria-hidden="true"/></a></div>
+     <div className="header-actions"><a className="nav-proposal impulse-nav-contact cta-beam" href={contact} target="_blank" rel="noopener noreferrer" aria-label="Contato com a Impulse IA pelo WhatsApp (nova aba)" onClick={()=>trackClick({label:'Navbar Contato',destination:'whatsapp'})}><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-sweep"/></span><AccentIcon image="whatsapp.webp" tone="contact" size={20} plain/><span className="nav-contact-desktop">Vamos conversar</span><span className="nav-contact-mobile">Contato</span><ArrowUpRight size={16} aria-hidden="true"/></a></div>
    </div>
  </header></>
 }
@@ -94,9 +95,9 @@ function HeroVisual() {
           </picture>
         </div>
       </div>
-      <div className="hero-message-dock"><div className="hero-floating-card hero-search-card"><div className="hero-floating-card-inner"><span className="hero-card-icon"><Search size={18} aria-hidden="true"/></span><div><small><span className="hero-card-desktop-label">NO GOOGLE</span><span className="hero-card-mobile-label">GOOGLE</span></small><strong><span className="hero-card-desktop-message">Pronto para ser encontrado.</span><span className="hero-card-mobile-message">Pronto para<br/>ser encontrado.</span></strong><span className="hero-card-searchline"><MapPin size={11} aria-hidden="true"/>lavanderia na sua região</span></div></div></div>
-      <div className="hero-floating-card hero-site-card"><div className="hero-floating-card-inner"><span className="hero-card-icon"><Monitor size={18} aria-hidden="true"/></span><div><small>SEU SITE</small><strong><span className="hero-card-desktop-message">Uma boa impressão.<br/>O próximo clique.</span><span className="hero-card-mobile-message">Uma boa impressão.<br/>O próximo clique.</span></strong><span className="hero-card-site-line"><i/><i/><i/><i/><i/><i/></span></div><MousePointer2 className="hero-card-cursor" size={23} aria-hidden="true"/></div></div>
-      <div className="hero-floating-card hero-contact-card"><div className="hero-floating-card-inner"><span className="hero-card-icon"><MessageCircle size={18} aria-hidden="true"/></span><div><small><span className="hero-card-desktop-label">CONEXÃO DIRETA</span><span className="hero-card-mobile-label">CONTATO</span></small><strong><span className="hero-card-desktop-message">Da tela até a sua loja.</span><span className="hero-card-mobile-message">Da tela até<br/>a sua loja.</span></strong></div><span className="hero-card-status"/></div></div></div>
+      <div className="hero-message-dock"><div className="hero-floating-card hero-search-card"><div className="hero-floating-card-inner"><AccentIcon className="hero-card-icon" icon={Search} tone="location" size={34}/><div><small><span className="hero-card-desktop-label">NO GOOGLE</span><span className="hero-card-mobile-label">GOOGLE</span></small><strong><span className="hero-card-desktop-message">Pronto para ser encontrado.</span><span className="hero-card-mobile-message">Pronto para<br/>ser encontrado.</span></strong><span className="hero-card-searchline"><MapPin size={11} aria-hidden="true"/>lavanderia na sua região</span></div></div></div>
+      <div className="hero-floating-card hero-site-card"><div className="hero-floating-card-inner"><AccentIcon className="hero-card-icon" icon={Monitor} tone="web" size={34}/><div><small>SEU SITE</small><strong><span className="hero-card-desktop-message">Uma boa impressão.<br/>O próximo clique.</span><span className="hero-card-mobile-message">Uma boa impressão.<br/>O próximo clique.</span></strong><span className="hero-card-site-line"><i/><i/><i/><i/><i/><i/></span></div><MousePointer2 className="hero-card-cursor" size={23} aria-hidden="true"/></div></div>
+      <div className="hero-floating-card hero-contact-card"><div className="hero-floating-card-inner"><AccentIcon className="hero-card-icon" image="whatsapp.webp" tone="contact" size={34}/><div><small><span className="hero-card-desktop-label">CONEXÃO DIRETA</span><span className="hero-card-mobile-label">CONTATO</span></small><strong><span className="hero-card-desktop-message">Da tela até a sua loja.</span><span className="hero-card-mobile-message">Da tela até<br/>a sua loja.</span></strong></div><span className="hero-card-status"/></div></div></div>
       <div className="hero-orbit" aria-hidden="true"><span className="hero-orbit-signal"/></div>
 
     </div>
@@ -112,7 +113,7 @@ function HeroSection(){
        <RevealText as="h1" variant="hero">{['SUA LAVANDERIA','MERECE SER','ENCONTRADA.'].map((line,i)=><span className="line-mask" key={line}><span className={i===2?'headline-line green':'headline-line'}>{line}</span></span>)}</RevealText>
        <RevealText as="p" variant="body" className="hero-description">Atraia clientes da sua região com um site profissional, sua loja no Google, redes sociais e anúncios — com análise dos resultados.</RevealText>
        <div className="hero-actions"><a className="primary-button cta-beam" href={example} target="_blank" rel="noopener noreferrer"><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-rim"/><span className="cta-beam-sweep"/></span>VER PROJETO REAL <ArrowUpRight size={21} aria-hidden="true"/></a></div>
-       <div className="chips">{heroServices.map(({label,icon:Icon})=><span key={label}><Icon aria-hidden="true" size={14} strokeWidth={1.7}/>{label}</span>)}</div>
+       <div className="chips">{heroServices.map(({label,icon:Icon,tone})=><span key={label}><AccentIcon icon={Icon} tone={tone} size={23}/>{label}</span>)}</div>
      </div>
    </div>
  </section>
@@ -130,6 +131,7 @@ useEffect(() => {
   }
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (isIntersecting && target.matches('.accent-icon')) target.setAttribute('data-accent-entered', '')
       if (target.matches('.jf-copy') && intersectionRatio >= .4) target.setAttribute('data-light-revealed', '')
       if (isIntersecting) visible.add(target)
       else visible.delete(target)
@@ -137,7 +139,7 @@ useEffect(() => {
     }
   }, { threshold: [0, .4] })
   page.setAttribute('data-ambient-observed', '')
-  for (const target of page.querySelectorAll('.hero, .cta-beam, .jf-copy')) observer.observe(target)
+  for (const target of page.querySelectorAll('.hero, .cta-beam, .jf-copy, .accent-icon')) observer.observe(target)
   document.addEventListener('visibilitychange', update)
   return () => {
     observer.disconnect()
@@ -146,4 +148,4 @@ useEffect(() => {
   }
 }, [])
 useEffect(()=>{const mm=gsap.matchMedia();mm.add({ desktop: '(min-width: 801px)', mobile: '(max-width: 800px)', motion: '(prefers-reduced-motion: no-preference)' },({conditions})=>{if(!conditions?.motion)return;const mobile=conditions.mobile;const lenis=new Lenis({anchors:{offset:-80},duration:1.05});smoothScroll.current = lenis;lenis.on('scroll',ScrollTrigger.update);const tick=(time:number)=>lenis.raf(time*1000);gsap.ticker.add(tick);const ctx=gsap.context(()=>{const tl=gsap.timeline({defaults:{ease:'power3.out',duration:.8}});tl.from('.site-header',{y:-12,opacity:0},0).from('.hero-copy .eyebrow',{y:12,opacity:0},.15).from('.chips, .hero-actions, .hero-note',{y:15,opacity:0,stagger:.08},.55);tl.from('.hero-floating-card',{y:18,opacity:0,stagger:.12,duration:.65},1.05);if(!mobile)tl.from('.hero-art',{y:26,scale:.98,opacity:.86,duration:1.05},.95);if(mobile){tl.from('.hero-art',{y:16,scale:.97,opacity:.86,duration:.8},.1);tl.fromTo('.hero-visual-halo',{scale:.9,opacity:.15},{scale:1,opacity:.6,duration:1.1},.15);gsap.to('.composition-parallax',{y:-8,ease:'none',scrollTrigger:{trigger:'.hero-visual',start:'top top',end:'bottom top',scrub:true}});gsap.to('.hero-visual-halo',{y:6,ease:'none',scrollTrigger:{trigger:'.hero-visual',start:'top top',end:'bottom top',scrub:true}});return}const scroll={trigger:'.hero',start:'top top',end:'bottom top',scrub:1.2};gsap.to('.composition-parallax',{y:-30,scrollTrigger:scroll});gsap.to('.ambient',{y:60,opacity:.65,scrollTrigger:scroll});},root);return()=>{ctx.revert();gsap.ticker.remove(tick);smoothScroll.current = null;lenis.destroy()}});return()=>mm.revert()},[])
-return <MotionConfig reducedMotion="user"><div ref={root} onClickCapture={e=>{const link=(e.target as Element).closest('.hero a');if(link instanceof HTMLAnchorElement)trackClick({label:link.textContent?.trim()??'Hero',destination:link.getAttribute('href')??undefined})}}><a href="#problema" className="skip-link">Pular para o conteúdo</a><SiteHeader/><main><HeroSection/><CommercialSections scrollToPosition={position => { const lenis = smoothScroll.current; if (lenis) lenis.scrollTo(position, { immediate: true }); else window.scrollTo({ top: position, behavior: "instant" }) }}/></main><NeighborhoodConversion/></div></MotionConfig>}
+return <MotionConfig reducedMotion="user"><div ref={root} className="impulse-site" onClickCapture={e=>{const link=(e.target as Element).closest('.hero a');if(link instanceof HTMLAnchorElement)trackClick({label:link.textContent?.trim()??'Hero',destination:link.getAttribute('href')??undefined})}}><a href="#problema" className="skip-link">Pular para o conteúdo</a><SiteHeader/><main><HeroSection/><CommercialSections scrollToPosition={position => { const lenis = smoothScroll.current; if (lenis) lenis.scrollTo(position, { immediate: true }); else window.scrollTo({ top: position, behavior: "instant" }) }}/></main><NeighborhoodConversion/></div></MotionConfig>}
