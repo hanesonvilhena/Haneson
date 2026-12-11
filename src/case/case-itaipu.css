@@ -217,7 +217,7 @@
 .ci-hub-opening{container-type:inline-size}
 .case-page .ci-hub-opening h1{font-family:var(--font-display);font-size:clamp(18px,7.4cqw,27px);font-weight:600;letter-spacing:-.025em;word-spacing:.08em;white-space:normal;line-height:1.18}
 .case-page .ci-hub-opening h1>.ci-title-line{display:block;font:inherit;letter-spacing:inherit;word-spacing:inherit;white-space:nowrap;margin-top:0;background:none;color:#fcf8ff;-webkit-text-fill-color:currentColor}
-.case-page .ci-hub-opening h1>.ci-title-accent{width:fit-content;max-width:100%;margin-inline:auto;background-image:linear-gradient(105deg,#301251,#7530cb 65%,#a15de6);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.case-page .ci-hub-opening h1>.ci-title-accent{width:fit-content;max-width:100%;margin-inline:auto;background-image:linear-gradient(105deg,#b987f4,#ce9dff 58%,#f0dbff);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .ci-site-followup{margin-top:19px;text-align:center}
 .case-page .ci-site-followup>p{font-size:11px;color:#cdbbd9;margin-bottom:10px}
 .ci-site-followup>a{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:60px;border:1px solid #bd94dc59;border-radius:12px;background:#ffffff05;color:#edddfa;transition:border-color 160ms ease,background-color 160ms ease;text-align:left}
