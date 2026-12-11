@@ -172,7 +172,6 @@ export function MonthlySection() {
         <div className="ip-installment-intro"><CreditCard size={28} aria-hidden="true"/><span className="ip-eyebrow">Formas de pagamento</span><h3 id="installments-title">À vista ou<br/>em até 10 vezes.</h3><p>{siteConfig.terms.installment}</p><a href={whatsappUrl(siteConfig.messages.payment) ?? undefined} target="_blank" rel="noopener noreferrer" onClick={() => trackClick({ label: 'Tirar dúvidas sobre pagamento', destination: 'whatsapp' })}>Tirar dúvidas sobre pagamento <ArrowUpRight size={16} aria-hidden="true"/><span className="hv-sr-only"> (nova aba)</span></a></div>
         <div className="ip-payment-table"><table><caption>Implantação única · valores por unidade</caption><thead><tr><th scope="col">Pacote</th><th scope="col">À vista</th><th scope="col">Cartão em 10x</th></tr></thead><tbody>{implementationPlans.map(plan => <tr key={plan.id}><th scope="row">{plan.name}</th><td>{brl(plan.price)}</td><td><span>10x </span>{brl(plan.installment)}</td></tr>)}</tbody></table></div>
       </section>
-      <p className="hv-hiring-note" id="como-contratar"><strong>Como começar</strong><span>Conversamos sobre sua loja, definimos o pacote e iniciamos a implantação.</span></p>
     </div>
   </section>
 }
