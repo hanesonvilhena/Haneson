@@ -100,6 +100,7 @@ function HeroVisual() {
 
   return (
     <div ref={visual} className="hero-visual">
+      <div className="hero-scene-canvas">
       <div className="hero-visual-halo" aria-hidden="true"/>
       <div className="hero-stage-atmosphere" aria-hidden="true"><span className="hero-stage-aura"/><span className="hero-stage-grid"/><span className="hero-pointer-light"/><span className="hero-stage-orbit"/><span className="hero-stage-spark spark-one"/><span className="hero-stage-spark spark-two"/></div>
       <div className="hero-stage-label"><span/>Seu negócio. Em todos os caminhos.</div>
@@ -107,6 +108,7 @@ function HeroVisual() {
       <div className="composition-parallax">
         <div className="hero-art-drift">
           <picture className="hero-art">
+            <source media="(max-width: 900px)" type="image/webp" srcSet={`${import.meta.env.BASE_URL}assets/hero-desktop-1678.webp`} width="1678" height="937"/>
             <source type="image/webp" srcSet={`${import.meta.env.BASE_URL}assets/hero-desktop-900.webp 900w, ${import.meta.env.BASE_URL}assets/hero-desktop-1280.webp 1280w, ${import.meta.env.BASE_URL}assets/hero-desktop-1678.webp 1678w`} sizes="(max-width: 800px) 100vw, 60vw" width="1678" height="937"/>
             <img src={`${import.meta.env.BASE_URL}assets/marketing-lavanderia-desktop.png`} width="1678" height="937" alt="Máquina de lavanderia com o site real apresentado em notebook e celular" fetchPriority="high" draggable={false}/>
           </picture>
@@ -116,7 +118,7 @@ function HeroVisual() {
       <div className="hero-floating-card hero-site-card"><div className="hero-floating-card-inner"><AccentIcon className="hero-card-icon" icon={Monitor} tone="web" size={34}/><div><small>SEU SITE</small><strong><span className="hero-card-desktop-message">Uma boa impressão.<br/>O próximo clique.</span><span className="hero-card-mobile-message">Uma boa impressão.<br/>O próximo clique.</span></strong><span className="hero-card-site-line"><i/><i/><i/><i/><i/><i/></span></div><MousePointer2 className="hero-card-cursor" size={23} aria-hidden="true"/></div></div>
       <div className="hero-floating-card hero-contact-card"><div className="hero-floating-card-inner"><AccentIcon className="hero-card-icon" image="whatsapp.webp" tone="contact" size={34}/><div><small><span className="hero-card-desktop-label">CONEXÃO DIRETA</span><span className="hero-card-mobile-label">CONTATO</span></small><strong><span className="hero-card-desktop-message">Da tela até a sua loja.</span><span className="hero-card-mobile-message">Da tela até<br/>a sua loja.</span></strong></div><span className="hero-card-status"/></div></div></div>
       <div className="hero-orbit" aria-hidden="true"><span className="hero-orbit-signal"/></div>
-
+      </div>
     </div>
   )
 }

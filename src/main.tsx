@@ -62,3 +62,4 @@ import './icon-life.css'
 import './section-palette.css'
 
 import './footer-refinement.css'
+import './hero-mobile-desktop-composition.css'
