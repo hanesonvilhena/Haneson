@@ -54,13 +54,13 @@ try {
     <link rel="preload" href="/assets/Bevellier-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="canonical" href="${caseInfo.url}">
     <meta property="og:url" content="${caseInfo.url}">
-    <meta property="og:image" content="${caseInfo.url}og-case-itaipu.png">
+    <meta property="og:image" content="${caseInfo.url}og-case-itaipu-ecossistema-estudio-1200x630.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Case ImpulseIA: website real da unidade de Itaipu em computador e celular">
+    <meta property="og:image:alt" content="Ecossistema digital para lavanderias self-service: ferramentas conectadas ao site e à lavanderia. Case Itaipu, RJ, da Impulse IA Digital.">
     <meta name="twitter:title" content="${escape(caseInfo.title)}">
     <meta name="twitter:description" content="${escape(caseInfo.description)}">
-    <meta name="twitter:image" content="${caseInfo.url}og-case-itaipu.png">
+    <meta name="twitter:image" content="${caseInfo.url}og-case-itaipu-ecossistema-estudio-1200x630.png">
     <script type="application/ld+json">${JSON.stringify(caseSchema).replaceAll('<', '\\u003c')}</script>`
   await mkdir(`${out}/case-itaipu`, { recursive: true })
   await writeFile(`${out}/case-itaipu/index.html`, template

@@ -23,7 +23,7 @@ export default function CaseItaipu() {
   useEffect(() => {
     initMetaTracking()
     document.title = caseInfo.title
-    const metas: Record<string, string> = { description: caseInfo.description, 'og:title': caseInfo.title, 'og:description': caseInfo.description, 'og:url': caseInfo.url, 'og:image': new URL('og-case-itaipu.png', caseInfo.url).href }
+    const metas: Record<string, string> = { description: caseInfo.description, 'og:title': caseInfo.title, 'og:description': caseInfo.description, 'og:url': caseInfo.url, 'og:image': new URL('og-case-itaipu-ecossistema-estudio-1200x630.png', caseInfo.url).href }
     for (const [key, value] of Object.entries(metas)) {
       const attr = key.startsWith('og:') ? 'property' : 'name'
       let meta = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
