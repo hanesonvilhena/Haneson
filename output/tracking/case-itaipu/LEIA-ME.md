@@ -8,7 +8,7 @@ Reutiliza GTM-PXMJX87L, GA4 G-FG4JSKTY1N e Pixel Meta 1198220019292323. GTM vers
 
 `whatsapp_click`: intenção de abrir conversa com a Impulse IA. Identificador `cta_id=case_contact`, seção `case-itaipu`. Dispara GA4 e Meta Contact, com cópia CAPI e mesmo event_id. Não comprova mensagem enviada, atendimento, contrato ou venda. A CAPI envia o endereço canônico do case e remove a query string.
 
-Meta: conversão personalizada **Case Itaipu | Clique no WhatsApp**, ID **1452574250190547**, filtra evento Contact e URL contendo /case-itaipu/. Não representa um segundo envio do evento.
+Meta: usar a conversão personalizada **Case Itaipu | Contato WhatsApp (botão)**, ID **1006377958752534**: evento Contact com `cta_id` exatamente igual a `case_contact`. Essa regra separa o case mesmo quando a interface da Meta apresenta somente a raiz do domínio. A conversão anterior **Case Itaipu | Clique no WhatsApp**, ID **1452574250190547**, filtra a URL e permanece como referência auxiliar; não somar as duas como contatos diferentes. Conversões personalizadas filtram eventos existentes, sem gerar um segundo envio.
 
 ## Eventos do case
 
@@ -45,3 +45,21 @@ UTMs recebidas no case são preservadas ao abrir os planos da Impulse IA. Nenhum
 ## Validação
 
 TypeScript e build de produção aprovados. scripts/test-case-tracking.mjs executa os scripts reais do contêiner publicado, GA4 e Pixel com toda a coleta externa interceptada, em desktop e mobile. Confere ações, marcos do vídeo, UTM, IDs Pixel/CAPI, isolamento da página principal e URL canônica da CAPI. A coleta interceptada não comprova recebimento nos painéis; essa verificação é registrada separadamente após publicação.
+
+Verificação nos painéis em 11–12/12/2026:
+
+- GA4: chegada de `view_case_itaipu` e `scroll_25` observada no tempo real.
+- Meta Pixel: recebimento de visualização do case, abertura do relatório, visualização da plataforma, navegação para planos e Contact observado nos eventos de teste.
+- CAPI: teste técnico de PageView enviado ao endpoint publicado retornou HTTP 200 e foi observado no Meta como **Processado / Servidor**, ID `13495dba-d1af-4b18-83eb-374d1f8a4a24`. Isso confirma o percurso endpoint → Meta. O pareamento Pixel/Contact/CAPI foi validado nos testes controlados; o teste técnico acima não comprova uma conversa real nem o pareamento de um contato real no painel.
+- Nenhuma mensagem de WhatsApp foi enviada durante os testes.
+
+## Destino da campanha Meta
+
+Campanha **Impulse IA | Leads Site | Lavanderias RJ**, ID `52508823129702`, conta **Impulse IA** (`1909573550415647`).
+
+Em 12/12/2026 foram publicados com destino `https://impulseiadigital.com.br/case-itaipu/`:
+
+- **D | Recorte do ecossistema**, ID `52510185213502`.
+- **E | Case completo Itaipu**, ID `52510186115902`.
+
+A Meta confirmou ambos em **Em processamento** após a publicação e deixou a lista sem rascunhos pendentes. Os parâmetros de campanha existentes foram preservados. A publicação do anúncio E incluiu o rascunho anterior de criativo, com autorização expressa do usuário. Os anúncios A, B e C permaneceram desativados; orçamento, público e otimização não foram alterados nesta operação.
