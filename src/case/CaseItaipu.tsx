@@ -37,7 +37,7 @@ export default function CaseItaipu() {
   return <div className="case-page" ref={page}>
     <main className="ci-hub" aria-labelledby="case-title">
       <div className="ci-brand"><img src={caseAsset('brand/impulseia-orbita-dark.webp')} width={1200} height={235} alt="Um projeto da Impulse IA Digital"/></div>
-      <header className="ci-hub-opening"><h1 id="case-title"><span className="ci-title-line">Ecossistema digital</span><span className="ci-title-line">para lavanderia</span><span className="ci-title-line ci-title-accent">self-service.</span></h1><p>Que tal conectar tudo isso à sua lavanderia?<a className="ci-explore-case" href="#case-atalhos">Explore o case de Itaipu<ArrowDown size={12} aria-hidden="true"/></a></p></header>
+      <header className="ci-hub-opening"><h1 id="case-title"><span className="ci-title-line">Ecossistema digital</span><span className="ci-title-line">para lavanderias</span><span className="ci-title-line ci-title-accent">self-service.</span></h1><p>Que tal conectar tudo isso à sua lavanderia?<a className="ci-explore-case" href="#case-atalhos">Explore o case de Itaipu<ArrowDown size={12} aria-hidden="true"/></a></p></header>
       <CaseConnectedPreview/>
       <p className="ci-case-status">Case de sucesso · Rio de Janeiro</p>
       <div className="ci-case-heading"><span className="ci-client-mark" aria-hidden="true">#1</span><div><h2>Lavanderia Express Itaipu</h2><p><MapPin size={12} aria-hidden="true"/>Cliente da Impulse IA · Niterói, RJ</p></div></div>
