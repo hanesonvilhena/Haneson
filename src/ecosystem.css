@@ -60,3 +60,19 @@
  .ec-pulse-output{width:30px;height:3px}
 }
 @media(prefers-reduced-motion:reduce){.ec-pulse{display:none;animation:none}.ec-site-link{transition:none}}
+
+/* Main-site diagram: five tools in each bank. The compact case is unchanged. */
+.hv-ecosystem:not(.ec-compact) .ec-tool-8 img{border-radius:9px}
+@media(min-width:701px){
+ .hv-ecosystem:not(.ec-compact) .ec-tool{left:10%;width:130px}
+ .hv-ecosystem:not(.ec-compact) :is(.ec-tool-4,.ec-tool-5,.ec-tool-6,.ec-tool-7,.ec-tool-9){left:31%}
+ .hv-ecosystem:not(.ec-compact) :is(.ec-tool-0,.ec-tool-4){top:12%}
+ .hv-ecosystem:not(.ec-compact) :is(.ec-tool-1,.ec-tool-5){top:30%}
+ .hv-ecosystem:not(.ec-compact) :is(.ec-tool-2,.ec-tool-6){top:48%}
+ .hv-ecosystem:not(.ec-compact) :is(.ec-tool-3,.ec-tool-7){top:66%}
+ .hv-ecosystem:not(.ec-compact) :is(.ec-tool-8,.ec-tool-9){top:84%}
+}
+@media(max-width:700px){
+ .hv-ecosystem:not(.ec-compact) .ec-tool-8{left:12%;top:350px}
+ .hv-ecosystem:not(.ec-compact) .ec-tool-9{left:88%;top:350px}
+}

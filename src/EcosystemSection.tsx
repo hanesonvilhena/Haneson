@@ -16,7 +16,12 @@ const channels = [
   { name: 'Google Analytics', file: 'google anali.webp' },
   { name: 'Tag Manager', file: 'google tag manager.webp' },
 ]
+const navigationChannels = [
+  { name: 'Waze', file: 'waze.png' },
+  { name: 'Google Maps', file: 'google-maps.svg' },
+]
 export default function EcosystemSection({ compact = false, onWebsiteClick }: { compact?: boolean; onWebsiteClick?: () => void } = {}) {
+  const activeChannels = [...channels, ...navigationChannels]
   const asset = (file: string) => (compact ? '/' : import.meta.env.BASE_URL) + 'assets/' + encodeURIComponent(file)
   const diagram = useRef<HTMLDivElement>(null)
   const [connections, setConnections] = useState<Connection[]>([])
@@ -37,6 +42,7 @@ export default function EcosystemSection({ compact = false, onWebsiteClick }: { 
       const mobile = compact || window.matchMedia('(max-width: 700px)').matches
       const hubX = phone.left - bounds.left + phone.width / 2
       const hubY = phone.top - bounds.top + phone.height / 2
+      const secondBank = container.querySelector<HTMLElement>('.ec-tool-4 .ec-logo')?.getBoundingClientRect()
       const paths: Connection[] = [...container.querySelectorAll<HTMLElement>('.ec-logo')].map((node, index) => {
         const nodeBounds = node.getBoundingClientRect()
         const x = nodeBounds.left - bounds.left + nodeBounds.width / 2
@@ -44,7 +50,23 @@ export default function EcosystemSection({ compact = false, onWebsiteClick }: { 
         const rightSide = x > hubX
         const startX = x + (rightSide ? -1 : 1) * nodeBounds.width / 2
         const endX = phone.left - bounds.left + (rightSide ? phone.width : 0)
-        const endY = hubY + (mobile ? (index % 4 - 1.5) * 22 : (index - 3.5) * 9)
+        const row = index < 4 ? index : index < 8 ? index - 4 : 4
+        if (!mobile && secondBank) {
+          // Route the outer bank through the gaps above the inner icons.
+          // Interleave phone ports in the same order to avoid crossed wires.
+          const outerBank = index < 4 || index === 8
+          const portY = hubY + (row * 2 + (outerBank ? 0 : 1) - 4.5) * 20
+          if (outerBank) {
+            const laneX = (startX + secondBank.left - bounds.left) / 2
+            const gapY = y - 42
+            const exitX = secondBank.right - bounds.left + 14
+            const bend = Math.min(18, (laneX - startX) / 2)
+            return { id: 'channel-' + index, path: `M ${startX} ${y} C ${laneX} ${y}, ${laneX - bend} ${gapY}, ${laneX + bend} ${gapY} L ${exitX} ${gapY} C ${exitX + (endX - exitX) * .5} ${gapY}, ${endX - 24} ${portY}, ${endX} ${portY}`, delay: index * .08 }
+          }
+          const controlX = startX + (endX - startX) * .55
+          return { id: 'channel-' + index, path: `M ${startX} ${y} C ${controlX} ${y}, ${endX - 24} ${portY}, ${endX} ${portY}`, delay: index * .08 }
+        }
+        const endY = hubY + (row - 2) * (mobile ? 22 : 30)
         const control = (startX + endX) / 2
         return { id: 'channel-' + index, path: `M ${startX} ${y} C ${control} ${y}, ${control} ${endY}, ${endX} ${endY}`, delay: index * .08 }
       })
@@ -101,13 +123,13 @@ export default function EcosystemSection({ compact = false, onWebsiteClick }: { 
             {connections.map(connection => <path key={connection.id} d={connection.path} className={connection.output ? 'ec-line ec-line-output' : 'ec-line'}/>)}
           </svg>
           <div className="ec-pulses" aria-hidden="true">{connections.map(connection => <span key={connection.id} className={`ec-pulse${connection.output ? ' ec-pulse-output' : ''}`} style={{ offsetPath: `path('${connection.path}')`, animationDelay: `${connection.delay}s` }}><i className="ec-signal-head"/></span>)}</div>
-          <div className="ec-tools">{channels.map((channel, index) => <div key={channel.name} className={`ec-tool ec-tool-${index}`}>
+          <div className="ec-tools">{activeChannels.map((channel, index) => <div key={channel.name} className={`ec-tool ec-tool-${index}`}>
             <div className="ec-logo"><img src={asset(channel.file)} alt="" width={48} height={48} loading="lazy" decoding="async"/></div><span>{channel.name}</span>
           </div>)}</div>
           <div className="ec-site"><a className="ec-site-link" href={siteConfig.projectUrl} target="_blank" rel="noopener noreferrer" onClick={onWebsiteClick} aria-label="Ver o site real da Lavanderia Itaipu (nova aba)"><div className="ec-phone"><img src={asset('ecosystem-site-mobile.jpeg')} alt="Site da Lavanderia Itaipu exibido no celular" width={668} height={1280} loading="lazy" decoding="async"/></div></a><p className="ec-site-label ec-destination-label"><Monitor aria-hidden="true"/><span>{compact ? 'Site da unidade' : 'Seu site'}</span></p></div>
           <div className="ec-laundry ec-laundry-storefront"><div className="ec-washer-anchor"><img className="ec-washer-image" src={asset('lavanderia-storefront.webp')} alt="Ilustração de uma lavanderia sem marca, com fachada roxa e máquinas visíveis pela vitrine" width={900} height={900} loading="lazy" decoding="async"/></div><p className="ec-destination-label"><Store aria-hidden="true"/><span>{compact ? 'Visita à lavanderia' : 'Sua lavanderia'}</span></p></div>
         </div>
-        <figcaption id={compact ? 'case-ec-caption' : 'ec-caption'} className="hv-sr-only">Perfil no Google, Instagram, Facebook, WhatsApp, Google Ads, Meta Ads, Google Analytics e Tag Manager conectados ao site, que direciona o cliente à lavanderia.</figcaption>
+        <figcaption id={compact ? 'case-ec-caption' : 'ec-caption'} className="hv-sr-only">{activeChannels.map(channel => channel.name).join(', ')} conectados ao site, que direciona o cliente à lavanderia.</figcaption>
       </figure>
     </div>
   </section>
