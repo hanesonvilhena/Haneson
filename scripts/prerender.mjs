@@ -36,7 +36,11 @@ try {
   const social = publicUrl ? `
     <link rel="canonical" href="${escape(publicUrl.href)}">
     <meta property="og:url" content="${escape(publicUrl.href)}">
-    <meta property="og:image" content="${escape(new URL('assets/hero-desktop-1280.webp', publicUrl).href)}">` : ''
+    <meta property="og:image" content="${escape(new URL('assets/og-home-impulseia-hero-mobile-1200x630.png', publicUrl).href)}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Impulse IA Digital: sua lavanderia merece ser encontrada. Site, Google, redes sociais e anúncios conectados.">
+    <meta name="twitter:image" content="${escape(new URL('assets/og-home-impulseia-hero-mobile-1200x630.png', publicUrl).href)}">` : ''
   const structured = `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`
   await writeFile(`${out}/index.html`, template
     .replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`)
