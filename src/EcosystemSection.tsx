@@ -23,6 +23,7 @@ const navigationChannels = [
 export default function EcosystemSection({ compact = false, onWebsiteClick }: { compact?: boolean; onWebsiteClick?: () => void } = {}) {
   const activeChannels = [...channels, ...navigationChannels]
   const asset = (file: string) => (compact ? '/' : import.meta.env.BASE_URL) + 'assets/' + encodeURIComponent(file)
+  const siteSources = compact ? undefined : [320,480,640].map(width => `${asset(`site-screen-20261214-${width}.webp`)} ${width}w`).join(', ') + `, ${asset('ecosystem-site-mobile-2026-12-13.jpeg')} 814w`
   const diagram = useRef<HTMLDivElement>(null)
   const [connections, setConnections] = useState<Connection[]>([])
   const [size, setSize] = useState({ width: 1100, height: 560 })
@@ -126,7 +127,7 @@ export default function EcosystemSection({ compact = false, onWebsiteClick }: { 
           <div className="ec-tools">{activeChannels.map((channel, index) => <div key={channel.name} className={`ec-tool ec-tool-${index}`}>
             <div className="ec-logo"><img src={asset(channel.file)} alt="" width={48} height={48} loading="lazy" decoding="async"/></div><span>{channel.name}</span>
           </div>)}</div>
-          <div className="ec-site"><a className="ec-site-link" href={siteConfig.projectUrl} target="_blank" rel="noopener noreferrer" onClick={onWebsiteClick} aria-label="Ver o site real da Lavanderia Itaipu (nova aba)"><div className="ec-phone"><img src={asset('ecosystem-site-mobile-2026-12-13.jpeg')} alt="Site da Lavanderia Itaipu exibido no celular" width={814} height={1600} loading="lazy" decoding="async"/></div></a><p className="ec-site-label ec-destination-label"><Monitor aria-hidden="true"/><span>{compact ? 'Site da unidade' : 'Seu site'}</span></p></div>
+          <div className="ec-site"><a className="ec-site-link" href={siteConfig.projectUrl} target="_blank" rel="noopener noreferrer" onClick={onWebsiteClick} aria-label="Ver o site real da Lavanderia Itaipu (nova aba)"><div className="ec-phone"><img src={asset('ecosystem-site-mobile-2026-12-13.jpeg')} srcSet={siteSources} sizes={compact?undefined:'(max-width: 900px) 144px, 176px'} alt="Site da Lavanderia Itaipu exibido no celular" width={814} height={1600} loading="lazy" decoding="async"/></div></a><p className="ec-site-label ec-destination-label"><Monitor aria-hidden="true"/><span>{compact ? 'Site da unidade' : 'Seu site'}</span></p></div>
           <div className="ec-laundry ec-laundry-storefront"><div className="ec-washer-anchor"><img className="ec-washer-image" src={asset('lavanderia-storefront.webp')} alt="Ilustração de uma lavanderia sem marca, com fachada roxa e máquinas visíveis pela vitrine" width={900} height={900} loading="lazy" decoding="async"/></div><p className="ec-destination-label"><Store aria-hidden="true"/><span>{compact ? 'Visita à lavanderia' : 'Sua lavanderia'}</span></p></div>
         </div>
         <figcaption id={compact ? 'case-ec-caption' : 'ec-caption'} className="hv-sr-only">{activeChannels.map(channel => channel.name).join(', ')} conectados ao site, que direciona o cliente à lavanderia.</figcaption>

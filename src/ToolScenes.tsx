@@ -5,7 +5,7 @@ const scenes = [
  <>
 <div className="stage site-stage" aria-label="Demonstração do site real da lavanderia e do acesso à rota">
     <div className="site-ground" aria-hidden="true"></div>
-    <div className="site-device"><div className="site-address"><span>▧</span> Site da sua lavanderia <span>↗</span></div><div className="site-screen"><img src={import.meta.env.BASE_URL + "assets/ecosystem-site-mobile-2026-12-13.jpeg"} width="814" height="1600" alt="Site real da Lavanderia Express Itaipu com fotos, preço e botão Como chegar" loading="lazy" decoding="async"/></div></div>
+    <div className="site-device"><div className="site-address"><span>▧</span> Site da sua lavanderia <span>↗</span></div><div className="site-screen"><img src={import.meta.env.BASE_URL + "assets/ecosystem-site-mobile-2026-12-13.jpeg"} srcSet={[320,480,640].map(width=>`${import.meta.env.BASE_URL}assets/site-screen-20261214-${width}.webp ${width}w`).join(', ')+', '+import.meta.env.BASE_URL+'assets/ecosystem-site-mobile-2026-12-13.jpeg 814w'} sizes="(max-width: 800px) 150px, 220px" width="814" height="1600" alt="Site real da Lavanderia Express Itaipu com fotos, preço e botão Como chegar" loading="lazy" decoding="async"/></div></div>
     <div className="site-route" aria-hidden="true"><span>📍</span><strong>Como chegar</strong><span>↗</span><svg className="site-pointer" viewBox="0 0 28 34" width="25" height="30"><path d="M1.5 1.5V25L8 19L13 30L18 27.5L13 17L22 16Z" fill="#fff" stroke="#482361" strokeWidth="1.7" strokeLinejoin="round"/></svg></div>
    </div>
 <div className="steps" aria-label="Etapas da demonstração"><span>Conhece a loja</span><span>Tira dúvidas</span><span>Traça a rota</span></div>

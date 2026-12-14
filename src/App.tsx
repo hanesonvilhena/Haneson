@@ -5,6 +5,7 @@ import CommercialSections from './CommercialSections'
 import { siteConfig, whatsappUrl } from './siteConfig'
 import { trackClick } from './analytics'
 import { initSiteTracking } from './siteTracking'
+import { heroImageSizes, heroImageSources } from './heroMedia'
 import { useEffect, useRef, useState } from 'react'
 
 import { ArrowUpRight, Globe2, MapPin, Megaphone, MessageCircle, Sparkles } from 'lucide-react'
@@ -50,7 +51,7 @@ function SiteHeader() {
  const contact=whatsappUrl(siteConfig.messages.proposal) ?? '#contato'
  return <><div ref={frost} className="impulse-nav-frost" aria-hidden="true"><i/><i/><i/></div><header ref={header} className={`site-header nav-light nav-aura impulse-header ${scrolled?'is-scrolled':''}`}>
    <div className="header-inner">
-     <a href="#inicio" aria-label="Impulse IA Digital — início" className="brand"><img width="1200" height="235" src={import.meta.env.BASE_URL+'assets/brand/impulseia-orbita-light.webp'} alt="Impulse IA Digital"/></a>
+     <a href="#inicio" aria-label="Impulse IA Digital — início" className="brand"><img width="1200" height="235" src={import.meta.env.BASE_URL+'assets/brand/impulseia-orbita-light.webp'} srcSet={import.meta.env.BASE_URL+'assets/brand/logo-nav-20261214-480.webp 480w, '+import.meta.env.BASE_URL+'assets/brand/impulseia-orbita-light.webp 1200w'} sizes="(max-width: 900px) 132px, 176px" alt="Impulse IA Digital"/></a>
      <nav className="desktop-nav" aria-label="Navegação principal"><a href="#solucoes">Soluções</a><a href="#portfolio">Portfólio</a><a href="#planos">Planos</a><a href="#sobre">Sobre</a></nav>
      <div className="header-actions"><a className="nav-proposal impulse-nav-contact cta-beam" href={contact} target="_blank" rel="noopener noreferrer" aria-label="Contato com a Impulse IA pelo WhatsApp (nova aba)" onClick={()=>trackClick({label:'Navbar Contato',destination:'whatsapp'})}><span className="cta-beam-decoration" aria-hidden="true"><span className="cta-beam-sweep"/></span><MessageCircle size={16} aria-hidden="true"/><span className="nav-contact-desktop">Vamos conversar</span><span className="nav-contact-mobile">Contato</span><ArrowUpRight size={16} aria-hidden="true"/></a></div>
    </div>
@@ -109,7 +110,8 @@ function HeroVisual() {
   return <div ref={visual} className="hero-visual hero-visual-static">
     <div className="hero-motion-tilt"><div className="hero-motion-float">
     <picture className="hero-static-picture">
-      <source type="image/webp" srcSet={[640,960,1280,1600,1920,2720].map(width=>`${import.meta.env.BASE_URL}assets/hero-20261213-${width}.webp ${width}w`).join(', ')} sizes="(max-width: 360px) calc(100vw + 10px), (max-width: 900px) calc(100vw + 12px), (max-width: 1540px) 61vw, 960px"/>
+      <source type="image/avif" srcSet={heroImageSources.avif} sizes={heroImageSizes}/>
+      <source type="image/webp" srcSet={heroImageSources.webp} sizes={heroImageSizes}/>
       <img src={import.meta.env.BASE_URL + 'assets/impulseia-hero-ecossistema-2026-12-13.png'} width="2720" height="2176" alt="Ecossistema digital para lavanderias: site no notebook, perfil no Google no celular e fachada da loja conectados às ferramentas de marketing e à plataforma Impulsa IA" fetchPriority="high" loading="eager" decoding="async" draggable={false}/>
     </picture>
     </div></div>

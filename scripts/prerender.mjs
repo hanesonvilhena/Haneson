@@ -17,6 +17,8 @@ const vite = await createServer({ appType: 'custom', server: { middlewareMode: t
 try {
   const { default: App } = await vite.ssrLoadModule('/src/App.tsx')
   const { siteConfig } = await vite.ssrLoadModule('/src/siteConfig.ts')
+  const { heroImageSizes, heroImageSources } = await vite.ssrLoadModule('/src/heroMedia.ts')
+  const heroPreload = `<link rel="preload" as="image" type="image/avif" imagesrcset="${escape(heroImageSources.avif.replace(/(^|, )\/(?=assets\/)/g, '$1./'))}" imagesizes="${escape(heroImageSizes)}" fetchpriority="high">`
   const markup = renderToString(createElement(App)).replace(/(\b(?:src|href|poster|srcSet|imageSrcSet)=")\/(?=(?:assets|portfolio)\/)/g, '$1./')
     .replace(/, \/(?=(?:assets|portfolio)\/)/g, ', ./')
   const template = await readFile(`${out}/index.html`, 'utf8')
@@ -44,7 +46,7 @@ try {
   const structured = `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`
   await writeFile(`${out}/index.html`, template
     .replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`)
-    .replace('</head>', () => `${social}\n${structured}\n</head>`))
+    .replace('</head>', () => `${heroPreload}\n${social}\n${structured}\n</head>`))
 
   // Independent case document: its own metadata and prerendered content, one GTM installation.
   const { default: CaseItaipu } = await vite.ssrLoadModule('/src/case/CaseItaipu.tsx')

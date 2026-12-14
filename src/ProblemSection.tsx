@@ -2,6 +2,7 @@ import SectionLabel from './SectionLabel'
 import RevealText from './RevealText'
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
+import { journeyPosterPreview } from './journeyPoster'
 import { MapPin, MousePointer2, Search, Store } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -13,7 +14,7 @@ import './journey-heading.css'
 export const journeySteps = [
   { title: 'Ele pesquisa.', text: 'Ele procura uma lavanderia por perto no Google e compara as primeiras opções que aparecem.', context: 'Google', file: 'motion-01-website.mp4', poster: 'motion-01-poster.webp', alt: 'Busca por lavanderia em Itaipu e resultados locais no Google' },
   { title: 'Ele encontra.', text: 'Ele conhece sua loja pelo perfil no Google. Fotos, avaliações e informações atualizadas ajudam a transmitir confiança.', context: 'Perfil da Empresa', file: 'motion-02-website.mp4', poster: 'motion-02-poster.webp', alt: 'Perfil da lavanderia no Google com fotos, avaliações e informações' },
-  { title: 'Ele escolhe.', text: 'No site, ele consulta serviços, preços e localização e traça a rota até a loja. Essas informações também ajudam o Google a entender sua lavanderia.', context: 'Site e localização', file: 'motion-03-site-2026-12-14.mp4', poster: 'motion-03-poster-20261214-960.webp', alt: 'Site da lavanderia e rota para chegar à loja' },
+  { title: 'Ele escolhe.', text: 'No site, ele consulta serviços, preços e localização e traça a rota até a loja. Essas informações também ajudam o Google a entender sua lavanderia.', context: 'Site e localização', file: 'motion-03-site-2026-12-14.mp4', poster: 'motion-03-poster-fast-20261214.webp', alt: 'Site da lavanderia e rota para chegar à loja' },
 ]
 
 export default function ProblemSection() {
@@ -39,6 +40,9 @@ export default function ProblemSection() {
   useEffect(() => {
     const elements = videos.current.filter((video): video is HTMLVideoElement => !!video)
     const ratios = new Map<HTMLVideoElement, number>()
+    const loadPoster = (video: HTMLVideoElement) => {
+      if (video.dataset.poster && video.getAttribute('poster') !== video.dataset.poster) video.poster = video.dataset.poster
+    }
     let current: HTMLVideoElement | undefined
     const update = () => {
       const next = !document.hidden && enabled
@@ -51,12 +55,21 @@ export default function ProblemSection() {
       elements.forEach(video => { if (video !== next) video.pause() })
       current = next
       if (next) {
+        loadPoster(next)
         if (!next.getAttribute('src')) next.src = next.dataset.src!
         if (next.ended) next.currentTime = 0
         void next.play().catch(() => { /* Posters remain visible if autoplay is unavailable. */ })
       }
     }
-    // Load only near the viewport; all clips retain a lightweight poster and fixed dimensions.
+    // Prepare the real poster ahead of scrolling, preserving the original phone sizing.
+    const posters = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        loadPoster(entry.target as HTMLVideoElement)
+        posters.unobserve(entry.target)
+      })
+    }, { rootMargin: '900px 0px' })
+    // Video playback and its existing warmup distance remain unchanged.
     const loader = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         const video = entry.target as HTMLVideoElement
@@ -72,10 +85,11 @@ export default function ProblemSection() {
       })
       update()
     }, { threshold: Array.from({ length: 21 }, (_, index) => index / 20), rootMargin: '-96px 0px 0px' })
-    elements.forEach(video => { loader.observe(video); observer.observe(video) })
+    elements.forEach(video => { if (video.dataset.poster) posters.observe(video); loader.observe(video); observer.observe(video) })
     document.addEventListener('visibilitychange', update)
     return () => {
       loader.disconnect()
+      posters.disconnect()
       observer.disconnect()
       document.removeEventListener('visibilitychange', update)
       elements.forEach(video => video.pause())
@@ -176,7 +190,7 @@ export default function ProblemSection() {
           <article data-step={`0${index + 1}`} className="jf-chapter" aria-labelledby={`jf-step-${index}`}>
             <div className="jf-copy"><span className="jf-card-light" aria-hidden="true"/><span className="jf-step"><span>0{index + 1}</span><MousePointer2 className="jf-click" size={15} aria-hidden="true"/>{step.context}</span><h3 id={`jf-step-${index}`}>{step.title}</h3><p>{step.text}</p></div>
             <figure className="jf-media">
-              <div className="jf-phone"><span className="jf-phone-speaker" aria-hidden="true"/><video ref={element => { videos.current[index] = element }} data-src={asset(step.file)} poster={asset(step.poster)} width={index===2?1080:720} height={index===2?2278:1520} muted playsInline loop preload="none" aria-label={step.alt} onError={() => setFailed(previous => previous.includes(index) ? previous : [...previous, index])}/></div>
+              <div className="jf-phone"><span className="jf-phone-speaker" aria-hidden="true"/><video ref={element => { videos.current[index] = element }} data-src={asset(step.file)} data-poster={index===2?asset(step.poster):undefined} poster={index===2?journeyPosterPreview:asset(step.poster)} width={index===2?1080:720} height={index===2?2278:1520} muted playsInline loop preload="none" aria-label={step.alt} onError={() => setFailed(previous => previous.includes(index) ? previous : [...previous, index])}/></div>
               {failed.includes(index) && <figcaption role="status">Vídeo indisponível. Confira a descrição desta etapa acima.</figcaption>}
             </figure>
           </article>
