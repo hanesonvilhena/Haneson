@@ -15,7 +15,7 @@ const scenes = [
   <div className="browser"><div className="browser-bar"><span className="dots"><i></i><i></i><i></i></span><span>Busca no Google</span><span>⌕</span></div>
    <div className="search"><span>⌕</span><span>lavanderia perto de mim</span><i></i></div>
 
-   <div className="business"><img src={import.meta.env.BASE_URL + "assets/lavanderia-storefront.webp"} alt="" width="900" height="900"/><div><strong>Sua lavanderia</strong><span className="stars">★★★★★</span><small>Aberto · veja como chegar</small></div><span className="verified">✓</span></div>
+   <div className="business"><img src={import.meta.env.BASE_URL + "assets/lavanderia-storefront.webp"} alt="" width="900" height="900" loading="lazy" decoding="async"/><div><strong>Sua lavanderia</strong><span className="stars">★★★★★</span><small>Aberto · veja como chegar</small></div><span className="verified">✓</span></div>
    <div className="route-button">➤ <span>Como chegar</span><span>↗</span></div>
    <div className="map"><svg viewBox="0 0 320 126" aria-hidden="true"><path d="M0 26H320M0 88H320M57 0V126M230 0V126" className="streets"/><path d="M49 103V58Q49 50 58 50H205Q217 50 217 38V24" className="route"/><circle cx="49" cy="103" r="6" fill="#4285f4"/><circle cx="217" cy="24" r="9" fill="#6425c5"/></svg><span>📍 Sua lavanderia</span></div>
   </div><span className="cursor" aria-hidden="true">➤</span>
@@ -26,7 +26,7 @@ const scenes = [
 <div className="stage social" aria-label="Demonstração de publicações, interesse e localização">
   <div className="social-window"><div className="social-profile"><span className="avatar">🧺</span><div><strong>Sua lavanderia</strong></div><span>•••</span></div>
 
-   <div className="posts"><div><img src={import.meta.env.BASE_URL + "portfolio/instagram-atual-2.jpg"} alt="" width="862" height="1600"/></div><div className="post-main"><img src={import.meta.env.BASE_URL + "assets/lavanderia-storefront.webp"} alt="" width="900" height="900"/><i>♥</i></div></div>
+   <div className="posts"><div><img src={import.meta.env.BASE_URL + "portfolio/instagram-atual-2.jpg"} alt="" width="862" height="1600" loading="lazy" decoding="async"/></div><div className="post-main"><img src={import.meta.env.BASE_URL + "assets/lavanderia-storefront.webp"} alt="" width="900" height="900" loading="lazy" decoding="async"/><i>♥</i></div></div>
    <div className="social-actions"><span className="heart">♡</span><span>♧</span><span>➤</span><span>♧</span></div>
   </div><div className="location-chip">📍 <strong>Ver localização</strong> ↗</div>
  </div>
@@ -35,7 +35,7 @@ const scenes = [
  <>
 <div className="stage ads" aria-label="Demonstração de anúncio, clique e visita ao site">
   <div className="ad-audience"><div className="audience-orbit"></div><span className="person p1">👩🏽</span><span className="person p2">👨🏻</span><span className="person p3">👩🏼</span></div>
-  <div className="ad-window"><div className="ad-top"><span className="mini-avatar">🧺</span><div><strong>Sua lavanderia</strong><small>Patrocinado · exemplo</small></div><span>•••</span></div><div className="ad-art"><span>Mais tempo<br/>para você.</span><img src={import.meta.env.BASE_URL + "assets/lavanderia-storefront.webp"} alt="" width="900" height="900"/></div><div className="ad-bottom"><div><strong>Uma lavanderia perto de você.</strong></div><span className="ad-cta">Conhecer ↗<span className="ad-pointer" aria-hidden="true"><svg viewBox="0 0 28 34" width="28" height="34"><path d="M1.5 1.5V25L8 19L13 30L18 27.5L13 17L22 16Z" fill="#fff" stroke="#482361" strokeWidth="1.7" strokeLinejoin="round"/></svg></span></span></div></div>
+  <div className="ad-window"><div className="ad-top"><span className="mini-avatar">🧺</span><div><strong>Sua lavanderia</strong><small>Patrocinado · exemplo</small></div><span>•••</span></div><div className="ad-art"><span>Mais tempo<br/>para você.</span><img src={import.meta.env.BASE_URL + "assets/lavanderia-storefront.webp"} alt="" width="900" height="900" loading="lazy" decoding="async"/></div><div className="ad-bottom"><div><strong>Uma lavanderia perto de você.</strong></div><span className="ad-cta">Conhecer ↗<span className="ad-pointer" aria-hidden="true"><svg viewBox="0 0 28 34" width="28" height="34"><path d="M1.5 1.5V25L8 19L13 30L18 27.5L13 17L22 16Z" fill="#fff" stroke="#482361" strokeWidth="1.7" strokeLinejoin="round"/></svg></span></span></div></div>
   <div className="toast a-toast">🌐 <span><strong>Seu site. Como chegar.</strong></span></div>
  </div>
 <div className="steps" aria-label="Etapas da demonstração"><span>Na região</span><span>Clique</span><span>Seu site</span></div>

@@ -13,7 +13,7 @@ import './journey-heading.css'
 export const journeySteps = [
   { title: 'Ele pesquisa.', text: 'Ele procura uma lavanderia por perto no Google e compara as primeiras opções que aparecem.', context: 'Google', file: 'motion-01-website.mp4', poster: 'motion-01-poster.webp', alt: 'Busca por lavanderia em Itaipu e resultados locais no Google' },
   { title: 'Ele encontra.', text: 'Ele conhece sua loja pelo perfil no Google. Fotos, avaliações e informações atualizadas ajudam a transmitir confiança.', context: 'Perfil da Empresa', file: 'motion-02-website.mp4', poster: 'motion-02-poster.webp', alt: 'Perfil da lavanderia no Google com fotos, avaliações e informações' },
-  { title: 'Ele escolhe.', text: 'No site, ele consulta serviços, preços e localização e traça a rota até a loja. Essas informações também ajudam o Google a entender sua lavanderia.', context: 'Site e localização', file: 'motion-03-site-2026-12-14.mp4', poster: 'motion-03-site-2026-12-14-poster.png', alt: 'Site da lavanderia e rota para chegar à loja' },
+  { title: 'Ele escolhe.', text: 'No site, ele consulta serviços, preços e localização e traça a rota até a loja. Essas informações também ajudam o Google a entender sua lavanderia.', context: 'Site e localização', file: 'motion-03-site-2026-12-14.mp4', poster: 'motion-03-poster-20261214-960.webp', alt: 'Site da lavanderia e rota para chegar à loja' },
 ]
 
 export default function ProblemSection() {

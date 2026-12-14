@@ -109,7 +109,8 @@ function HeroVisual() {
   return <div ref={visual} className="hero-visual hero-visual-static">
     <div className="hero-motion-tilt"><div className="hero-motion-float">
     <picture className="hero-static-picture">
-      <img src={import.meta.env.BASE_URL + 'assets/impulseia-hero-ecossistema-2026-12-13.png'} width="2720" height="2176" alt="Ecossistema digital para lavanderias: site no notebook, perfil no Google no celular e fachada da loja conectados às ferramentas de marketing e à plataforma Impulsa IA" fetchPriority="high" draggable={false}/>
+      <source type="image/webp" srcSet={[640,960,1280,1600,1920,2720].map(width=>`${import.meta.env.BASE_URL}assets/hero-20261213-${width}.webp ${width}w`).join(', ')} sizes="(max-width: 360px) calc(100vw + 10px), (max-width: 900px) calc(100vw + 12px), (max-width: 1540px) 61vw, 960px"/>
+      <img src={import.meta.env.BASE_URL + 'assets/impulseia-hero-ecossistema-2026-12-13.png'} width="2720" height="2176" alt="Ecossistema digital para lavanderias: site no notebook, perfil no Google no celular e fachada da loja conectados às ferramentas de marketing e à plataforma Impulsa IA" fetchPriority="high" loading="eager" decoding="async" draggable={false}/>
     </picture>
     </div></div>
   </div>
