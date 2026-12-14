@@ -40,6 +40,8 @@
 }
 @media (min-width: 901px) {
   .hero.hero-light.impulse-hero .hero-grid {
+    /* Keep the complete desktop composition visible when the page opens. */
+    padding-block: 20px 0;
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
     gap: clamp(24px, 2vw, 40px);
   }
