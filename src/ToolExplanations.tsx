@@ -9,7 +9,7 @@ import './ToolDemonstrations.css'
 import './ToolFinish.css'
 
 const tools = [
- { tag: 'Site da sua lavanderia', title: 'Tudo o que o cliente precisa, em um só lugar.', text: 'Antes de sair de casa, o cliente quer saber como funciona, quanto custa e onde fica. Seu site reúne essas respostas, mostra sua lavanderia e facilita a conversa pelo WhatsApp ou a escolha da rota.', files: ['ecosystem-site-mobile.jpeg'] },
+ { tag: 'Site da sua lavanderia', title: 'Tudo o que o cliente precisa, em um só lugar.', text: 'Antes de sair de casa, o cliente quer saber como funciona, quanto custa e onde fica. Seu site reúne essas respostas, mostra sua lavanderia e facilita a conversa pelo WhatsApp ou a escolha da rota.', files: ['ecosystem-site-mobile-2026-12-13.jpeg'] },
  { tag: 'Sua loja no Google', title: 'Sua loja nas buscas de quem está por perto.', text: 'O perfil reúne fotos, horários e endereço para quem busca uma lavanderia na região e facilita o pedido de rota.', files: ['google meu negócio logo.webp'] },
  { tag: 'Instagram e Facebook', title: 'Confiança antes da primeira visita.', text: 'As redes mostram o ambiente e como sua lavanderia funciona, para o cliente conhecer a loja antes de ir.', files: ['instagram.webp', 'facebook.webp'] },
  { tag: 'Anúncios na internet', title: 'Sua loja alcança mais pessoas da região.', text: 'Os anúncios divulgam sua lavanderia no Google, Instagram e Facebook e levam quem está por perto ao seu site.', files: ['google ads.webp', 'meta ads.webp'] },

@@ -109,8 +109,7 @@ function HeroVisual() {
   return <div ref={visual} className="hero-visual hero-visual-static">
     <div className="hero-motion-tilt"><div className="hero-motion-float">
     <picture className="hero-static-picture">
-      <source type="image/webp" srcSet={import.meta.env.BASE_URL + 'assets/impulsa-ia-hero-fachada-ecossistema-v6-5x4.webp'} width="2720" height="2176"/>
-      <img src={import.meta.env.BASE_URL + 'assets/impulsa-ia-hero-fachada-ecossistema-v6-5x4.png'} width="2720" height="2176" alt="Ecossistema digital para lavanderias: site no notebook, perfil no Google no celular e fachada da loja conectados às ferramentas de marketing e à plataforma Impulsa IA" fetchPriority="high" draggable={false}/>
+      <img src={import.meta.env.BASE_URL + 'assets/impulseia-hero-ecossistema-2026-12-13.png'} width="2720" height="2176" alt="Ecossistema digital para lavanderias: site no notebook, perfil no Google no celular e fachada da loja conectados às ferramentas de marketing e à plataforma Impulsa IA" fetchPriority="high" draggable={false}/>
     </picture>
     </div></div>
   </div>

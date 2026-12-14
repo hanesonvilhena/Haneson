@@ -14,8 +14,8 @@ const media=(file:string)=>import.meta.env.BASE_URL+'portfolio/'+encodeURICompon
 const asset=(file:string)=>import.meta.env.BASE_URL+'assets/'+encodeURIComponent(file)
 type Print={file:string;title:string;width:number;height:number;asset?:boolean}
 const sitePrints:Print[]=[
- {file:'ecosystem-site-mobile.jpeg',title:'Site real da lavanderia no celular',width:668,height:1280,asset:true},
- {file:'portfolio-site-desktop-1600.webp',title:'Site real da lavanderia no computador',width:1600,height:765,asset:true},
+ {file:'ecosystem-site-mobile-2026-12-13.jpeg',title:'Site real da lavanderia no celular',width:814,height:1600,asset:true},
+ {file:'portfolio-site-desktop-2026-12-14.png',title:'Site real da lavanderia no computador',width:1897,height:905,asset:true},
 ]
 const googlePrints:Print[]=[
  {file:'google-passo-2.jpg',height:2430,width:1284,title:'Perfil da Empresa no Google'},
@@ -155,12 +155,12 @@ export default function PortfolioSection(){
       <div className="pf-chapter-heading"><ToolLabel id="site" index="01" label="Site profissional"/><h3 id="pf-site-title">O site da #1 Lavanderia, por dentro.</h3><p>Criamos o site da unidade com serviços, preços, WhatsApp e rotas em um só lugar.</p></div>
       <div className="pf-site-stage">
        <div className="pf-stage-light" aria-hidden="true"/>
-       <button className="pf-browser" type="button" onClick={()=>open(sitePrints,1)} aria-label="Ampliar site real na versão computador" aria-haspopup="dialog"><span className="pf-browser-bar" aria-hidden="true"><i/><i/><i/><span>1lavanderiaitaipu.com.br/niteroi</span><ZoomIn size={13}/></span><img src={asset('portfolio-site-desktop-1600.webp')} srcSet={`${asset('portfolio-site-desktop-960.webp')} 960w, ${asset('portfolio-site-desktop-1600.webp')} 1600w`} sizes="(max-width:800px) 80vw, (max-width:1200px) 65vw, 760px" width={1600} height={765} alt="Captura real do site da Lavanderia Express Itaipu no computador" loading="lazy" decoding="async"/></button>
+       <button className="pf-browser" type="button" onClick={()=>open(sitePrints,1)} aria-label="Ampliar site real na versão computador" aria-haspopup="dialog"><span className="pf-browser-bar" aria-hidden="true"><i/><i/><i/><span>1lavanderiaitaipu.com.br/niteroi</span><ZoomIn size={13}/></span><img src={asset('portfolio-site-desktop-2026-12-14.png')} width={1897} height={905} alt="Captura real do site da Lavanderia Express Itaipu no computador" loading="lazy" decoding="async"/></button>
        <PortfolioPhoneVideo/>
        <span className="pf-site-stamp"><Check size={14} aria-hidden="true"/>Um site para cada tela.</span>
       </div>
       <div className="pf-site-footer"><span className="pf-device-labels"><Monitor size={15} aria-hidden="true"/>Computador<Smartphone size={14} aria-hidden="true"/>Celular</span><ProjectLink href={siteConfig.projectUrl}>Abrir site real</ProjectLink></div>
-      <details className="pf-mobile-desktop" onToggle={()=>ScrollTrigger.refresh()}><summary>Ver no computador<Monitor size={15} aria-hidden="true"/></summary><button type="button" onClick={()=>open(sitePrints,1)} aria-label="Ampliar captura da versão computador"><img src={asset('portfolio-site-desktop-960.webp')} width={960} height={459} alt="Site real da lavanderia em tela de computador" loading="lazy" decoding="async"/></button></details>
+      <details className="pf-mobile-desktop" onToggle={()=>ScrollTrigger.refresh()}><summary>Ver no computador<Monitor size={15} aria-hidden="true"/></summary><button type="button" onClick={()=>open(sitePrints,1)} aria-label="Ampliar captura da versão computador"><img src={asset('portfolio-site-desktop-2026-12-14.png')} width={1897} height={905} alt="Site real da lavanderia em tela de computador" loading="lazy" decoding="async"/></button></details>
      </article>
      {proofChapters.map(chapter=><article key={chapter.id} className={'pf-chapter pf-proof-chapter'+(chapter.href?' pf-proof-linked':'')} id={'portfolio-'+chapter.id} data-pf-chapter={chapter.id} aria-labelledby={'pf-title-'+chapter.id}>
       <div className="pf-proof-copy"><ToolLabel id={chapter.id} index={chapter.index} label={chapter.label}/><h3 id={'pf-title-'+chapter.id}>{chapter.title}</h3><p>{chapter.text}</p></div>

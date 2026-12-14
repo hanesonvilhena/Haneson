@@ -94,7 +94,7 @@ function PlanVisual({ index }: { index: number }) {
   const measurement=planChannels[index].filter(channel=>channel>=3)
   const groups=primary.length?[primary,measurement]:[measurement]
   return <div className={`ip-plan-visual${index === 0 ? ' ip-visual-site' : ''}`}>
-    <div className="ip-mini-site ip-visual-node"><img src={asset('ecosystem-site-mobile.jpeg')} alt="Site original da Lavanderia Express Itaipu" width={668} height={1280} loading="lazy" decoding="async"/></div>
+    <div className="ip-mini-site ip-visual-node"><img src={asset('ecosystem-site-mobile-2026-12-13.jpeg')} alt="Site original da Lavanderia Express Itaipu" width={814} height={1600} loading="lazy" decoding="async"/></div>
     <span className="ip-visual-connection" aria-hidden="true"><ArrowUpRight size={18}/></span><div className="ip-channel-nodes">{groups.map((group,groupIndex)=><div key={groupIndex} className={`ip-node-set${groupIndex>0?' ip-node-measurement':''}`}>{group.map(channelIndex => <span key={channelIndex} className="ip-channel-node ip-visual-node"><img src={asset(channels[channelIndex].file)} alt={channels[channelIndex].name} width={36} height={36} loading="lazy" decoding="async"/></span>)}</div>)}</div>
     <span className="ip-visual-caption">{index === 0 ? 'Sua loja com um endereço próprio' : 'Criação e configuração inicial'}</span>
   </div>

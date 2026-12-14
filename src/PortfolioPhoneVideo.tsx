@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 
 // Explicit filenames also keep all media in the filtered production package.
 const media={
- site:{file:'site-scroll.mp4',poster:'site-scroll-poster.jpg',height:944,label:'site no celular'},
+ site:{file:'site-scroll-2026-12-14.mp4',poster:'site-scroll-2026-12-14-poster.png',height:2778,label:'site no celular'},
  instagram:{file:'instagram-scroll.mp4',poster:'instagram-scroll-poster.jpg',height:956,label:'Instagram da lavanderia'},
- google:{file:'google-scroll.mp4',poster:'google-scroll-poster.jpg',height:1014,label:'Google até a rota para a lavanderia'},
+ google:{file:'google-scroll-2026-12-14.mp4',poster:'google-scroll-2026-12-14-poster.png',height:1520,label:'Google até a rota para a lavanderia'},
  ads:{file:'ads-scroll.mp4',poster:'ads-scroll-poster.jpg',height:1014,label:'anúncios no Meta Ads e Google Ads'},
  report:{file:'report-scroll.mp4',poster:'report-scroll-poster.jpg',height:1060,label:'relatório mensal da lavanderia'},
 }
@@ -18,22 +18,21 @@ export default function PortfolioPhoneVideo({kind='site'}:{kind?:keyof typeof me
   const element=video.current,marker=center.current,mockup=frame.current
   if(!element||!marker||!mockup)return
   const preference=matchMedia('(prefers-reduced-motion: reduce)')
-  let started=false,visible=false,manualPause=false,manualPlay=false,disposed=false
-  let openingReady=kind!=='site'
-  let openingTimer:ReturnType<typeof setTimeout>|undefined
-  const cancelOpening=()=>{clearTimeout(openingTimer);openingTimer=undefined}
+  let started=kind==='site',visible=false,manualPause=false,manualPlay=false,disposed=false
   const sync=()=>{
    if(started&&visible&&!document.hidden&&!manualPause&&(!preference.matches||manualPlay)){
-    if(!openingReady){
-     if(openingTimer===undefined)openingTimer=setTimeout(()=>{openingTimer=undefined;openingReady=true;sync()},1000)
-     return
-    }
     speed()
     element.play().catch(()=>{if(!disposed)setPaused(true)})
-   }else{cancelOpening();element.pause()}
+   }else{element.pause()}
   }
-  const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.15;sync()},{threshold:[0,.15]})
+  const minimumVisible=kind==='site'?.05:.15
+  const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=minimumVisible;sync()},{threshold:[0,minimumVisible]})
   visibility.observe(mockup)
+  // Fetch ahead of the section, without competing with the initial Hero load.
+  const warmup=kind==='site'?new IntersectionObserver(([entry],observer)=>{
+   if(entry.isIntersecting){element.preload='auto';observer.disconnect()}
+  },{rootMargin:'700px 0px'}):undefined
+  warmup?.observe(mockup)
   let centered:IntersectionObserver
   const watchCenter=()=>{
    centered?.disconnect()
@@ -42,10 +41,10 @@ export default function PortfolioPhoneVideo({kind='site'}:{kind?:keyof typeof me
    centered.observe(marker)
   }
   watchCenter()
-  // Keep the opening section readable, then ease into a quicker tour.
-  const speed=()=>{element.playbackRate=kind==='site'?1+.8*Math.min(1,Math.max(0,(element.currentTime-4)/2)):kind==='ads'?1.75:1}
+  // Start promptly, then slow the tour so visitors can read each section.
+  const speed=()=>{element.playbackRate=kind==='site'?1.25-.45*Math.min(1,Math.max(0,(element.currentTime-3)/1.5)):kind==='ads'?1.75:1}
   const playing=()=>setPaused(false),stopped=()=>setPaused(true)
-  toggle.current=()=>{if(element.paused){cancelOpening();openingReady=true;manualPause=false;manualPlay=true;started=true;sync()}else{manualPause=true;sync()}}
+  toggle.current=()=>{if(element.paused){manualPause=false;manualPlay=true;started=true;sync()}else{manualPause=true;sync()}}
   element.addEventListener('timeupdate',speed)
   element.addEventListener('play',playing)
   element.addEventListener('pause',stopped)
@@ -53,14 +52,14 @@ export default function PortfolioPhoneVideo({kind='site'}:{kind?:keyof typeof me
   preference.addEventListener('change',sync)
   window.addEventListener('resize',watchCenter,{passive:true})
   return()=>{
-   disposed=true;cancelOpening();element.pause();visibility.disconnect();centered.disconnect()
+   disposed=true;element.pause();visibility.disconnect();warmup?.disconnect();centered.disconnect()
    element.removeEventListener('timeupdate',speed);element.removeEventListener('play',playing);element.removeEventListener('pause',stopped)
    document.removeEventListener('visibilitychange',sync);preference.removeEventListener('change',sync);window.removeEventListener('resize',watchCenter)
   }
  },[kind])
  return <button ref={frame} className={'pf-device pf-video-device'+(kind!=='site'?` pf-standalone-device pf-${kind}-device`:'')} type="button" onClick={()=>toggle.current()} aria-label={(paused?'Reproduzir navegação do ':'Pausar navegação do ')+label}>
   <span className="pf-device-speaker" aria-hidden="true"/>
-  <span className="pf-video-screen"><video ref={video} width={480} height={height} muted playsInline loop preload="metadata" poster={import.meta.env.BASE_URL+'portfolio/'+poster} aria-label={'Demonstração: '+label}><source src={import.meta.env.BASE_URL+'portfolio/'+file} type="video/mp4"/></video></span>
+  <span className="pf-video-screen"><video ref={video} width={kind==='site'?1284:kind==='google'?720:480} height={height} muted playsInline loop preload="metadata" poster={import.meta.env.BASE_URL+'portfolio/'+poster} aria-label={'Demonstração: '+label}><source src={import.meta.env.BASE_URL+'portfolio/'+file} type="video/mp4"/></video></span>
   <span ref={center} className="pf-video-center" aria-hidden="true"/>
   <span className="pf-device-home" aria-hidden="true"/>
  </button>

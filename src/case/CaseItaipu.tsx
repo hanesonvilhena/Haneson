@@ -11,7 +11,7 @@ import './case-conversion.css'
 import './case-typography.css'
 
 const links: { title: string; subtitle: string; href: string; event: CaseEvent; preview: string; icon?: typeof Globe2; image?: string }[] = [
-  { title: 'Site da lavanderia', subtitle: 'Abra e explore o projeto', href: caseInfo.website, event: 'click_site_lavanderia', preview: caseAsset('portfolio-site-desktop-960.webp'), icon: Globe2 },
+  { title: 'Site da lavanderia', subtitle: 'Abra e explore o projeto', href: caseInfo.website, event: 'click_site_lavanderia', preview: caseAsset('portfolio-site-desktop-2026-12-14.png'), icon: Globe2 },
   { title: 'Ver o Instagram', subtitle: 'Perfil e publicações do case', href: caseInfo.instagram, event: 'click_instagram_lavanderia', preview: caseMedia('previews/instagram-atual-1-preview.webp'), image: 'instagram.webp' },
   { title: 'Ver a loja no Google', subtitle: 'Perfil real da unidade', href: caseInfo.google, event: 'click_perfil_google', preview: caseMedia('previews/google-passo-2-preview.webp'), image: 'google meu negócio logo.webp' },
 ]
