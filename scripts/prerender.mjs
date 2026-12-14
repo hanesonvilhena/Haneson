@@ -1,7 +1,8 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createServer } from 'vite'
+import { caseStylesheet } from './case-stylesheet.mjs'
 
 const out = process.argv[2] ?? 'dist'
 if (!['dist', 'site-producao'].includes(out)) throw new Error('Diretório de saída inválido.')
@@ -52,12 +53,25 @@ try {
   const { default: CaseItaipu } = await vite.ssrLoadModule('/src/case/CaseItaipu.tsx')
   const { caseInfo } = await vite.ssrLoadModule('/src/case/caseContent.ts')
   const caseMarkup = renderToString(createElement(CaseItaipu))
-  const caseCss = (await readdir(`${out}/assets`)).find(file => /^CaseItaipu-.*\.css$/.test(file))
+  const manifest = JSON.parse(await readFile(`${out}/.vite/manifest.json`, 'utf8'))
+  const caseEntry = manifest['src/case/main.tsx']
+  if (!caseEntry?.isEntry) throw new Error('Entrada independente do case não encontrada no build.')
+  const caseImports = new Set()
+  const preloadCase = chunk => {
+    for (const key of chunk.imports ?? []) if (!caseImports.has(key)) {
+      caseImports.add(key)
+      preloadCase(manifest[key])
+    }
+  }
+  preloadCase(caseEntry)
+  const caseModulePreloads = [...caseImports].map(key => `<link rel="modulepreload" crossorigin href="../${manifest[key].file}">`).join('\n')
+  const caseCss = await caseStylesheet({ out, template, markup: caseMarkup, manifest, entry: caseEntry })
   const caseSchema = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: caseInfo.title, description: caseInfo.description, url: caseInfo.url, creator: { '@type': 'Organization', name: 'Impulse IA Digital', url: 'https://impulseiadigital.com.br/' }, about: { '@type': 'LocalBusiness', name: caseInfo.client, address: { '@type': 'PostalAddress', addressLocality: 'Niterói', addressRegion: 'RJ', addressCountry: 'BR' } } }
   const caseHead = `
-    ${caseCss ? `<link rel="stylesheet" href="../assets/${caseCss}">` : ''}
+    ${caseModulePreloads}
+    <link rel="stylesheet" href="../assets/${caseCss}">
     <link rel="preload" href="/assets/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/Bevellier-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/clash-display.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="canonical" href="${caseInfo.url}">
     <meta property="og:url" content="${caseInfo.url}">
     <meta property="og:image" content="${caseInfo.url}og-case-itaipu-ecossistema-estudio-1200x630.png">
@@ -70,6 +84,9 @@ try {
     <script type="application/ld+json">${JSON.stringify(caseSchema).replaceAll('<', '\\u003c')}</script>`
   await mkdir(`${out}/case-itaipu`, { recursive: true })
   await writeFile(`${out}/case-itaipu/index.html`, template
+    .replace(/<link\b[^>]*rel="(?:stylesheet|modulepreload)"[^>]*>/g, '')
+    .replace(/<link\b[^>]*as="font"[^>]*>/g, '')
+    .replace(/(<script\b[^>]*type="module"[^>]*src=")[^"]+("[^>]*><\/script>)/, `$1../${caseEntry.file}$2`)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(caseInfo.title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, (_, prefix) => prefix + escape(caseInfo.description))
     .replace(/(<meta property="og:title" content=")[^"]*/, (_, prefix) => prefix + escape(caseInfo.title))

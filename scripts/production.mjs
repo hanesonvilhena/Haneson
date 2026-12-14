@@ -5,7 +5,8 @@ const inputs = (await readdir('src', { recursive: true }))
   .filter(file => /\.(tsx?|css)$/.test(file) && !['SolutionsSection.tsx', 'solutions.css'].includes(file))
 const activeSource = (await Promise.all(inputs.map(file => readFile(join('src', file), 'utf8')))).join('\n')
 const html = await readFile('dist/index.html', 'utf8')
-const runtimeText = activeSource + html
+const caseHtml = await readFile('dist/case-itaipu/index.html', 'utf8')
+const runtimeText = activeSource + html + caseHtml
 const omitted = []
 const copied = []
 const staging = `site-producao.tmp-${process.pid}`

@@ -11,7 +11,7 @@ import './case-conversion.css'
 import './case-typography.css'
 
 const links: { title: string; subtitle: string; href: string; event: CaseEvent; preview: string; icon?: typeof Globe2; image?: string }[] = [
-  { title: 'Site da lavanderia', subtitle: 'Abra e explore o projeto', href: caseInfo.website, event: 'click_site_lavanderia', preview: caseAsset('portfolio-site-desktop-2026-12-14.png'), icon: Globe2 },
+  { title: 'Site da lavanderia', subtitle: 'Abra e explore o projeto', href: caseInfo.website, event: 'click_site_lavanderia', preview: caseAsset('case-site-thumb-20261214.webp'), icon: Globe2 },
   { title: 'Ver o Instagram', subtitle: 'Perfil e publicações do case', href: caseInfo.instagram, event: 'click_instagram_lavanderia', preview: caseMedia('previews/instagram-atual-1-preview.webp'), image: 'instagram.webp' },
   { title: 'Ver a loja no Google', subtitle: 'Perfil real da unidade', href: caseInfo.google, event: 'click_perfil_google', preview: caseMedia('previews/google-passo-2-preview.webp'), image: 'google meu negócio logo.webp' },
 ]
@@ -36,7 +36,7 @@ export default function CaseItaipu() {
   }, [])
   return <div className="case-page" ref={page}>
     <main className="ci-hub" aria-labelledby="case-title">
-      <div className="ci-brand"><img src={caseAsset('brand/impulseia-orbita-dark.webp')} width={1200} height={235} alt="Um projeto da Impulse IA Digital"/></div>
+      <div className="ci-brand"><img src={caseAsset('brand/impulseia-orbita-dark.webp')} srcSet={[480,720].map(width=>`${caseAsset('brand/case-logo-20261214-'+width+'.webp')} ${width}w`).join(', ')+', '+caseAsset('brand/impulseia-orbita-dark.webp')+' 1200w'} sizes="220px" width={1200} height={235} alt="Um projeto da Impulse IA Digital"/></div>
       <header className="ci-hub-opening"><h1 id="case-title"><span className="ci-title-line">Ecossistema digital</span><span className="ci-title-line">para lavanderias</span><span className="ci-title-line ci-title-accent">self-service.</span></h1><p>Que tal conectar tudo isso à sua lavanderia?<a className="ci-explore-case" href="#case-atalhos">Explore o case de Itaipu<ArrowDown size={12} aria-hidden="true"/></a></p></header>
       <CaseConnectedPreview/>
       <p className="ci-case-status">Case de sucesso · Rio de Janeiro</p>
@@ -44,7 +44,7 @@ export default function CaseItaipu() {
       <nav className="ci-shortcuts" id="case-atalhos" aria-label="Conhecer o projeto da lavanderia">
         {links.map(link => <a key={link.event} className="ci-shortcut" href={link.href} target="_blank" rel="noopener noreferrer" onClick={() => trackCase(link.event, 'atalhos')}>
           <span className="ci-shortcut-icon" aria-hidden="true">{link.image ? <img src={caseAsset(link.image)} width={26} height={26} alt="" decoding="async"/> : link.icon && <link.icon size={23}/>}</span>
-          <img className="ci-link-preview" src={link.preview} width={160} height={210} alt="" aria-hidden="true" decoding="async"/>
+          <img className="ci-link-preview" src={link.preview} width={160} height={210} alt="" aria-hidden="true" loading="lazy" decoding="async"/>
           <span className="ci-shortcut-copy"><strong>{link.title}</strong><span>{link.subtitle}</span></span>
           <ArrowUpRight className="ci-link-arrow" size={18} aria-hidden="true"/><span className="ci-sr"> (abre em nova aba)</span>
         </a>)}
